@@ -1,16 +1,15 @@
 #!/usr/bin/env python3
-"""Brawl Packs engine.
+"""Brawl Packs engine (Crowns edition).
 
-Reads ranked games from the brawl-ranked2 site, turns every new win into packs
-(times the equipped card's multiplier), rolls the cards, and writes
-docs/collection.json for the page. Also handles "equip <card id>" requests
-that come in as GitHub issues.
+Reads ranked games from the brawl-ranked2 site and writes, for the page:
+  docs/pool.json      every card that can be pulled right now (rarity, set number, RC, stats)
+  docs/earnings.json  Crowns earned from wins (1 per win x the equipped card's boost at the time)
+docs/ledger.json is the shared wallet + collection. The page writes it through the
+GitHub API; this script only reads it (for equip history) and creates it if missing.
 
 Env:
-  SOURCE_DIR     read battles.json / stats.json from this folder instead of the URLs (local testing)
-  EQUIP_REQUEST  issue title, e.g. "equip p12-8"
-  EQUIP_BY       GitHub login of whoever asked (shown in the log)
-  GITHUB_REPOSITORY  owner/repo (set by Actions), used for the Equip links
+  SOURCE_DIR         read battles.json / stats.json from this folder instead of the URLs (local testing)
+  GITHUB_REPOSITORY  owner/repo (set by Actions)
 """
 import hashlib
 import json
@@ -377,187 +376,107 @@ def build_pool(games, stats):
     return pool
 
 
-# ---------------------------------------------------------------- rolling
+# ---------------------------------------------------------------- crowns engine
 
-def weighted(rng, table):
-    items = [(k, v) for k, v in table.items() if v > 0]
-    total = sum(v for _, v in items)
-    x = rng.random() * total
-    for k, v in items:
-        x -= v
-        if x <= 0:
-            return k
-    return items[-1][0]
+LEDGER = os.path.join(ROOT, "docs", "ledger.json")
+POOL_OUT = os.path.join(ROOT, "docs", "pool.json")
+EARN_OUT = os.path.join(ROOT, "docs", "earnings.json")
+EMPTY_LEDGER = {"v": 1, "spent": 0, "sold": 0, "cards": [], "serials": {}, "equip": [], "daily": {}, "log": []}
 
 
-def pick_card(rng, by_tier, rarity, type_weights):
-    """Pick a template of this rarity; if none exist, step down a tier."""
-    for r in RARITIES[RANK[rarity]::-1]:
-        types = {t: w for t, w in type_weights.items() if by_tier.get(r, {}).get(t)}
-        if types:
-            t = weighted(rng, types)
-            return rng.choice(by_tier[r][t])
-    return None
+def add_rookies(pool, stats):
+    """RC: a player's brawler with 5 or fewer tracked games (and performances on it)."""
+    games_on = {}
+    for sp in stats.get("players", []):
+        for b in sp.get("brawlers", []):
+            games_on[(sp["player"], b["id"])] = b.get("games", 0)
+    for k, t in pool.items():
+        d = t["d"]
+        rc = False
+        if t["type"] == "brawler":
+            rc = (d.get("games") or 0) <= 5
+        elif t["type"] == "perf" and d.get("kind") in ("me", "partner"):
+            rc = games_on.get((d.get("tag"), d["brawler"]["id"]), 99) <= 5
+        t["rc"] = rc
 
 
-def price_of(tpl, finish, muts, cfg):
-    p = cfg["prices"]["base"][tpl["rarity"]] * (1 + 0.8 * tpl.get("close", 0))
-    if finish:
-        p *= cfg["prices"]["finish"].get(finish, 1)
-    mm = {m["id"]: m["mult"] for m in cfg["mutations"]["list"]}
-    for m in muts:
-        p *= mm.get(m, 1)
-    return round(p, 2) if p < 100 else round(p)
+def number_cards(pool, state):
+    nums = state.setdefault("nums", {})
+    nxt = max(nums.values() or [0]) + 1
+    order = {"player": 0, "brawler": 1, "map": 2, "perf": 3, "team": 4, "badge": 5}
+    for k in sorted(pool, key=lambda k: (order.get(pool[k]["type"], 9), k)):
+        if k not in nums:
+            nums[k] = nxt
+            nxt += 1
+        pool[k]["n"] = nums[k]
 
 
-def boost_of(price, cfg):
-    b = cfg["boost"]
-    if price <= b["freeBelow"]:
-        return 1.0
-    return round(min(b["max"], max(1.0, 1 + b["perDoubling"] * math.log2(price / b["freeBelow"]))), 2)
+def crowns_from_wins(games, ledger, since):
+    wins = sorted((g for g in games if g.get("result") == "victory" and (not since or g["time"] >= since)),
+                  key=lambda g: g["time"])
+    eq = sorted(ledger.get("equip", []), key=lambda e: e.get("time", ""))
+    total, recent = 0.0, []
+    for g in wins:
+        boost = 1.0
+        for e in eq:
+            if e.get("time", "") <= g["time"]:
+                boost = e.get("boost") or 1.0
+            else:
+                break
+        total += boost
+        recent.append({"time": g["time"], "map": g["map"], "mode": g["mode"], "crowns": round(boost, 2)})
+    cur = (eq[-1].get("boost") or 1.0) if eq else 1.0
+    return len(wins), round(total, 2), cur, recent[-25:]
 
-
-def roll_pack(seed, pack_id, pool, cfg):
-    rng = random.Random(seed)
-    by_tier = {}
-    for k in sorted(pool):
-        t = pool[k]
-        by_tier.setdefault(t["rarity"], {}).setdefault(t["type"], []).append(k)
-    pc = cfg["pack"]
-    mc = cfg["mutations"]
-    mut_table = {m["id"]: m["weight"] for m in mc["list"]}
-    cards = []
-    n = pc["normalCards"] + 1
-    for slot in range(1, n + 1):
-        special = slot == n
-        rarity = weighted(rng, pc["specialOdds"] if special else pc["normalOdds"])
-        key = pick_card(rng, by_tier, rarity, pc["typeWeights"])
-        if not key:
-            continue
-        tpl = pool[key]
-        finish = weighted(rng, pc["specialFinish"]) if special else None
-        muts = []
-        if rng.random() < (mc["chanceSpecial"] if special else mc["chanceNormal"]):
-            muts.append(weighted(rng, mut_table))
-            if rng.random() < mc["doubleChance"]:
-                second = weighted(rng, {k: v for k, v in mut_table.items() if k != muts[0]})
-                muts.append(second)
-        price = price_of(tpl, finish, muts, cfg)
-        cards.append({"uid": "p%d-%d" % (pack_id, slot), "key": key, "rarity": tpl["rarity"],
-                      "finish": finish, "muts": muts, "price": price, "boost": boost_of(price, cfg),
-                      "special": special})
-    return cards
-
-
-def snapshot_id(key, tpl):
-    h = hashlib.sha1(json.dumps([key, tpl["rarity"], tpl["d"]], sort_keys=True).encode()).hexdigest()[:8]
-    return h
-
-
-# ---------------------------------------------------------------- main
 
 def main():
     cfg = load_json(CONFIG, {})
-    state = load_json(STATE, {"processed": [], "tokens": 0.0, "nextPack": 1, "equipped": None, "log": []})
-    col = load_json(OUT, {"packs": [], "tpl": {}})
-    col.setdefault("packs", [])
-    col.setdefault("tpl", {})
+    state = load_json(STATE, {})
     now = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
-    cards_by_uid = {c["uid"]: c for p in col["packs"] for c in p["cards"]}
+    if not os.path.exists(LEDGER):
+        write_json(LEDGER, EMPTY_LEDGER)
+    ledger = load_json(LEDGER, EMPTY_LEDGER)
 
-    # 1) equip request from an issue
-    req = (os.environ.get("EQUIP_REQUEST") or "").strip()
-    reply = None
-    if req:
-        m = re.search(r"\b(p\d+-\d+)\b", req)
-        if req.lower().startswith("unequip"):
-            state["equipped"] = None
-            state["log"].append({"time": now, "by": os.environ.get("EQUIP_BY"), "unequip": True})
-            reply = "Unequipped. Wins are back to 1x."
-        elif m and m.group(1) in cards_by_uid:
-            c = cards_by_uid[m.group(1)]
-            state["equipped"] = c["uid"]
-            state["log"].append({"time": now, "by": os.environ.get("EQUIP_BY"), "uid": c["uid"]})
-            reply = "Equipped %s (%s, $%s). Every win now earns %sx packs." % (
-                c["uid"], c["rarity"], c["price"], c["boost"])
-        else:
-            reply = "Couldn't find that card. Use the Equip button on the site so the title has the card id (like `equip p12-8`)."
-        print(reply)
-        if os.environ.get("GITHUB_OUTPUT"):
-            with open(os.environ["GITHUB_OUTPUT"], "a") as f:
-                f.write("reply=" + reply.replace("\n", " ") + "\n")
-
-    # 2) new wins -> packs
     try:
         battles = fetch(cfg["source"]["battles"], "battles.json")
         stats = fetch(cfg["source"]["stats"], "stats.json")
-    except Exception as e:  # source down: keep everything as is
+    except Exception as e:
         print("::warning::Could not load ranked data: %s" % e)
-        battles, stats = None, None
+        return 0
 
-    new_packs = 0
-    if battles:
-        games = battles.get("games", [])
-        processed = set(state["processed"])
-        since = cfg.get("packsFrom")
-        wins = sorted((g for g in games if g.get("result") == "victory" and g["time"] not in processed
-                       and (not since or g["time"] >= since)), key=lambda g: g["time"])
-        pool = build_pool(games, stats) if wins else {}
-        for g in wins:
-            eq = cards_by_uid.get(state.get("equipped"))
-            mult = eq["boost"] if eq else 1.0
-            state["tokens"] = round(state.get("tokens", 0) + mult, 4)
-            first = True
-            while state["tokens"] >= 1:
-                state["tokens"] = round(state["tokens"] - 1, 4)
-                pid = state["nextPack"]
-                state["nextPack"] += 1
-                seed = "%s|%d" % (g["time"], pid)
-                cards = roll_pack(seed, pid, pool, cfg)
-                for c in cards:
-                    tpl = pool[c["key"]]
-                    sid = snapshot_id(c["key"], tpl)
-                    if sid not in col["tpl"]:
-                        col["tpl"][sid] = {"type": tpl["type"], "side": tpl["side"], "close": round(tpl["close"], 3),
-                                           "d": tpl["d"]}
-                    c["t"] = sid
-                    del c["key"]
-                    cards_by_uid[c["uid"]] = c
-                ours = [p for p in g.get("ours", []) if p.get("who") != "randoms"]
-                col["packs"].append({
-                    "id": pid, "time": now, "bonus": not first, "mult": mult,
-                    "win": {"time": g["time"], "map": g["map"], "mode": g["mode"],
-                            "brawlers": [p["brawler"] for p in ours]},
-                    "cards": cards,
-                })
-                first = False
-                new_packs += 1
-            state["processed"].append(g["time"])
+    games = battles.get("games", [])
+    pool = build_pool(games, stats)
+    add_rookies(pool, stats)
+    number_cards(pool, state)
 
-    # 3) write out
-    eq = cards_by_uid.get(state.get("equipped"))
-    total_wins = len(state["processed"])
-    col.update({
+    tracked = [p["player"] for p in stats.get("players", [])]
+    names = {}
+    for g in games:
+        for p in g.get("ours", []):
+            if p.get("tag") in tracked:
+                names[p["tag"]] = p.get("name")
+
+    n_wins, crowns, mult, recent = crowns_from_wins(games, ledger, cfg.get("packsFrom"))
+    pool_doc = {
         "updated": now,
-        "repo": os.environ.get("GITHUB_REPOSITORY") or col.get("repo"),
-        "equipped": state.get("equipped"),
-        "multiplier": eq["boost"] if eq else 1.0,
-        "tokens": state.get("tokens", 0),
-        "wins": total_wins,
-        "equipLog": state["log"][-20:],
-        "mutations": {m["id"]: {"name": m["name"], "mult": m["mult"]} for m in cfg["mutations"]["list"]},
-        "finishes": cfg["prices"]["finish"],
-        "odds": {"normal": cfg["pack"]["normalOdds"], "special": cfg["pack"]["specialOdds"],
-                 "finish": cfg["pack"]["specialFinish"], "normalCards": cfg["pack"]["normalCards"],
-                 "mutNormal": cfg["mutations"]["chanceNormal"], "mutSpecial": cfg["mutations"]["chanceSpecial"]},
-        "prices": cfg["prices"]["base"],
-        "boostCfg": cfg["boost"],
-    })
-    state["log"] = state["log"][-200:]
+        "repo": os.environ.get("GITHUB_REPOSITORY") or cfg.get("repo"),
+        "players": [{"tag": t, "name": names.get(t)} for t in tracked],
+        "economy": cfg["economy"],
+        "cards": {k: {"n": t["n"], "type": t["type"], "rarity": t["rarity"], "close": round(t["close"], 3),
+                      "side": t["side"], "rc": t["rc"], "d": t["d"]} for k, t in pool.items()},
+    }
+    old_pool = load_json(POOL_OUT, {})
+    old_earn = load_json(EARN_OUT, {})
+    earn_doc = {"updated": now, "wins": n_wins, "crowns": crowns, "multiplier": mult, "recent": recent,
+                "games": len(games)}
+    # only rewrite when something real changed, so we don't commit every 15 minutes
+    if {k: v for k, v in old_pool.items() if k != "updated"} != {k: v for k, v in pool_doc.items() if k != "updated"}:
+        write_json(POOL_OUT, pool_doc, compact=True)
+    if {k: v for k, v in old_earn.items() if k != "updated"} != {k: v for k, v in earn_doc.items() if k != "updated"}:
+        write_json(EARN_OUT, earn_doc)
     write_json(STATE, state)
-    write_json(OUT, col, compact=True)
-    print("wins processed: %d, new packs: %d, total packs: %d, multiplier: %sx" % (
-        total_wins, new_packs, len(col["packs"]), col["multiplier"]))
+    print("wins: %d, crowns earned: %s, multiplier: %sx, cards in pool: %d" % (n_wins, crowns, mult, len(pool)))
+    return 0
 
 
 if __name__ == "__main__":

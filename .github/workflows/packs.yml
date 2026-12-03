@@ -5,8 +5,6 @@ on:
     # 5 minutes after brawl-ranked2 polls, so new wins are already published.
     # Hours are UTC; 08-13 UTC is overnight in PT and skipped.
     - cron: "12,27,42,57 0-7,14-23 * * *"
-  issues:
-    types: [opened]          # "equip p12-8" / "unequip" from the site's Equip button
   workflow_dispatch: {}
   push:
     branches: [main]
@@ -14,7 +12,6 @@ on:
 
 permissions:
   contents: write
-  issues: write
   actions: write
   pages: write
   id-token: write
@@ -25,8 +22,6 @@ concurrency:
 
 jobs:
   packs:
-    # Ignore issues that aren't equip requests.
-    if: ${{ github.event_name != 'issues' || startsWith(github.event.issue.title, 'equip') || startsWith(github.event.issue.title, 'unequip') }}
     runs-on: ubuntu-latest
     timeout-minutes: 10
     outputs:
@@ -34,12 +29,8 @@ jobs:
     steps:
       - uses: actions/checkout@v7
 
-      - name: Open packs for new wins (and handle equip)
-        id: run
-        env:
-          EQUIP_REQUEST: ${{ github.event_name == 'issues' && github.event.issue.title || '' }}
-          EQUIP_BY: ${{ github.event_name == 'issues' && github.event.issue.user.login || '' }}
-        run: python3 scripts/packs.py
+      - name: Update card pool and Crowns from wins
+        run: python3 scripts/engine.py
 
       - name: Commit
         id: commit
@@ -55,14 +46,6 @@ jobs:
             for i in 1 2 3; do git pull -q --rebase && git push -q && break; sleep 5; done
             echo "changed=true" >> "$GITHUB_OUTPUT"
           fi
-
-      - name: Reply to equip request
-        if: ${{ github.event_name == 'issues' }}
-        env:
-          GH_TOKEN: ${{ github.token }}
-          REPLY: ${{ steps.run.outputs.reply }}
-          NUM: ${{ github.event.issue.number }}
-        run: gh issue close "$NUM" --repo "${{ github.repository }}" --comment "${REPLY:-Done.}"
 
       # GitHub turns off schedules after 60 days without repo activity.
       - name: Keep schedule enabled

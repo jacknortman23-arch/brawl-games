@@ -1,49 +1,91 @@
 {
-  "_help": "Brawl Packs settings. Edit and push; the Action rebuilds on its own. Odds are weights (they don't need to add up to 1).",
+  "_help": "Brawl Packs settings. Edit and push; the Action republishes on its own.",
 
   "source": {
-    "_help": "Where the ranked data comes from (the brawl-ranked2 site's published files).",
     "battles": "https://raw.githubusercontent.com/yawoozee/brawl-ranked2/main/docs/battles.json",
     "stats": "https://raw.githubusercontent.com/yawoozee/brawl-ranked2/main/docs/stats.json"
   },
 
   "packsFrom": null,
-  "_packsFromHelp": "ISO time like \"2026-12-03T00:00:00Z\". Wins before this don't earn packs. null = every tracked win counts.",
+  "_packsFromHelp": "ISO time like \"2026-12-03T00:00:00Z\". Wins before this earn no Crowns. null = every tracked win counts.",
 
-  "pack": {
-    "normalCards": 7,
-    "normalOdds":  { "common": 60, "rare": 27, "epic": 10, "legendary": 2.5, "mythic": 0.5 },
-    "specialOdds": { "rare": 45, "epic": 35, "legendary": 15, "mythic": 5 },
-    "specialFinish": { "holo": 65, "fullart": 35 },
-    "typeWeights": { "perf": 30, "team": 12, "brawler": 18, "map": 12, "badge": 12, "player": 16 }
-  },
+  "economy": {
+    "_help": "Every win pays 1 Crown x the equipped card's boost. Each pack costs Crowns and holds ONE card. The site tunes each pack's odds so the average card is worth `targetReturn` Crowns per Crown spent.",
+    "targetReturn": 0.95,
+    "rarityValue": { "common": 0.3, "rare": 1, "epic": 3, "legendary": 9, "mythic": 30 },
+    "closeBonus": 0.8,
+    "rcMult": 1.3,
+    "insertMult": 1.8,
+    "parallels": [
+      { "id": "refractor",    "name": "Refractor",        "of": null, "mult": 1.5 },
+      { "id": "prism",        "name": "Prism Refractor",  "of": null, "mult": 2 },
+      { "id": "green",        "name": "Green Refractor",  "of": 99,   "mult": 3 },
+      { "id": "gold",         "name": "Gold Refractor",   "of": 50,   "mult": 5 },
+      { "id": "orange",       "name": "Orange Refractor", "of": 25,   "mult": 9 },
+      { "id": "black",        "name": "Black Refractor",  "of": 10,   "mult": 18 },
+      { "id": "red",          "name": "Red Refractor",    "of": 5,    "mult": 35 },
+      { "id": "superfractor", "name": "SuperFractor",     "of": 1,    "mult": 150 }
+    ],
+    "hits": [
+      { "id": "relic",     "name": "Match-Worn Relic",  "mult": 2.5 },
+      { "id": "auto",      "name": "Certified Autograph", "mult": 4 },
+      { "id": "patchauto", "name": "Patch Autograph",   "mult": 10 }
+    ],
+    "grades": [
+      { "g": 10, "label": "GEM MT", "w": 8,  "mult": 3 },
+      { "g": 9,  "label": "MINT",   "w": 32, "mult": 1.6 },
+      { "g": 8,  "label": "NM-MT",  "w": 30, "mult": 1.1 },
+      { "g": 7,  "label": "NM",     "w": 18, "mult": 0.85 },
+      { "g": 6,  "label": "EX-MT",  "w": 12, "mult": 0.7 }
+    ],
+    "boost": { "_help": "Equipped card boost = 1 + perDoubling x log2(value), between 1 and max.", "perDoubling": 0.12, "max": 3 },
 
-  "mutations": {
-    "_help": "chance = odds a card gets a mutation (normal slots / special slot). mult = how much it multiplies the price.",
-    "chanceNormal": 0.05,
-    "chanceSpecial": 0.15,
-    "doubleChance": 0.06,
-    "list": [
-      { "id": "gold",     "name": "Gold",     "weight": 30, "mult": 2 },
-      { "id": "frozen",   "name": "Frozen",   "weight": 22, "mult": 2.5 },
-      { "id": "shadow",   "name": "Shadow",   "weight": 18, "mult": 3 },
-      { "id": "glitched", "name": "Glitched", "weight": 14, "mult": 4 },
-      { "id": "rainbow",  "name": "Rainbow",  "weight": 10, "mult": 6 },
-      { "id": "diamond",  "name": "Diamond",  "weight": 5,  "mult": 8 },
-      { "id": "void",     "name": "Void",     "weight": 1,  "mult": 15 }
-    ]
-  },
+    "tiers": [
+      { "price": 1,  "id": "value",    "name": "Value",    "tag": "1 card · base heavy",
+        "rarity": { "common": 80, "rare": 17, "epic": 3 },
+        "insert": 0.05, "graded": 0.01,
+        "par": { "refractor": 0.08, "prism": 0.03, "green": 0.006, "gold": 0.003, "orange": 0.0012, "black": 0.0005, "red": 0.00025, "superfractor": 0.00003 },
+        "hit": { "relic": 0.006, "auto": 0.004, "patchauto": 0.0003 } },
+      { "price": 2,  "id": "retail",   "name": "Retail",   "tag": "1 card · more color",
+        "rarity": { "common": 55, "rare": 35, "epic": 9, "legendary": 1 },
+        "insert": 0.07, "graded": 0.015,
+        "par": { "refractor": 0.1, "prism": 0.04, "green": 0.01, "gold": 0.005, "orange": 0.002, "black": 0.0008, "red": 0.0004, "superfractor": 0.00005 },
+        "hit": { "relic": 0.012, "auto": 0.008, "patchauto": 0.0006 } },
+      { "price": 5,  "id": "blaster",  "name": "Blaster",  "tag": "1 card · inserts up",
+        "rarity": { "common": 25, "rare": 50, "epic": 20, "legendary": 5 },
+        "insert": 0.12, "graded": 0.03,
+        "par": { "refractor": 0.14, "prism": 0.06, "green": 0.02, "gold": 0.01, "orange": 0.004, "black": 0.0016, "red": 0.0008, "superfractor": 0.0001 },
+        "hit": { "relic": 0.04, "auto": 0.025, "patchauto": 0.002 } },
+      { "price": 10, "id": "hobby",    "name": "Hobby",    "tag": "1 card · real hit odds",
+        "rarity": { "common": 10, "rare": 45, "epic": 35, "legendary": 9, "mythic": 1 },
+        "insert": 0.18, "graded": 0.06,
+        "par": { "refractor": 0.18, "prism": 0.08, "green": 0.04, "gold": 0.02, "orange": 0.01, "black": 0.004, "red": 0.002, "superfractor": 0.0003 },
+        "hit": { "relic": 0.1, "auto": 0.07, "patchauto": 0.008 } },
+      { "price": 20, "id": "jumbo",    "name": "Jumbo",    "tag": "1 card · no commons",
+        "rarity": { "rare": 30, "epic": 45, "legendary": 21, "mythic": 4 },
+        "insert": 0.25, "graded": 0.1,
+        "par": { "refractor": 0.2, "prism": 0.1, "green": 0.06, "gold": 0.035, "orange": 0.018, "black": 0.008, "red": 0.004, "superfractor": 0.0007 },
+        "hit": { "relic": 0.16, "auto": 0.12, "patchauto": 0.018 } },
+      { "price": 50, "id": "platinum", "name": "Platinum", "tag": "1 card · epic or better",
+        "rarity": { "epic": 45, "legendary": 45, "mythic": 10 },
+        "insert": 0.35, "graded": 0.18,
+        "par": { "refractor": 0.2, "prism": 0.12, "green": 0.09, "gold": 0.06, "orange": 0.035, "black": 0.016, "red": 0.008, "superfractor": 0.0015 },
+        "hit": { "relic": 0.25, "auto": 0.2, "patchauto": 0.04 } }
+    ],
 
-  "prices": {
-    "_help": "Base price by rarity in $. Cards near the extreme end of their rarity (best or worst) go up to 1.8x. Finish and mutations multiply on top.",
-    "base": { "common": 0.5, "rare": 3, "epic": 15, "legendary": 75, "mythic": 400 },
-    "finish": { "holo": 2, "fullart": 3.5 }
-  },
-
-  "boost": {
-    "_help": "Win multiplier from the equipped card: 1 + perDoubling x log2(price / freeBelow), between 1 and max. Each win earns that many packs; fractions carry over.",
-    "perDoubling": 0.2,
-    "freeBelow": 2,
-    "max": 5
+    "daily": {
+      "_help": "Resets at midnight Pacific. The free drop plus `pick` deals from the rotation each day. Each can be claimed once per day by anyone.",
+      "free": { "id": "free", "name": "Daily Drop", "packs": [1], "price": 0 },
+      "pick": 2,
+      "rotation": [
+        { "id": "value10",  "name": "Value Bundle",  "packs": [1, 1, 1, 1, 1, 1, 1, 1, 1, 1], "price": 8 },
+        { "id": "retail5",  "name": "Retail Stack",  "packs": [2, 2, 2, 2, 2], "price": 9 },
+        { "id": "blaster3", "name": "Blaster Box",   "packs": [5, 5, 5], "price": 13 },
+        { "id": "mixer",    "name": "The Mixer",     "packs": [1, 2, 5, 10], "price": 16 },
+        { "id": "hobby2",   "name": "Hobby Double",  "packs": [10, 10], "price": 18 },
+        { "id": "jumbohob", "name": "Jumbo + Hobby", "packs": [20, 10], "price": 27 },
+        { "id": "plat",     "name": "Platinum Night","packs": [50], "price": 45 }
+      ]
+    }
   }
 }

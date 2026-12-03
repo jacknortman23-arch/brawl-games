@@ -1,0 +1,159 @@
+{
+ "updated": "2026-12-03T21:45:47Z",
+ "wins": 82,
+ "crowns": 82.0,
+ "multiplier": 1.0,
+ "recent": [
+  {
+   "time": "2026-12-01T00:20:44Z",
+   "map": "Hideout",
+   "mode": "bounty",
+   "crowns": 1.0
+  },
+  {
+   "time": "2026-12-01T00:34:41Z",
+   "map": "Layer Cake",
+   "mode": "bounty",
+   "crowns": 1.0
+  },
+  {
+   "time": "2026-12-01T20:26:56Z",
+   "map": "Shooting Star",
+   "mode": "bounty",
+   "crowns": 1.0
+  },
+  {
+   "time": "2026-12-01T20:32:45Z",
+   "map": "Gem Fort",
+   "mode": "gemGrab",
+   "crowns": 1.0
+  },
+  {
+   "time": "2026-12-01T20:36:18Z",
+   "map": "Parallel Plays",
+   "mode": "hotZone",
+   "crowns": 1.0
+  },
+  {
+   "time": "2026-12-01T20:39:59Z",
+   "map": "Hideout",
+   "mode": "bounty",
+   "crowns": 1.0
+  },
+  {
+   "time": "2026-12-01T20:47:08Z",
+   "map": "Shooting Star",
+   "mode": "bounty",
+   "crowns": 1.0
+  },
+  {
+   "time": "2026-12-01T20:49:25Z",
+   "map": "Parallel Plays",
+   "mode": "hotZone",
+   "crowns": 1.0
+  },
+  {
+   "time": "2026-12-01T20:57:06Z",
+   "map": "Flaring Phoenix",
+   "mode": "knockout",
+   "crowns": 1.0
+  },
+  {
+   "time": "2026-12-01T21:02:36Z",
+   "map": "Undermine",
+   "mode": "gemGrab",
+   "crowns": 1.0
+  },
+  {
+   "time": "2026-12-01T21:08:09Z",
+   "map": "Hot Potato",
+   "mode": "heist",
+   "crowns": 1.0
+  },
+  {
+   "time": "2026-12-01T21:11:05Z",
+   "map": "Dueling Beetles",
+   "mode": "hotZone",
+   "crowns": 1.0
+  },
+  {
+   "time": "2026-12-01T21:25:56Z",
+   "map": "Double Swoosh",
+   "mode": "gemGrab",
+   "crowns": 1.0
+  },
+  {
+   "time": "2026-12-01T21:36:23Z",
+   "map": "Gem Fort",
+   "mode": "gemGrab",
+   "crowns": 1.0
+  },
+  {
+   "time": "2026-12-01T21:38:01Z",
+   "map": "Gem Fort",
+   "mode": "gemGrab",
+   "crowns": 1.0
+  },
+  {
+   "time": "2026-12-01T21:42:03Z",
+   "map": "Double Swoosh",
+   "mode": "gemGrab",
+   "crowns": 1.0
+  },
+  {
+   "time": "2026-12-01T21:46:03Z",
+   "map": "Double Swoosh",
+   "mode": "gemGrab",
+   "crowns": 1.0
+  },
+  {
+   "time": "2026-12-01T22:01:31Z",
+   "map": "Out in the Open",
+   "mode": "knockout",
+   "crowns": 1.0
+  },
+  {
+   "time": "2026-12-01T22:04:51Z",
+   "map": "Out in the Open",
+   "mode": "knockout",
+   "crowns": 1.0
+  },
+  {
+   "time": "2026-12-02T23:46:50Z",
+   "map": "Out in the Open",
+   "mode": "knockout",
+   "crowns": 1.0
+  },
+  {
+   "time": "2026-12-02T23:49:42Z",
+   "map": "Layer Cake",
+   "mode": "bounty",
+   "crowns": 1.0
+  },
+  {
+   "time": "2026-12-02T23:55:47Z",
+   "map": "New Horizons",
+   "mode": "knockout",
+   "crowns": 1.0
+  },
+  {
+   "time": "2026-12-02T23:58:54Z",
+   "map": "Parallel Plays",
+   "mode": "hotZone",
+   "crowns": 1.0
+  },
+  {
+   "time": "2026-12-03T00:12:54Z",
+   "map": "Out in the Open",
+   "mode": "knockout",
+   "crowns": 1.0
+  },
+  {
+   "time": "2026-12-03T00:18:56Z",
+   "map": "Shooting Star",
+   "mode": "bounty",
+   "crowns": 1.0
+  }
+ ],
+ "games": 195
+}

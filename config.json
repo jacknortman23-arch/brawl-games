@@ -947,7 +947,7 @@
       "badge": 9,
       "player": 12,
       "rival": 10,
-      "nemesis": 7,
+      "nemesis": 3,
       "duo": 7,
       "record": 6,
       "mode": 4
@@ -1043,6 +1043,9 @@
         "#ff6aa8",
         "#59b6ff"
       ]
-    }
+    },
+    "randomWeight": 0.2,
+    "duoPlayerWeight": 12,
+    "_whoHelp": "randomWeight: how likely a card about a random teammate or opponent is, compared with a card about the duo (1 = equal). duoPlayerWeight: extra pull for the two duo player cards."
   }
 }

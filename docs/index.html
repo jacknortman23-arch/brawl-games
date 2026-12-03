@@ -1218,18 +1218,26 @@ window.BADGE_ICONS = {"flawless":{"icon":"<path d=\"M12 24 21 11h22l9 13-20 30z\
   function logIt(L, entry) { entry.t = new Date().toISOString(); entry.by = ME || "someone"; L.log.push(entry); }
 
   // ================================================================ economy
+  // who a card is about: the duo's cards come up far more often than randoms and opponents
+  function keyW(t) {
+    var d = t.d, R = ECO.randomWeight != null ? ECO.randomWeight : .2;
+    if (t.type === "player") return d.kind === "random" ? R : (ECO.duoPlayerWeight || 12);
+    if (t.type === "nemesis") return 1;
+    if (d.kind === "random" || d.kind === "enemy") return R;
+    return 1;
+  }
   function baseVal(t) { return ECO.rarityValue[t.rarity] * (1 + ECO.closeBonus * (t.close || 0)) * (t.rc ? ECO.rcMult : 1); }
   var AVG_INS = 1.8;
   function insMult(ins) { return (ECO.insertSpecial && ECO.insertSpecial[ins]) || ECO.insertMult; }
   function indexPool() {
     BYRT = {}; AVG = {};
     if (ECO.typeWeights) Object.keys(ECO.typeWeights).forEach(function (k) { if (k[0] !== "_") TYPE_W[k] = ECO.typeWeights[k]; });
-    var sw = 0, sm = 0; Object.keys(POOL.cards).forEach(function (k) { var t = POOL.cards[k], w = TYPE_W[t.type] || 1; sw += w; sm += w * insExp(t); });
+    var sw = 0, sm = 0; Object.keys(POOL.cards).forEach(function (k) { var t = POOL.cards[k], w = (TYPE_W[t.type] || 1) * keyW(t); sw += w; sm += w * insExp(t); });
     AVG_INS = sw ? sm / sw : ECO.insertMult;
     Object.keys(POOL.cards).forEach(function (k) { var t = POOL.cards[k]; ((BYRT[t.rarity] = BYRT[t.rarity] || {})[t.type] = BYRT[t.rarity][t.type] || []).push(k); });
     RAR.forEach(function (r) {
       var tw = 0, s = 0, types = BYRT[r] || {};
-      Object.keys(types).forEach(function (ty) { var ks = types[ty], a = 0; ks.forEach(function (k) { a += baseVal(POOL.cards[k]); }); a /= ks.length; s += TYPE_W[ty] * a; tw += TYPE_W[ty]; });
+      Object.keys(types).forEach(function (ty) { var ks = types[ty], a = 0, ww = 0; ks.forEach(function (k) { var w = keyW(POOL.cards[k]); a += w * baseVal(POOL.cards[k]); ww += w; }); a /= ww; s += TYPE_W[ty] * a; tw += TYPE_W[ty]; });
       if (tw) AVG[r] = s / tw;
     });
     MODELS = {};
@@ -1277,7 +1285,8 @@ window.BADGE_ICONS = {"flawless":{"icon":"<path d=\"M12 24 21 11h22l9 13-20 30z\
     var m = MODELS[price], r = weighted(m.rw), types = {}, ty;
     for (ty in (BYRT[r] || {})) types[ty] = TYPE_W[ty];
     ty = weighted(types);
-    var k = pick(BYRT[r][ty]), t = POOL.cards[k];
+    var kw = {}; BYRT[r][ty].forEach(function (x) { kw[x] = keyW(POOL.cards[x]); });
+    var k = weighted(kw), t = POOL.cards[k];
     var g = null;
     if (rnd() < m.pGrade) { var gw = {}; ECO.grades.forEach(function (x) { gw[x.g] = x.w; }); g = +weighted(gw); }
     return { k: k, ins: rnd() < m.pIns ? insertFor(t) : null, par: cat(m.par), hit: cat(m.hit), gr: g, tier: price };

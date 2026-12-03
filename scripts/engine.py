@@ -341,20 +341,22 @@ def build_pool(games, stats):
                   "ratings": {k: v.get("rating") for k, v in (c.get("ratings") or {}).items()},
                   "showcase": c.get("showcase") or (c.get("top") or [None])[0]},
         }
-    # --- rival cards: each tracked player's record against an enemy brawler
-    for sp in stats.get("players", []):
-        tot = sp.get("totals", {})
+    # --- rival cards: the duo's record against an enemy brawler (they always queue together)
+    sp0 = (stats.get("players") or [None])[0]
+    if sp0:
+        tot = sp0.get("totals", {})
         p0 = tot.get("wins", 0) / max(1, tot.get("wins", 0) + tot.get("losses", 0))
-        for m in sp.get("matchups", []):
+        duo_name = " & ".join(n for n in (names.get(t) for t in tracked) if n) or "The Duo"
+        for m in sp0.get("matchups", []):
             w, l = m.get("wins", 0), m.get("losses", 0)
             if w + l < 3:
                 continue
             z = winz(w, l, p0)
             rar, close = tier_from_z(z)
-            pool["rival:%s:%s" % (sp["player"], m["id"])] = {
+            pool["rival:duo:%s" % m["id"]] = {
                 "type": "rival", "rarity": rar, "close": close, "side": "good" if z >= 0 else "bad",
-                "d": {"brawler": {"id": m["id"], "name": m["name"]}, "name": names.get(sp["player"], sp.get("name")),
-                      "kind": who_kind(sp["player"]), "wins": w, "losses": l, "games": m.get("games"), "winPct": pct(w, l)}}
+                "d": {"brawler": {"id": m["id"], "name": m["name"]}, "name": duo_name, "kind": "duo",
+                      "wins": w, "losses": l, "games": m.get("games"), "winPct": pct(w, l)}}
 
     # --- nemesis cards: opponents who starred or went off against us in a loss
     nem = []

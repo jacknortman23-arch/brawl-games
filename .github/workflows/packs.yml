@@ -1,0 +1,88 @@
+name: Packs
+
+on:
+  schedule:
+    # 5 minutes after brawl-ranked2 polls, so new wins are already published.
+    # Hours are UTC; 08-13 UTC is overnight in PT and skipped.
+    - cron: "12,27,42,57 0-7,14-23 * * *"
+  issues:
+    types: [opened]          # "equip p12-8" / "unequip" from the site's Equip button
+  workflow_dispatch: {}
+  push:
+    branches: [main]
+    paths: ["config.json", "docs/index.html", "scripts/**", ".github/workflows/**"]
+
+permissions:
+  contents: write
+  issues: write
+  actions: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: packs
+  cancel-in-progress: false
+
+jobs:
+  packs:
+    # Ignore issues that aren't equip requests.
+    if: ${{ github.event_name != 'issues' || startsWith(github.event.issue.title, 'equip') || startsWith(github.event.issue.title, 'unequip') }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    outputs:
+      changed: ${{ steps.commit.outputs.changed }}
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Open packs for new wins (and handle equip)
+        id: run
+        env:
+          EQUIP_REQUEST: ${{ github.event_name == 'issues' && github.event.issue.title || '' }}
+          EQUIP_BY: ${{ github.event_name == 'issues' && github.event.issue.user.login || '' }}
+        run: python3 scripts/packs.py
+
+      - name: Commit
+        id: commit
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data docs
+          if git diff --cached --quiet; then
+            echo "No changes"
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+          else
+            git commit -q -m "Update packs"
+            for i in 1 2 3; do git pull -q --rebase && git push -q && break; sleep 5; done
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Reply to equip request
+        if: ${{ github.event_name == 'issues' }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPLY: ${{ steps.run.outputs.reply }}
+          NUM: ${{ github.event.issue.number }}
+        run: gh issue close "$NUM" --repo "${{ github.repository }}" --comment "${REPLY:-Done.}"
+
+      # GitHub turns off schedules after 60 days without repo activity.
+      - name: Keep schedule enabled
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api -X PUT "repos/${{ github.repository }}/actions/workflows/packs.yml/enable" || true
+
+  deploy:
+    needs: packs
+    if: ${{ !cancelled() && needs.packs.result == 'success' && (needs.packs.outputs.changed == 'true' || github.event_name == 'push' || github.event_name == 'workflow_dispatch') }}
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: main
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: docs
+      - id: deployment
+        uses: actions/deploy-pages@v5

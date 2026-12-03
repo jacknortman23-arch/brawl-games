@@ -1,0 +1,49 @@
+{
+  "_help": "Brawl Packs settings. Edit and push; the Action rebuilds on its own. Odds are weights (they don't need to add up to 1).",
+
+  "source": {
+    "_help": "Where the ranked data comes from (the brawl-ranked2 site's published files).",
+    "battles": "https://raw.githubusercontent.com/yawoozee/brawl-ranked2/main/docs/battles.json",
+    "stats": "https://raw.githubusercontent.com/yawoozee/brawl-ranked2/main/docs/stats.json"
+  },
+
+  "packsFrom": null,
+  "_packsFromHelp": "ISO time like \"2026-12-03T00:00:00Z\". Wins before this don't earn packs. null = every tracked win counts.",
+
+  "pack": {
+    "normalCards": 7,
+    "normalOdds":  { "common": 60, "rare": 27, "epic": 10, "legendary": 2.5, "mythic": 0.5 },
+    "specialOdds": { "rare": 45, "epic": 35, "legendary": 15, "mythic": 5 },
+    "specialFinish": { "holo": 65, "fullart": 35 },
+    "typeWeights": { "perf": 30, "team": 12, "brawler": 18, "map": 12, "badge": 12, "player": 16 }
+  },
+
+  "mutations": {
+    "_help": "chance = odds a card gets a mutation (normal slots / special slot). mult = how much it multiplies the price.",
+    "chanceNormal": 0.05,
+    "chanceSpecial": 0.15,
+    "doubleChance": 0.06,
+    "list": [
+      { "id": "gold",     "name": "Gold",     "weight": 30, "mult": 2 },
+      { "id": "frozen",   "name": "Frozen",   "weight": 22, "mult": 2.5 },
+      { "id": "shadow",   "name": "Shadow",   "weight": 18, "mult": 3 },
+      { "id": "glitched", "name": "Glitched", "weight": 14, "mult": 4 },
+      { "id": "rainbow",  "name": "Rainbow",  "weight": 10, "mult": 6 },
+      { "id": "diamond",  "name": "Diamond",  "weight": 5,  "mult": 8 },
+      { "id": "void",     "name": "Void",     "weight": 1,  "mult": 15 }
+    ]
+  },
+
+  "prices": {
+    "_help": "Base price by rarity in $. Cards near the extreme end of their rarity (best or worst) go up to 1.8x. Finish and mutations multiply on top.",
+    "base": { "common": 0.5, "rare": 3, "epic": 15, "legendary": 75, "mythic": 400 },
+    "finish": { "holo": 2, "fullart": 3.5 }
+  },
+
+  "boost": {
+    "_help": "Win multiplier from the equipped card: 1 + perDoubling x log2(price / freeBelow), between 1 and max. Each win earns that many packs; fractions carry over.",
+    "perDoubling": 0.2,
+    "freeBelow": 2,
+    "max": 5
+  }
+}

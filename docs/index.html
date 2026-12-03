@@ -561,6 +561,15 @@ footer { margin-top: 50px; color: var(--muted); font-size: 14px; text-align: cen
 .cd.wide .dyn { top: 4%; } .cd.wide .dyn b { font-size: 4.6cqw; }
 .cd.wide .logo { top: 5.5%; }
 
+/* full-body renders */
+.sub img { bottom: 12%; height: 90%; max-width: 104%; }
+.sub img.head { height: 70%; bottom: 16%; }
+.f-none {}
+.trio img { height: 108%; max-width: 118%; }
+.np .md img { width: 120%; height: 120%; object-fit: cover; object-position: 50% 8%; }
+.pk .art img { height: 96%; }
+.pk .art img:nth-child(1), .pk .art img:nth-child(2) { height: 78%; }
+
 </style>
 </head>
 <body>
@@ -650,8 +659,10 @@ window.BADGE_ICONS = {"flawless":{"icon":"<path d=\"M12 24 21 11h22l9 13-20 30z\
   function pick(arr) { return arr[Math.floor(rnd() * arr.length)]; }
   function weighted(obj) { var tot = 0, k; for (k in obj) if (obj[k] > 0) tot += obj[k]; var x = rnd() * tot; for (k in obj) { if (obj[k] > 0) { x -= obj[k]; if (x <= 0) return k; } } return Object.keys(obj).filter(function (k) { return obj[k] > 0; }).pop(); }
   function clone(o) { return JSON.parse(JSON.stringify(o)); }
-  function img(src, cls) { return src ? '<img class="' + (cls || "") + '" src="' + esc(src) + '" alt="" loading="lazy" decoding="async" onerror="this.classList.add(\'broken\')">' : ""; }
-  function bImg(b) { return b && b.id ? CDN + "brawlers/borderless/" + b.id + ".png" : null; }
+  // full-body 3D render; if a brawler has none, fall back to the headshot, then to the letter placeholder
+  var IMG_ERR = "if(this.src.indexOf('/brawlers/model/')>0){this.src=this.src.replace('/brawlers/model/','/brawlers/borderless/');this.classList.add('head')}else{this.classList.add('broken')}";
+  function img(src, cls) { return src ? '<img class="' + (cls || "") + '" src="' + esc(src) + '" alt="" loading="lazy" decoding="async" onerror="' + IMG_ERR + '">' : ""; }
+  function bImg(b) { return b && b.id ? CDN + "brawlers/model/" + b.id + ".png" : null; }
   function mapImg(id) { return id ? CDN + "maps/regular/" + id + ".png" : null; }
   function modeImg(mid) { return mid != null ? CDN + "game-modes/regular/" + (48000000 + mid) + ".png" : null; }
   function toast(msg, bad) { var t = document.createElement("div"); t.className = "toast" + (bad ? " bad" : ""); t.textContent = msg; document.body.appendChild(t); setTimeout(function () { t.remove(); }, 3400); }

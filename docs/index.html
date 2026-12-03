@@ -1335,6 +1335,49 @@ window.BADGE_ICONS = {"flawless":{"icon":"<path d=\"M12 24 21 11h22l9 13-20 30z\
     return { date: date, deals: out };
   }
 
+  // ================================================================ keep owned cards current
+  // Every time the site loads, owned cards are brought up to date with the current card list and settings:
+  // fresh stats/rarity, renamed or merged cards remapped, retired parallels/inserts/hits converted, value + boost recomputed.
+  function remapKey(k) {
+    if (POOL.cards[k]) return k;
+    var m = /^rival:#[^:]+:(\d+)$/.exec(k); if (m && POOL.cards["rival:duo:" + m[1]]) return "rival:duo:" + m[1];
+    return null;
+  }
+  function closestPar(old) {
+    var act = activePars();
+    if (!old || !old.of) return "refractor";
+    var best = null; act.forEach(function (p) { if (!p.of) return; if (!best || Math.abs(Math.log(p.of / old.of)) < Math.abs(Math.log(best.of / old.of))) best = p; });
+    return best ? best.id : "refractor";
+  }
+  function migrateCard(L, c) {
+    var before = JSON.stringify([c.k, c.s, c.par, c.ser, c.of, c.ins, c.hit, c.gr, c.v, c.b]);
+    var k = remapKey(c.k);
+    if (k) { var t = POOL.cards[k]; c.k = k; c.s = { n: t.n, type: t.type, rarity: t.rarity, close: t.close, side: t.side, rc: t.rc, d: t.d }; }
+    var pi = c.par && parInfo(c.par);
+    if (c.par && (!pi || pi.retired)) {
+      var np = closestPar(pi), npi = parInfo(np);
+      c.par = np;
+      if (npi.of) {
+        var key = c.k + "|" + np, taken = L.serials[key] || (L.serials[key] = []);
+        var ser = c.ser && c.ser <= npi.of && taken.indexOf(c.ser) < 0 ? c.ser : null;
+        if (!ser) { for (var i = 1; i <= npi.of; i++) if (taken.indexOf(i) < 0) { ser = i; break; } }
+        if (ser) { taken.push(ser); c.ser = ser; c.of = npi.of; } else { c.par = "refractor"; c.ser = null; c.of = null; }
+      } else { c.ser = null; c.of = null; }
+    } else if (pi && pi.of && c.of !== pi.of) { c.of = pi.of; if (c.ser > pi.of) c.ser = pi.of; }
+    if (c.ins && !INS[c.ins]) c.ins = insertFor(c.s);
+    if (c.hit && !hitInfo(c.hit)) c.hit = "relic";
+    if (c.gr && !gradeInfo(c.gr)) c.gr = null;
+    c.v = valueOf(c); c.b = boostOf(c.v);
+    return JSON.stringify([c.k, c.s, c.par, c.ser, c.of, c.ins, c.hit, c.gr, c.v, c.b]) !== before;
+  }
+  function migrateAll(L) { var n = 0; L.cards.forEach(function (c) { if (migrateCard(L, c)) n++; }); return n; }
+  function upgradeOwned() {
+    var n = migrateAll(clone(LED));
+    if (!n) return Promise.resolve(0);
+    if (MODE === "view") { migrateAll(LED); return Promise.resolve(n); }
+    return commit(function (L) { return migrateAll(L); }, "Update owned cards to the latest designs and stats").then(function (m) { if (m) toast("Updated " + m + (m === 1 ? " card" : " cards") + " in the binder to the latest version"); return m; }, function () { migrateAll(LED); return n; });
+  }
+
   // ================================================================ card rendering
   var RC_SVG = '<div class="rcs"><svg viewBox="0 0 50 58"><path d="M25 1 49 7v24c0 13-11 22-24 26C12 53 1 44 1 31V7z" fill="#fff" stroke="#0b2a6f" stroke-width="2"/><path d="M25 5 45 10v21c0 11-9 18-20 22C14 49 5 42 5 31V10z" fill="none" stroke="#c8102e" stroke-width="1.6"/><text x="25" y="35" text-anchor="middle" font-family="Anton, Impact, sans-serif" font-size="22" fill="#c8102e">RC</text><path d="M16 43h18" stroke="#0b2a6f" stroke-width="2.4" stroke-linecap="round"/></svg></div>';
   var PAL = [14, 205, 268, 340, 45, 160, 222, 290, 0, 186, 30, 250, 120, 320];
@@ -2284,7 +2327,7 @@ window.BADGE_ICONS = {"flawless":{"icon":"<path d=\"M12 24 21 11h22l9 13-20 30z\
         if (MODE === "gh") { toast("Couldn't reach GitHub with the saved key, so you're in view mode.", true); MODE = "view"; return Promise.all([loadLedger(), loadEarn()]); }
         throw e;
       });
-    }).then(function () {
+    }).then(function () { return upgradeOwned().catch(function () {}); }).then(function () {
       setTab(tab);
       $("#foot").innerHTML = "Cards come from ranked games tracked on the stats site · Updated " + new Date(EARN.updated).toLocaleString() + (REPO ? ' · <a href="https://github.com/' + esc(REPO) + '">GitHub</a>' : "");
       setInterval(function () { if (document.hidden || !ov.hidden || busy) return; Promise.all([loadLedger(), loadEarn()]).then(function () { if (tab === "gallery") renderTop(); else renderTab(); }).catch(function () {}); }, 60000);

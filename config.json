@@ -1,91 +1,590 @@
 {
   "_help": "Brawl Packs settings. Edit and push; the Action republishes on its own.",
-
   "source": {
     "battles": "https://raw.githubusercontent.com/yawoozee/brawl-ranked2/main/docs/battles.json",
     "stats": "https://raw.githubusercontent.com/yawoozee/brawl-ranked2/main/docs/stats.json"
   },
-
   "packsFrom": null,
   "_packsFromHelp": "ISO time like \"2026-12-03T00:00:00Z\". Wins before this earn no Crowns. null = every tracked win counts.",
-
   "economy": {
     "_help": "Every win pays 1 Crown x the equipped card's boost. Each pack costs Crowns and holds ONE card. The site tunes each pack's odds so the average card is worth `targetReturn` Crowns per Crown spent.",
     "targetReturn": 0.95,
-    "rarityValue": { "common": 0.3, "rare": 1, "epic": 3, "legendary": 9, "mythic": 30 },
+    "rarityValue": {
+      "common": 0.3,
+      "rare": 1,
+      "epic": 3,
+      "legendary": 9,
+      "mythic": 30
+    },
     "closeBonus": 0.8,
     "rcMult": 1.3,
     "insertMult": 1.8,
     "parallels": [
-      { "id": "refractor",    "name": "Refractor",        "of": null, "mult": 1.5 },
-      { "id": "prism",        "name": "Prism Refractor",  "of": null, "mult": 2 },
-      { "id": "green",        "name": "Green Refractor",  "of": 99,   "mult": 3 },
-      { "id": "gold",         "name": "Gold Refractor",   "of": 50,   "mult": 5 },
-      { "id": "orange",       "name": "Orange Refractor", "of": 25,   "mult": 9 },
-      { "id": "black",        "name": "Black Refractor",  "of": 10,   "mult": 18 },
-      { "id": "red",          "name": "Red Refractor",    "of": 5,    "mult": 35 },
-      { "id": "superfractor", "name": "SuperFractor",     "of": 1,    "mult": 150 }
+      {
+        "id": "refractor",
+        "name": "Refractor",
+        "of": null,
+        "mult": 1.5
+      },
+      {
+        "id": "prism",
+        "name": "Prism Refractor",
+        "of": null,
+        "mult": 2
+      },
+      {
+        "id": "wave",
+        "name": "Wave Refractor",
+        "of": null,
+        "mult": 2.2
+      },
+      {
+        "id": "xfractor",
+        "name": "X-Fractor",
+        "of": null,
+        "mult": 2.5
+      },
+      {
+        "id": "purple",
+        "name": "Purple Refractor",
+        "of": 199,
+        "mult": 2.6
+      },
+      {
+        "id": "blue",
+        "name": "Blue Refractor",
+        "of": 150,
+        "mult": 2.8
+      },
+      {
+        "id": "green",
+        "name": "Green Refractor",
+        "of": 99,
+        "mult": 3.2
+      },
+      {
+        "id": "tiedye",
+        "name": "Tie-Dye Refractor",
+        "of": 75,
+        "mult": 4
+      },
+      {
+        "id": "gold",
+        "name": "Gold Refractor",
+        "of": 50,
+        "mult": 5.5
+      },
+      {
+        "id": "ice",
+        "name": "Cracked Ice",
+        "of": 35,
+        "mult": 7
+      },
+      {
+        "id": "orange",
+        "name": "Orange Refractor",
+        "of": 25,
+        "mult": 9
+      },
+      {
+        "id": "snake",
+        "name": "Snakeskin",
+        "of": 20,
+        "mult": 11
+      },
+      {
+        "id": "black",
+        "name": "Black Refractor",
+        "of": 10,
+        "mult": 18
+      },
+      {
+        "id": "galaxy",
+        "name": "Galaxy",
+        "of": 7,
+        "mult": 24
+      },
+      {
+        "id": "red",
+        "name": "Red Refractor",
+        "of": 5,
+        "mult": 35
+      },
+      {
+        "id": "pink",
+        "name": "Pink Diamond",
+        "of": 3,
+        "mult": 55
+      },
+      {
+        "id": "plate-c",
+        "name": "Printing Plate Cyan",
+        "of": 1,
+        "mult": 90
+      },
+      {
+        "id": "plate-m",
+        "name": "Printing Plate Magenta",
+        "of": 1,
+        "mult": 90
+      },
+      {
+        "id": "plate-y",
+        "name": "Printing Plate Yellow",
+        "of": 1,
+        "mult": 90
+      },
+      {
+        "id": "plate-k",
+        "name": "Printing Plate Black",
+        "of": 1,
+        "mult": 90
+      },
+      {
+        "id": "superfractor",
+        "name": "SuperFractor",
+        "of": 1,
+        "mult": 160
+      }
     ],
     "hits": [
-      { "id": "relic",     "name": "Match-Worn Relic",  "mult": 2.5 },
-      { "id": "auto",      "name": "Certified Autograph", "mult": 4 },
-      { "id": "patchauto", "name": "Patch Autograph",   "mult": 10 }
+      {
+        "id": "relic",
+        "name": "Match-Worn Relic",
+        "mult": 2.5
+      },
+      {
+        "id": "auto",
+        "name": "Certified Autograph",
+        "mult": 4
+      },
+      {
+        "id": "prime",
+        "name": "Prime Patch",
+        "mult": 6
+      },
+      {
+        "id": "dualauto",
+        "name": "Dual Autograph",
+        "mult": 8
+      },
+      {
+        "id": "patchauto",
+        "name": "Patch Autograph",
+        "mult": 10
+      }
     ],
     "grades": [
-      { "g": 10, "label": "GEM MT", "w": 8,  "mult": 3 },
-      { "g": 9,  "label": "MINT",   "w": 32, "mult": 1.6 },
-      { "g": 8,  "label": "NM-MT",  "w": 30, "mult": 1.1 },
-      { "g": 7,  "label": "NM",     "w": 18, "mult": 0.85 },
-      { "g": 6,  "label": "EX-MT",  "w": 12, "mult": 0.7 }
+      {
+        "g": 10,
+        "label": "GEM MT",
+        "w": 8,
+        "mult": 3
+      },
+      {
+        "g": 9,
+        "label": "MINT",
+        "w": 32,
+        "mult": 1.6
+      },
+      {
+        "g": 8,
+        "label": "NM-MT",
+        "w": 30,
+        "mult": 1.1
+      },
+      {
+        "g": 7,
+        "label": "NM",
+        "w": 18,
+        "mult": 0.85
+      },
+      {
+        "g": 6,
+        "label": "EX-MT",
+        "w": 12,
+        "mult": 0.7
+      }
     ],
-    "boost": { "_help": "Equipped card boost = 1 + perDoubling x log2(value), between 1 and max.", "perDoubling": 0.12, "max": 3 },
-
+    "boost": {
+      "_help": "Equipped card boost = 1 + perDoubling x log2(value), between 1 and max.",
+      "perDoubling": 0.12,
+      "max": 3
+    },
     "tiers": [
-      { "price": 1,  "id": "value",    "name": "Value",    "tag": "1 card · base heavy",
-        "rarity": { "common": 80, "rare": 17, "epic": 3 },
-        "insert": 0.05, "graded": 0.01,
-        "par": { "refractor": 0.08, "prism": 0.03, "green": 0.006, "gold": 0.003, "orange": 0.0012, "black": 0.0005, "red": 0.00025, "superfractor": 0.00003 },
-        "hit": { "relic": 0.006, "auto": 0.004, "patchauto": 0.0003 } },
-      { "price": 2,  "id": "retail",   "name": "Retail",   "tag": "1 card · more color",
-        "rarity": { "common": 55, "rare": 35, "epic": 9, "legendary": 1 },
-        "insert": 0.07, "graded": 0.015,
-        "par": { "refractor": 0.1, "prism": 0.04, "green": 0.01, "gold": 0.005, "orange": 0.002, "black": 0.0008, "red": 0.0004, "superfractor": 0.00005 },
-        "hit": { "relic": 0.012, "auto": 0.008, "patchauto": 0.0006 } },
-      { "price": 5,  "id": "blaster",  "name": "Blaster",  "tag": "1 card · inserts up",
-        "rarity": { "common": 25, "rare": 50, "epic": 20, "legendary": 5 },
-        "insert": 0.12, "graded": 0.03,
-        "par": { "refractor": 0.14, "prism": 0.06, "green": 0.02, "gold": 0.01, "orange": 0.004, "black": 0.0016, "red": 0.0008, "superfractor": 0.0001 },
-        "hit": { "relic": 0.04, "auto": 0.025, "patchauto": 0.002 } },
-      { "price": 10, "id": "hobby",    "name": "Hobby",    "tag": "1 card · real hit odds",
-        "rarity": { "common": 10, "rare": 45, "epic": 35, "legendary": 9, "mythic": 1 },
-        "insert": 0.18, "graded": 0.06,
-        "par": { "refractor": 0.18, "prism": 0.08, "green": 0.04, "gold": 0.02, "orange": 0.01, "black": 0.004, "red": 0.002, "superfractor": 0.0003 },
-        "hit": { "relic": 0.1, "auto": 0.07, "patchauto": 0.008 } },
-      { "price": 20, "id": "jumbo",    "name": "Jumbo",    "tag": "1 card · no commons",
-        "rarity": { "rare": 30, "epic": 45, "legendary": 21, "mythic": 4 },
-        "insert": 0.25, "graded": 0.1,
-        "par": { "refractor": 0.2, "prism": 0.1, "green": 0.06, "gold": 0.035, "orange": 0.018, "black": 0.008, "red": 0.004, "superfractor": 0.0007 },
-        "hit": { "relic": 0.16, "auto": 0.12, "patchauto": 0.018 } },
-      { "price": 50, "id": "platinum", "name": "Platinum", "tag": "1 card · epic or better",
-        "rarity": { "epic": 45, "legendary": 45, "mythic": 10 },
-        "insert": 0.35, "graded": 0.18,
-        "par": { "refractor": 0.2, "prism": 0.12, "green": 0.09, "gold": 0.06, "orange": 0.035, "black": 0.016, "red": 0.008, "superfractor": 0.0015 },
-        "hit": { "relic": 0.25, "auto": 0.2, "patchauto": 0.04 } }
+      {
+        "price": 1,
+        "id": "value",
+        "name": "Value",
+        "tag": "1 card \u00b7 base heavy",
+        "rarity": {
+          "common": 80,
+          "rare": 17,
+          "epic": 3
+        },
+        "insert": 0.05,
+        "graded": 0.01,
+        "par": {
+          "refractor": 0.049,
+          "prism": 0.028,
+          "wave": 0.0175,
+          "xfractor": 0.014,
+          "purple": 0.0175,
+          "blue": 0.014,
+          "green": 0.01225,
+          "tiedye": 0.00875,
+          "gold": 0.007,
+          "ice": 0.0049,
+          "orange": 0.0035,
+          "snake": 0.0028,
+          "black": 0.00175,
+          "galaxy": 0.001225,
+          "red": 0.000875,
+          "pink": 0.00042,
+          "plate-c": 0.000105,
+          "plate-m": 0.000105,
+          "plate-y": 0.000105,
+          "plate-k": 0.000105,
+          "superfractor": 0.00014
+        },
+        "hit": {
+          "relic": 0.006,
+          "auto": 0.004,
+          "prime": 0.0015,
+          "dualauto": 0.00075,
+          "patchauto": 0.0005
+        }
+      },
+      {
+        "price": 2,
+        "id": "retail",
+        "name": "Retail",
+        "tag": "1 card \u00b7 more color",
+        "rarity": {
+          "common": 55,
+          "rare": 35,
+          "epic": 9,
+          "legendary": 1
+        },
+        "insert": 0.07,
+        "graded": 0.015,
+        "par": {
+          "refractor": 0.07,
+          "prism": 0.04,
+          "wave": 0.025,
+          "xfractor": 0.02,
+          "purple": 0.025,
+          "blue": 0.02,
+          "green": 0.0175,
+          "tiedye": 0.0125,
+          "gold": 0.01,
+          "ice": 0.007,
+          "orange": 0.005,
+          "snake": 0.004,
+          "black": 0.0025,
+          "galaxy": 0.00175,
+          "red": 0.00125,
+          "pink": 0.0006,
+          "plate-c": 0.00015,
+          "plate-m": 0.00015,
+          "plate-y": 0.00015,
+          "plate-k": 0.00015,
+          "superfractor": 0.0002
+        },
+        "hit": {
+          "relic": 0.012,
+          "auto": 0.008,
+          "prime": 0.003,
+          "dualauto": 0.0015,
+          "patchauto": 0.001
+        }
+      },
+      {
+        "price": 5,
+        "id": "blaster",
+        "name": "Blaster",
+        "tag": "1 card \u00b7 inserts up",
+        "rarity": {
+          "common": 25,
+          "rare": 50,
+          "epic": 20,
+          "legendary": 5
+        },
+        "insert": 0.12,
+        "graded": 0.03,
+        "par": {
+          "refractor": 0.105,
+          "prism": 0.06,
+          "wave": 0.0375,
+          "xfractor": 0.03,
+          "purple": 0.0375,
+          "blue": 0.03,
+          "green": 0.02625,
+          "tiedye": 0.01875,
+          "gold": 0.015,
+          "ice": 0.0105,
+          "orange": 0.0075,
+          "snake": 0.006,
+          "black": 0.00375,
+          "galaxy": 0.002625,
+          "red": 0.001875,
+          "pink": 0.0009,
+          "plate-c": 0.000225,
+          "plate-m": 0.000225,
+          "plate-y": 0.000225,
+          "plate-k": 0.000225,
+          "superfractor": 0.0003
+        },
+        "hit": {
+          "relic": 0.036,
+          "auto": 0.024,
+          "prime": 0.009,
+          "dualauto": 0.0045,
+          "patchauto": 0.003
+        }
+      },
+      {
+        "price": 10,
+        "id": "hobby",
+        "name": "Hobby",
+        "tag": "1 card \u00b7 real hit odds",
+        "rarity": {
+          "common": 10,
+          "rare": 45,
+          "epic": 35,
+          "legendary": 9,
+          "mythic": 1
+        },
+        "insert": 0.18,
+        "graded": 0.06,
+        "par": {
+          "refractor": 0.14,
+          "prism": 0.08,
+          "wave": 0.05,
+          "xfractor": 0.04,
+          "purple": 0.05,
+          "blue": 0.04,
+          "green": 0.035,
+          "tiedye": 0.025,
+          "gold": 0.02,
+          "ice": 0.014,
+          "orange": 0.01,
+          "snake": 0.008,
+          "black": 0.005,
+          "galaxy": 0.0035,
+          "red": 0.0025,
+          "pink": 0.0012,
+          "plate-c": 0.0003,
+          "plate-m": 0.0003,
+          "plate-y": 0.0003,
+          "plate-k": 0.0003,
+          "superfractor": 0.0004
+        },
+        "hit": {
+          "relic": 0.096,
+          "auto": 0.064,
+          "prime": 0.024,
+          "dualauto": 0.012,
+          "patchauto": 0.008
+        }
+      },
+      {
+        "price": 20,
+        "id": "jumbo",
+        "name": "Jumbo",
+        "tag": "1 card \u00b7 no commons",
+        "rarity": {
+          "rare": 30,
+          "epic": 45,
+          "legendary": 21,
+          "mythic": 4
+        },
+        "insert": 0.25,
+        "graded": 0.1,
+        "par": {
+          "refractor": 0.182,
+          "prism": 0.104,
+          "wave": 0.065,
+          "xfractor": 0.052,
+          "purple": 0.065,
+          "blue": 0.052,
+          "green": 0.0455,
+          "tiedye": 0.0325,
+          "gold": 0.026,
+          "ice": 0.0182,
+          "orange": 0.013,
+          "snake": 0.0104,
+          "black": 0.0065,
+          "galaxy": 0.00455,
+          "red": 0.00325,
+          "pink": 0.00156,
+          "plate-c": 0.00039,
+          "plate-m": 0.00039,
+          "plate-y": 0.00039,
+          "plate-k": 0.00039,
+          "superfractor": 0.00052
+        },
+        "hit": {
+          "relic": 0.168,
+          "auto": 0.112,
+          "prime": 0.042,
+          "dualauto": 0.021,
+          "patchauto": 0.014
+        }
+      },
+      {
+        "price": 50,
+        "id": "platinum",
+        "name": "Platinum",
+        "tag": "1 card \u00b7 epic or better",
+        "rarity": {
+          "epic": 45,
+          "legendary": 45,
+          "mythic": 10
+        },
+        "insert": 0.35,
+        "graded": 0.18,
+        "par": {
+          "refractor": 0.224,
+          "prism": 0.128,
+          "wave": 0.08,
+          "xfractor": 0.064,
+          "purple": 0.08,
+          "blue": 0.064,
+          "green": 0.056,
+          "tiedye": 0.04,
+          "gold": 0.032,
+          "ice": 0.0224,
+          "orange": 0.016,
+          "snake": 0.0128,
+          "black": 0.008,
+          "galaxy": 0.0056,
+          "red": 0.004,
+          "pink": 0.00192,
+          "plate-c": 0.00048,
+          "plate-m": 0.00048,
+          "plate-y": 0.00048,
+          "plate-k": 0.00048,
+          "superfractor": 0.00064
+        },
+        "hit": {
+          "relic": 0.264,
+          "auto": 0.176,
+          "prime": 0.066,
+          "dualauto": 0.033,
+          "patchauto": 0.022
+        }
+      }
     ],
-
     "daily": {
       "_help": "Resets at midnight Pacific. The free drop plus `pick` deals from the rotation each day. Each can be claimed once per day by anyone.",
-      "free": { "id": "free", "name": "Daily Drop", "packs": [1], "price": 0 },
+      "free": {
+        "id": "free",
+        "name": "Daily Drop",
+        "packs": [
+          1
+        ],
+        "price": 0
+      },
       "pick": 2,
       "rotation": [
-        { "id": "value10",  "name": "Value Bundle",  "packs": [1, 1, 1, 1, 1, 1, 1, 1, 1, 1], "price": 8 },
-        { "id": "retail5",  "name": "Retail Stack",  "packs": [2, 2, 2, 2, 2], "price": 9 },
-        { "id": "blaster3", "name": "Blaster Box",   "packs": [5, 5, 5], "price": 13 },
-        { "id": "mixer",    "name": "The Mixer",     "packs": [1, 2, 5, 10], "price": 16 },
-        { "id": "hobby2",   "name": "Hobby Double",  "packs": [10, 10], "price": 18 },
-        { "id": "jumbohob", "name": "Jumbo + Hobby", "packs": [20, 10], "price": 27 },
-        { "id": "plat",     "name": "Platinum Night","packs": [50], "price": 45 }
+        {
+          "id": "value10",
+          "name": "Value Bundle",
+          "packs": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "price": 8
+        },
+        {
+          "id": "retail5",
+          "name": "Retail Stack",
+          "packs": [
+            2,
+            2,
+            2,
+            2,
+            2
+          ],
+          "price": 9
+        },
+        {
+          "id": "blaster3",
+          "name": "Blaster Box",
+          "packs": [
+            5,
+            5,
+            5
+          ],
+          "price": 13
+        },
+        {
+          "id": "mixer",
+          "name": "The Mixer",
+          "packs": [
+            1,
+            2,
+            5,
+            10
+          ],
+          "price": 16
+        },
+        {
+          "id": "hobby2",
+          "name": "Hobby Double",
+          "packs": [
+            10,
+            10
+          ],
+          "price": 18
+        },
+        {
+          "id": "jumbohob",
+          "name": "Jumbo + Hobby",
+          "packs": [
+            20,
+            10
+          ],
+          "price": 27
+        },
+        {
+          "id": "plat",
+          "name": "Platinum Night",
+          "packs": [
+            50
+          ],
+          "price": 45
+        }
       ]
+    },
+    "insertSpecial": {
+      "_help": "Inserts worth more than the normal insertMult. Laser Show is the case hit: any good card can roll it.",
+      "laser": 5,
+      "burst": 2.6,
+      "clutch": 2.2
+    },
+    "laserChance": 0.1,
+    "typeWeights": {
+      "perf": 26,
+      "team": 10,
+      "brawler": 14,
+      "map": 9,
+      "badge": 9,
+      "player": 12,
+      "rival": 10,
+      "nemesis": 7,
+      "duo": 7,
+      "record": 6,
+      "mode": 4
     }
   }
 }

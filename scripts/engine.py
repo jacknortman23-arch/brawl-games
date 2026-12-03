@@ -341,6 +341,98 @@ def build_pool(games, stats):
                   "ratings": {k: v.get("rating") for k, v in (c.get("ratings") or {}).items()},
                   "showcase": c.get("showcase") or (c.get("top") or [None])[0]},
         }
+    # --- rival cards: each tracked player's record against an enemy brawler
+    for sp in stats.get("players", []):
+        tot = sp.get("totals", {})
+        p0 = tot.get("wins", 0) / max(1, tot.get("wins", 0) + tot.get("losses", 0))
+        for m in sp.get("matchups", []):
+            w, l = m.get("wins", 0), m.get("losses", 0)
+            if w + l < 3:
+                continue
+            z = winz(w, l, p0)
+            rar, close = tier_from_z(z)
+            pool["rival:%s:%s" % (sp["player"], m["id"])] = {
+                "type": "rival", "rarity": rar, "close": close, "side": "good" if z >= 0 else "bad",
+                "d": {"brawler": {"id": m["id"], "name": m["name"]}, "name": names.get(sp["player"], sp.get("name")),
+                      "kind": who_kind(sp["player"]), "wins": w, "losses": l, "games": m.get("games"), "winPct": pct(w, l)}}
+
+    # --- nemesis cards: opponents who starred or went off against us in a loss
+    nem = []
+    for g in games:
+        if g.get("result") != "defeat" or g.get("short"):
+            continue
+        for e in g.get("enemies", []):
+            score = (e.get("damage") or 0) / 1000 + 4 * (e.get("kills") or 0) - 2 * (e.get("deaths") or 0) + (15 if e.get("star") else 0)
+            nem.append((score, g, e))
+    if nem:
+        tails = tail_rank([x[0] for x in nem])
+        for (score, g, e), (t, side) in zip(nem, tails):
+            if side == "bad":
+                continue        # only the scary ones
+            rar, close = tier_from_tail(t * 2, TAIL_CUTS)
+            pool["nemesis:%s:%s" % (g["time"], e.get("tag"))] = {
+                "type": "nemesis", "rarity": rar, "close": close, "side": "good",
+                "d": {"name": e.get("name"), "tag": e.get("tag"), "kind": "enemy", "brawler": e["brawler"], "map": g["map"],
+                      "mapId": map_ids.get((g["map"], g["mode"])), "mode": g["mode"], "modeId": g.get("modeId"), "time": g["time"],
+                      "kills": e.get("kills"), "deaths": e.get("deaths"), "damage": e.get("damage"), "star": bool(e.get("star"))}}
+
+    # --- duo combo cards: the two of us on a brawler pair
+    duo = stats.get("duo", {})
+    dt = duo.get("totals", {})
+    p0 = dt.get("wins", 0) / max(1, dt.get("wins", 0) + dt.get("losses", 0)) if dt else 0.45
+    pn = [names.get(t) for t in tracked]
+    for pr in duo.get("pairs", []):
+        w, l = pr.get("wins", 0), pr.get("losses", 0)
+        if pr.get("games", 0) < 2:
+            continue
+        z = winz(w, l, p0)
+        rar, close = tier_from_z(z) if (w + l) >= 3 else ("common", 0.0)
+        pool["duo:%s:%s" % (pr["id"], pr["id2"])] = {
+            "type": "duo", "rarity": rar, "close": close, "side": "good" if z >= 0 else "bad",
+            "d": {"b1": {"id": pr["id"], "name": pr["name"]}, "b2": {"id": pr["id2"], "name": pr["name2"]},
+                  "n1": pn[0] if pn else None, "n2": pn[1] if len(pn) > 1 else None,
+                  "wins": w, "losses": l, "games": pr.get("games"), "winPct": pct(w, l)}}
+
+    # --- record book: top 3 of each single-game record
+    LABELS = {"zone": "Most time in the zone", "stars": "Most bounty stars", "kills": "Most kills", "deaths": "Most deaths",
+              "damage": "Most damage", "damageLow": "Least damage", "noDeathKills": "Most kills, zero deaths", "dpkHigh": "Most damage per kill",
+              "dpkLow": "Least damage per kill", "healing": "Most healing", "perfBest": "Best game ever", "perfWorst": "Worst game ever",
+              "safe": "Most safe damage", "killsLoss": "Most kills in a loss", "deathsWin": "Most deaths in a win",
+              "fastWin": "Fastest win", "fastLoss": "Fastest loss", "teamKills": "Most team kills"}
+    BAD = {"deaths", "damageLow", "dpkHigh", "perfWorst", "fastLoss", "deathsWin"}
+    for rk, rv in (stats.get("records") or {}).items():
+        if rk not in LABELS or not isinstance(rv, dict):
+            continue
+        for i, e in enumerate((rv.get("top") or [])[:3]):
+            if not isinstance(e, dict) or not e.get("brawler"):
+                continue
+            who = e.get("who")
+            pool["record:%s:%d" % (rk, i + 1)] = {
+                "type": "record", "rarity": ["legendary", "epic", "rare"][i], "close": [0.9, 0.5, 0.2][i], "side": "bad" if rk in BAD else "good",
+                "d": {"record": rk, "label": LABELS[rk], "rank": i + 1, "value": e.get("value"), "name": names.get(who) or ("Random" if who == "randoms" else who),
+                      "kind": who_kind(who) if who and who.startswith("#") else "random", "brawler": e["brawler"], "map": e.get("map"),
+                      "mode": e.get("mode"), "time": e.get("time"), "result": e.get("result"),
+                      "kills": e.get("kills"), "deaths": e.get("deaths"), "damage": e.get("damage"), "duration": e.get("duration")}}
+
+    # --- mode cards: the duo's record in each mode
+    md = {}
+    for g in games:
+        r = md.setdefault(g["mode"], {"w": 0, "l": 0, "modeId": g.get("modeId"), "br": {}})
+        r["w"] += g["result"] == "victory"
+        r["l"] += g["result"] == "defeat"
+        for pl in g.get("ours", []):
+            if pl.get("tag") in tracked:
+                r["br"].setdefault(pl["brawler"]["id"], [pl["brawler"], 0])[1] += 1
+    tw = sum(r["w"] for r in md.values()); tl = sum(r["l"] for r in md.values())
+    p0 = tw / max(1, tw + tl)
+    for m, r in md.items():
+        z = winz(r["w"], r["l"], p0)
+        rar, close = tier_from_z(z * 1.6)
+        top = max(r["br"].values(), key=lambda x: x[1])[0] if r["br"] else None
+        pool["mode:" + m] = {"type": "mode", "rarity": rar, "close": close, "side": "good" if z >= 0 else "bad",
+                             "d": {"mode": m, "modeId": r["modeId"], "wins": r["w"], "losses": r["l"], "games": r["w"] + r["l"],
+                                   "winPct": pct(r["w"], r["l"]), "top": top}}
+
     rnd = {}
     for g in games:
         for p in g.get("ours", []):
@@ -403,7 +495,7 @@ def add_rookies(pool, stats):
 def number_cards(pool, state):
     nums = state.setdefault("nums", {})
     nxt = max(nums.values() or [0]) + 1
-    order = {"player": 0, "brawler": 1, "map": 2, "perf": 3, "team": 4, "badge": 5}
+    order = {"player": 0, "brawler": 1, "map": 2, "mode": 3, "duo": 4, "rival": 5, "perf": 6, "team": 7, "badge": 8, "record": 9, "nemesis": 10}
     for k in sorted(pool, key=lambda k: (order.get(pool[k]["type"], 9), k)):
         if k not in nums:
             nums[k] = nxt

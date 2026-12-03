@@ -570,6 +570,164 @@ footer { margin-top: 50px; color: var(--muted); font-size: 14px; text-align: cen
 .pk .art img { height: 96%; }
 .pk .art img:nth-child(1), .pk .art img:nth-child(2) { height: 78%; }
 
+/* ===================== v3: new card types ===================== */
+.vs { position: absolute; right: 7cqw; top: 17cqw; z-index: 5; width: 17cqw; height: 17cqw; border-radius: 50%; display: grid; place-items: center;
+  font: 8.5cqw/1 var(--anton); color: #fff; background: radial-gradient(circle at 35% 30%, #ff6a6a, #b3001b); box-shadow: 0 0 0 .8cqw #fff, 0 1cqw 3cqw rgba(0,0,0,.6); transform: rotate(-8deg); }
+.t-nemesis .bgl { background: radial-gradient(70% 55% at 50% 40%, #b3192d, #4a0610 55%, #0a0204); }
+.t-nemesis .bgl::before { background: repeating-linear-gradient(-55deg, rgba(0,0,0,.25) 0 1.2cqw, transparent 1.2cqw 5cqw); }
+.t-nemesis .frm { background: linear-gradient(135deg, #3a3a3a, #0a0a0a 25%, #6b0010 45%, #000 65%, #3a3a3a 85%, #0a0a0a); }
+.t-nemesis .np .bar { background: linear-gradient(90deg, #1a0003, #6b0010); box-shadow: inset 0 .7cqw 0 #ff3b4e, 0 1cqw 2cqw rgba(0,0,0,.45); }
+.nem { position: absolute; left: 0; right: 0; top: 15cqw; z-index: 5; text-align: center; font: 11cqw/1 var(--anton); letter-spacing: .12em; color: transparent;
+  -webkit-text-stroke: .5cqw #ff3b4e; text-shadow: 0 0 3cqw rgba(255,40,60,.6); }
+.t-record .bgl { background: radial-gradient(70% 55% at 50% 40%, #2a5bd7, #0d1f5c 55%, #050a1f); }
+.t-record .frm { background: linear-gradient(135deg, #e8edf5, #8a96aa 20%, #ffffff 40%, #5a667a 60%, #dfe5ee 80%, #8a96aa); }
+.rb { position: absolute; right: 6cqw; top: 15cqw; z-index: 5; text-align: center; background: linear-gradient(180deg, #fff6c8, #ffc531); color: #2b1800; padding: 1.4cqw 2.4cqw 1.2cqw; border-radius: 2cqw;
+  box-shadow: 0 1cqw 2cqw rgba(0,0,0,.5); transform: rotate(6deg); }
+.rb b { display: block; font: 10cqw/0.9 var(--anton); } .rb i { display: block; font: 800 2.6cqw/1 var(--cond); font-style: normal; letter-spacing: .14em; }
+.t-record .big i { max-width: 52cqw; white-space: normal; line-height: 1.05; }
+.duo2 { display: flex; }
+.duo2 > div { flex: 1; position: relative; }
+.duo2 img { position: absolute; left: 50%; bottom: 13%; height: 74%; max-width: 140%; transform: translateX(-50%); object-fit: contain; filter: drop-shadow(0 2cqw 2cqw rgba(0,0,0,.55)); }
+.duo2 > div:first-child img { transform: translateX(-38%) scaleX(-1); } .duo2 > div:last-child img { transform: translateX(-62%); }
+.t-duo .bgl { background: linear-gradient(115deg, hsl(var(--H) 75% 40%) 0 50%, hsl(calc(var(--H) + 160) 75% 38%) 50% 100%); }
+.modeart { position: absolute; left: 50%; top: 40%; z-index: 2; width: 62%; aspect-ratio: 1; transform: translate(-50%, -50%); opacity: .95; filter: drop-shadow(0 2cqw 3cqw rgba(0,0,0,.5)); }
+.modeart img { width: 100%; height: 100%; object-fit: contain; }
+.t-mode .sub img { height: 52%; left: 74%; }
+.t-mode .bgl { background: radial-gradient(70% 55% at 50% 40%, hsl(var(--H) 85% 55%), hsl(var(--H) 85% 25%) 60%, #05050a); }
+
+/* ===================== v3: inserts ===================== */
+.ins-laser .bgl { background: #05010f; }
+.ins-laser .bgl::before, .ins-laser .bgl::after { display: none; }
+.lasers { position: absolute; inset: 0; z-index: 1; background:
+  conic-gradient(from 200deg at 50% 105%, transparent 0deg, rgba(255,43,214,.9) 4deg, transparent 8deg, transparent 22deg, rgba(25,211,255,.9) 26deg, transparent 30deg, transparent 44deg, rgba(125,255,79,.85) 48deg, transparent 52deg, transparent 66deg, rgba(255,210,26,.9) 70deg, transparent 74deg, transparent 88deg, rgba(122,60,255,.9) 92deg, transparent 96deg, transparent 110deg, rgba(255,43,214,.9) 114deg, transparent 118deg, transparent 360deg),
+  conic-gradient(from 170deg at 50% -5%, transparent 0deg, rgba(25,211,255,.7) 3deg, transparent 6deg, transparent 30deg, rgba(255,43,214,.7) 33deg, transparent 36deg, transparent 360deg);
+  filter: blur(.3cqw) saturate(1.4); animation: laserpulse 2.4s ease-in-out infinite alternate; }
+.lz { position: absolute; left: 0; right: 0; top: 15cqw; z-index: 5; text-align: center; font: 11cqw/1 var(--anton); letter-spacing: .06em; color: #fff;
+  text-shadow: 0 0 1cqw #fff, 0 0 3cqw #19d3ff, 0 0 6cqw #ff2bd6; transform: skewX(-8deg); }
+.ins-laser .frm { background: linear-gradient(135deg, #19d3ff, #05010f 25%, #ff2bd6 50%, #05010f 75%, #7dff4f); }
+.ins-laser .big, .ins-laser .logo { display: none; } .ins-laser .rcs { top: 30cqw; }
+.ins-laser { filter: drop-shadow(0 0 3cqw rgba(255,43,214,.55)); }
+.ins-clutch .bgl { background: radial-gradient(60% 40% at 50% 8%, #3a4a7a, #0b1024 60%, #04050c); }
+.ins-clutch .bgl::before { background: radial-gradient(circle, rgba(255,255,255,.12) 20%, transparent 24%) 0 0/2cqw 2cqw; -webkit-mask: linear-gradient(transparent 55%, #000); mask: linear-gradient(transparent 55%, #000); }
+.spot { position: absolute; left: 50%; top: -8%; z-index: 1; width: 120%; height: 115%; transform: translateX(-50%);
+  background: conic-gradient(from 160deg at 50% 0%, transparent 0deg, rgba(255,240,190,.55) 10deg, rgba(255,240,190,.25) 30deg, transparent 40deg); filter: blur(1cqw); }
+.cg { position: absolute; left: 7cqw; top: 15cqw; z-index: 5; line-height: .88; }
+.cg b { display: block; font: 13cqw/0.85 var(--anton); color: #ffe38a; text-shadow: 0 .7cqw 0 #7a4d00, 0 0 3cqw rgba(255,200,60,.6); letter-spacing: .02em; }
+.cg i { display: block; font: 9cqw/0.9 var(--anton); font-style: normal; color: #fff; letter-spacing: .28em; }
+.ins-clutch .big, .ins-clutch .logo { display: none; }
+.ins-clutch .frm { background: linear-gradient(135deg, #fff3b0, #3a4a7a 30%, #ffe27a 55%, #0b1024 80%, #fff3b0); }
+.ins-wanted .bgl { background: #d9c08f; }
+.ins-wanted .bgl::before { background: radial-gradient(120% 90% at 50% 45%, transparent 55%, rgba(90,50,10,.55)), repeating-linear-gradient(0deg, rgba(80,50,10,.05) 0 .4cqw, transparent .4cqw 1.2cqw); }
+.ins-wanted .bgl::after { display: none; } .ins-wanted .rays { display: none; }
+.paper { position: absolute; inset: 7%; z-index: 1; border: .5cqw solid rgba(60,30,5,.6); outline: .3cqw solid rgba(60,30,5,.4); outline-offset: -1.6cqw; }
+.wt { position: absolute; left: 0; right: 0; top: 9cqw; z-index: 5; text-align: center; color: #3a1d05; }
+.wt b { display: block; font: 17cqw/0.9 var(--anton); letter-spacing: .06em; }
+.wt i { display: block; font: 800 3cqw/1 var(--cond); font-style: normal; letter-spacing: .14em; }
+.ins-wanted .sub img { filter: sepia(.75) contrast(1.15) drop-shadow(0 2cqw 2cqw rgba(60,30,5,.5)); }
+.ins-wanted .logo, .ins-wanted .big, .ins-wanted .nem, .ins-wanted .vs { display: none; }
+.ins-wanted .frm { background: linear-gradient(135deg, #8a5a2b, #3a1d05 30%, #b98a4a 55%, #2a1405 80%, #8a5a2b); }
+.ins-wanted .np .bar { background: linear-gradient(90deg, #3a1d05, #6b3d12); box-shadow: inset 0 .7cqw 0 #d9c08f; }
+
+/* ===================== v3: hits ===================== */
+.sw.prime i { background:
+  linear-gradient(90deg, transparent 46%, #fff 46% 54%, transparent 54%),
+  linear-gradient(0deg, hsl(var(--H) 90% 48%) 0 30%, #111 30% 36%, #ffd34d 36% 64%, #111 64% 70%, hsl(calc(var(--H) + 150) 85% 45%) 70%);
+  outline: .5cqw dashed rgba(255,255,255,.7); outline-offset: -1.6cqw; box-shadow: inset 0 0 1.6cqw rgba(0,0,0,.6), inset 0 0 0 1.2cqw rgba(255,255,255,.12); }
+.sig.dual { height: 22cqw; bottom: 27cqw; }
+.sig.dual .ink { top: 30%; font-size: 12cqw; }
+.sig.dual .ink.two { top: 66%; left: 18cqw; color: #7a1020; }
+
+/* ===================== v3: parallels ===================== */
+.p-purple { --pc: #c68bff; --pc2: #4a137a; } .p-blue { --pc: #5fb0ff; --pc2: #0b3a8a; } .p-tiedye { --pc: #ff7ad9; --pc2: #3a8aff; }
+.p-ice { --pc: #d8f6ff; --pc2: #4aa8d6; } .p-snake { --pc: #b8ff5f; --pc2: #2f5a10; } .p-galaxy { --pc: #9a7aff; --pc2: #0a0630; }
+.p-pink { --pc: #ff9ad5; --pc2: #a3005e; } .p-wave { --pc: #9fe8ff; --pc2: #3a6a9a; } .p-xfractor { --pc: #e6eaf2; --pc2: #6a7488; }
+.p-plate-c { --pc: #00b7eb; --pc2: #00506a; } .p-plate-m { --pc: #ff2b9a; --pc2: #6a0040; } .p-plate-y { --pc: #ffe100; --pc2: #7a6a00; } .p-plate-k { --pc: #2a2a2a; --pc2: #000; }
+.p-purple .frm { background: linear-gradient(135deg, #f0dcff, #8a3cff 25%, #d4a8ff 45%, #3a0a6a 65%, #e6c8ff 85%, #8a3cff); }
+.p-blue .frm { background: linear-gradient(135deg, #d6ecff, #1f6fff 25%, #8ec5ff 45%, #082a6a 65%, #c8e2ff 85%, #1f6fff); }
+.p-tiedye .frm { background: conic-gradient(from 30deg, #ff7ad9, #ffd84a, #63ffb0, #59b6ff, #b46bff, #ff7ad9); }
+.p-ice .frm { background: linear-gradient(135deg, #ffffff, #9fe0ff 25%, #ffffff 45%, #4aa8d6 65%, #ffffff 85%, #9fe0ff); }
+.p-snake .frm { background: linear-gradient(135deg, #e8ffb8, #3a7a10 25%, #b8ff5f 45%, #1a3a05 65%, #d8ff9a 85%, #3a7a10); }
+.p-galaxy .frm { background: linear-gradient(135deg, #c8b8ff, #1a0a4a 25%, #7a5aff 45%, #05021a 65%, #b8a0ff 85%, #1a0a4a); }
+.p-pink .frm { background: conic-gradient(from 45deg, #ffe0f0, #ff4fa8, #ffd0e8, #c8007a, #ffe0f0, #ff7ac0, #ffe0f0); }
+.p-wave .frm, .p-xfractor .frm { background: linear-gradient(135deg, #f6f8fb, #9aa4b1 20%, #ffffff 38%, #6f7a88 55%, #eef1f5 72%, #8892a0 90%, #ffffff); }
+.p-plate .frm { background: linear-gradient(135deg, #d8dce2, #8a9099 20%, #eef0f3 40%, #6a7079 60%, #c8ccd2 80%, #8a9099); }
+.p-purple .clip::after, .p-blue .clip::after, .p-tiedye .clip::after, .p-ice .clip::after, .p-snake .clip::after, .p-galaxy .clip::after, .p-pink .clip::after {
+  content: ""; position: absolute; inset: 0; z-index: 1; mix-blend-mode: soft-light; background: radial-gradient(90% 70% at 50% 40%, var(--pc), var(--pc2)); opacity: .75; }
+.p-purple .rf, .p-blue .rf { display: block; mix-blend-mode: color-dodge; opacity: .28;
+  background: linear-gradient(115deg, transparent 18%, #ff6aa8 30%, #ffd84a 38%, #63ffb0 46%, #59b6ff 54%, #b46bff 62%, transparent 74%); background-size: 240% 240%; animation: refr 7s ease-in-out infinite alternate; }
+.p-wave .rf { display: block; mix-blend-mode: color-dodge; opacity: .5;
+  background: repeating-radial-gradient(circle at 50% 120%, #ff6aa8 0 1.4cqw, #ffd84a 1.4cqw 2.8cqw, #63ffb0 2.8cqw 4.2cqw, #59b6ff 4.2cqw 5.6cqw, #b46bff 5.6cqw 7cqw); animation: waveflow 6s linear infinite; }
+.p-xfractor .rf { display: block; mix-blend-mode: color-dodge; opacity: .5;
+  background: repeating-linear-gradient(45deg, rgba(255,255,255,.0) 0 2.4cqw, rgba(255,255,255,.55) 2.4cqw 2.8cqw), repeating-linear-gradient(-45deg, rgba(255,255,255,.0) 0 2.4cqw, rgba(255,255,255,.55) 2.4cqw 2.8cqw),
+    linear-gradient(115deg, #ff6aa8, #ffd84a, #63ffb0, #59b6ff, #b46bff); background-blend-mode: normal, normal, multiply; }
+.p-tiedye .rf { display: block; mix-blend-mode: overlay; opacity: .85;
+  background: repeating-conic-gradient(from 0deg at 35% 40%, #ff4fa8 0 18deg, #ffd84a 18deg 36deg, #3dff8f 36deg 54deg, #3a8aff 54deg 72deg, #b46bff 72deg 90deg); filter: blur(1.6cqw); }
+.p-ice .rf { display: block; mix-blend-mode: screen; opacity: .9;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 140'%3E%3Cg fill='none' stroke='rgba(220,248,255,.75)' stroke-width='.6'%3E%3Cpath d='M0 20 L30 35 L55 10 L80 30 L100 15 M0 60 L25 50 L45 70 L70 55 L100 75 M10 100 L35 85 L50 110 L75 95 L100 120 M30 35 L25 50 M55 10 L45 70 M80 30 L70 55 L75 95 M35 85 L45 70 M50 110 L40 140 M75 95 L90 140 M0 130 L20 115 L35 85'/%3E%3C/g%3E%3Cg fill='rgba(200,240,255,.12)'%3E%3Cpath d='M30 35 L55 10 L45 70 L25 50Z'/%3E%3Cpath d='M70 55 L100 75 L100 120 L75 95Z'/%3E%3Cpath d='M0 60 L25 50 L35 85 L10 100Z'/%3E%3C/g%3E%3C/svg%3E") center/cover; }
+.p-snake .rf { display: block; mix-blend-mode: overlay; opacity: .7;
+  background: radial-gradient(circle at 50% 100%, rgba(0,0,0,.55) 38%, rgba(184,255,95,.5) 42%, transparent 48%) 0 0/4.4cqw 3cqw,
+    radial-gradient(circle at 50% 100%, rgba(0,0,0,.55) 38%, rgba(255,211,77,.5) 42%, transparent 48%) 2.2cqw 1.5cqw/4.4cqw 3cqw; }
+.p-galaxy .rf { display: block; mix-blend-mode: screen; opacity: .95;
+  background: radial-gradient(1px 1px at 15% 20%, #fff, transparent), radial-gradient(1.5px 1.5px at 70% 15%, #fff, transparent), radial-gradient(1px 1px at 85% 45%, #fff, transparent),
+    radial-gradient(1.5px 1.5px at 30% 70%, #fff, transparent), radial-gradient(1px 1px at 55% 85%, #fff, transparent), radial-gradient(1px 1px at 10% 55%, #fff, transparent),
+    radial-gradient(40% 30% at 30% 30%, rgba(255,60,200,.45), transparent 70%), radial-gradient(45% 35% at 75% 65%, rgba(60,140,255,.45), transparent 70%); }
+.p-galaxy { filter: drop-shadow(0 0 3cqw rgba(140,100,255,.55)); }
+.p-pink .rf { display: block; mix-blend-mode: color-dodge; opacity: .55;
+  background: conic-gradient(from 0deg at var(--mx) var(--my), #ffd0e8, #ff4fa8, #fff, #ff7ac0, #ffd0e8, #ff4fa8, #fff, #ff7ac0, #ffd0e8); }
+.p-pink { filter: drop-shadow(0 0 3cqw rgba(255,80,170,.6)); }
+.p-plate .clip, .p-plate .sub, .p-plate .medal, .p-plate .trio { filter: grayscale(1) contrast(1.35) brightness(1.05); }
+.p-plate .clip::after { content: ""; position: absolute; inset: 0; z-index: 4; mix-blend-mode: multiply; background: var(--pc); opacity: .85; }
+.p-plate-k .clip::after { mix-blend-mode: normal; background: linear-gradient(135deg, rgba(0,0,0,.25), rgba(0,0,0,.6)); }
+.p-plate .sub img, .p-plate .trio img { filter: grayscale(1) contrast(1.6) drop-shadow(0 0 0 var(--pc)); mix-blend-mode: multiply; }
+.p-plate .np .bar { background: linear-gradient(90deg, #8a9099, #c8ccd2); box-shadow: inset 0 .7cqw 0 var(--pc); }
+.p-plate .rf { display: block; mix-blend-mode: overlay; opacity: .5; background: repeating-linear-gradient(90deg, rgba(255,255,255,.25) 0 .3cqw, rgba(0,0,0,.15) .3cqw .8cqw); }
+.p-plate .pl { color: #222; }
+
+@keyframes laserpulse { 0% { opacity: .75; } 100% { opacity: 1; filter: blur(.2cqw) saturate(1.8) brightness(1.15); } }
+@keyframes waveflow { to { background-position: 0 -7cqw; } }
+
+/* sets */
+.sets { display: grid; gap: 12px; }
+.set { background: var(--panel); border-radius: 16px; box-shadow: inset 0 0 0 1px var(--line); overflow: hidden; }
+.set.done { box-shadow: inset 0 0 0 1px rgba(255,207,74,.5); background: linear-gradient(90deg, rgba(255,207,74,.08), var(--panel)); }
+.sh { display: grid; grid-template-columns: 1fr minmax(140px, 220px) auto; gap: 16px; align-items: center; padding: 14px 16px; cursor: pointer; }
+.sh b { font: 20px/1.1 var(--anton); letter-spacing: .03em; text-transform: uppercase; display: block; }
+.sh i { font-style: normal; color: var(--muted); font-size: 14px; }
+.sp b { font: 18px var(--anton); display: block; }
+.sp .bar { display: block; height: 8px; border-radius: 6px; background: rgba(255,255,255,.08); overflow: hidden; margin-top: 4px; }
+.sp .bar i { display: block; height: 100%; background: linear-gradient(90deg, #ffcf4a, #ff8a3d); }
+.members { display: grid; grid-template-columns: repeat(auto-fill, minmax(118px, 1fr)); gap: 8px; padding: 0 16px 16px; }
+.mem { display: flex; align-items: center; gap: 8px; padding: 6px 8px; border-radius: 10px; background: rgba(255,255,255,.03); opacity: .38; font-size: 13px; }
+.mem.has { opacity: 1; background: rgba(63,224,138,.1); box-shadow: inset 0 0 0 1px rgba(63,224,138,.35); }
+.mem em { font-style: normal; line-height: 1.1; overflow: hidden; text-overflow: ellipsis; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
+.mi { width: 34px; height: 34px; border-radius: 8px; flex: none; display: grid; place-items: center; overflow: hidden; background: rgba(255,255,255,.06); }
+.mi img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 10%; } .mi svg { width: 100%; height: 100%; } .mi b { font: 16px var(--anton); }
+.mem:not(.has) .mi img, .mem:not(.has) .mi svg { filter: grayscale(1) brightness(.5); }
+.sw-refractor, .sw-prism, .sw-wave, .sw-xfractor { background: linear-gradient(135deg, #ff6aa8, #ffd84a, #63ffb0, #59b6ff, #b46bff) !important; }
+.sw-purple { background: #9a4dff !important; } .sw-blue { background: #2f7fff !important; } .sw-green { background: #22c46b !important; } .sw-tiedye { background: conic-gradient(#ff4fa8, #ffd84a, #3dff8f, #3a8aff, #b46bff, #ff4fa8) !important; }
+.sw-gold { background: linear-gradient(135deg, #fff3b0, #d99a00) !important; } .sw-ice { background: linear-gradient(135deg, #fff, #9fe0ff) !important; } .sw-orange { background: #ff7a1a !important; }
+.sw-snake { background: #6ab82a !important; } .sw-black { background: #111 !important; box-shadow: inset 0 0 0 2px #444; } .sw-galaxy { background: radial-gradient(circle at 30% 30%, #ff3cc8, #1a0a4a 60%) !important; }
+.sw-red { background: #e0263f !important; } .sw-pink { background: #ff4fa8 !important; } .sw-plate-c { background: #00b7eb !important; } .sw-plate-m { background: #ff2b9a !important; }
+.sw-plate-y { background: #ffe100 !important; } .sw-plate-k { background: #222 !important; box-shadow: inset 0 0 0 2px #555; } .sw-superfractor { background: conic-gradient(#fff3b0, #c78a00, #ffe27a, #7a4d00, #fff3b0) !important; }
+@media (max-width: 640px) { .sh { grid-template-columns: 1fr; gap: 8px; } }
+.p-plate .bgl { background: linear-gradient(135deg, #f2f3f5, #b8bdc4 50%, #e6e8eb); }
+.p-plate .bgl::before { background: repeating-linear-gradient(90deg, rgba(0,0,0,.05) 0 .3cqw, transparent .3cqw .9cqw); }
+.p-plate .clip::after { opacity: .7; }
+.p-plate-k .clip::after { mix-blend-mode: multiply; background: #7a7f88; opacity: .9; }
+.p-plate .sub img, .p-plate .trio img { filter: grayscale(1) contrast(1.5) brightness(.9); mix-blend-mode: multiply; }
+.p-plate .np .nm, .p-plate .big { text-shadow: 0 .4cqw 0 rgba(0,0,0,.35); }
+.p-tiedye .rf { opacity: .5; }
+.t-record .rb { top: auto; bottom: 37cqw; right: 6cqw; }
+.ins-kapow.t-record .rb { bottom: 37cqw; }
+.cd:not(.wide) .dyn { top: 15cqw; } .cd:not(.wide) .dyn b { font-size: 9cqw; }
+.ins-dynasty.t-duo .big, .ins-dynasty.t-duo .logo { display: none; }
+.p-plate .clip, .p-plate .medal, .p-plate .trio { filter: none; }
+.p-plate .bgl, .p-plate .bgimg, .p-plate .rays { filter: grayscale(1); }
+.p-plate .clip::after { z-index: 1; opacity: .55; }
+.p-plate .sub img, .p-plate .trio img { filter: grayscale(1) contrast(1.5) brightness(.95) drop-shadow(0 0 1.2cqw var(--pc)); mix-blend-mode: normal; }
+.p-plate .sub::after { content: ""; position: absolute; inset: 0; background: var(--pc); mix-blend-mode: color; opacity: .55; pointer-events: none; }
+.p-plate-k .sub::after { display: none; }
+
 </style>
 </head>
 <body>
@@ -607,6 +765,7 @@ footer { margin-top: 50px; color: var(--muted); font-size: 14px; text-align: cen
     <button role="tab" data-tab="shop" aria-selected="true">Shop</button>
     <button role="tab" data-tab="packs" aria-selected="false">My Packs<span class="n" id="n-packs" hidden></span></button>
     <button role="tab" data-tab="binder" aria-selected="false">Binder</button>
+    <button role="tab" data-tab="sets" aria-selected="false">Sets</button>
     <button role="tab" data-tab="equip" aria-selected="false">Equip</button>
     <button role="tab" data-tab="activity" aria-selected="false">Activity</button>
     <button role="tab" data-tab="odds" aria-selected="false">Odds</button>
@@ -615,6 +774,7 @@ footer { margin-top: 50px; color: var(--muted); font-size: 14px; text-align: cen
   <section class="view" id="v-shop"></section>
   <section class="view" id="v-packs" hidden></section>
   <section class="view" id="v-binder" hidden></section>
+  <section class="view" id="v-sets" hidden></section>
   <section class="view" id="v-equip" hidden></section>
   <section class="view" id="v-activity" hidden></section>
   <section class="view" id="v-odds" hidden></section>
@@ -630,16 +790,17 @@ window.BADGE_ICONS = {"flawless":{"icon":"<path d=\"M12 24 21 11h22l9 13-20 30z\
   // ================================================================ basics
   var RAR = ["common", "rare", "epic", "legendary", "mythic"];
   var RL = { common: "Common", rare: "Rare", epic: "Epic", legendary: "Legendary", mythic: "Mythic" };
-  var TYPES = { perf: "Performance", team: "Team", brawler: "Brawler", map: "Map", badge: "Badge", player: "Player" };
-  var TYPE_W = { perf: 30, team: 12, brawler: 18, map: 12, badge: 12, player: 16 };
+  var TYPES = { perf: "Performance", team: "Team", brawler: "Brawler", map: "Map", badge: "Badge", player: "Player", rival: "Rival", nemesis: "Nemesis", duo: "Duo Combo", record: "Record Book", mode: "Mode" };
+  var TYPE_W = { perf: 26, team: 10, brawler: 14, map: 9, badge: 9, player: 12, rival: 10, nemesis: 7, duo: 7, record: 6, mode: 4 };
   var MODES = { bounty: "Bounty", brawlBall: "Brawl Ball", gemGrab: "Gem Grab", heist: "Heist", hotZone: "Hot Zone", knockout: "Knockout" };
   var INS = {
     kapow: { name: "KAPOW!", code: "KP" }, shame: { name: "Hall of Shame", code: "HS" }, rising: { name: "Rising Stars", code: "RS" },
-    turf: { name: "Home Turf", code: "HT" }, dynasty: { name: "Duo Dynasty", code: "DD" }, burst: { name: "Gem Burst", code: "GB" }
+    turf: { name: "Home Turf", code: "HT" }, dynasty: { name: "Duo Dynasty", code: "DD" }, burst: { name: "Gem Burst", code: "GB" },
+    clutch: { name: "Clutch Gene", code: "CG" }, laser: { name: "Laser Show", code: "LS" }, wanted: { name: "Most Wanted", code: "MW" }
   };
   var CDN = "https://cdn.brawlify.com/";
   var LS_TOKEN = "bp.token", LS_NAME = "bp.name", LS_MUTE = "bp.mute", LS_LOCAL = "bp.localLedger";
-  var EMPTY = { v: 1, spent: 0, sold: 0, cards: [], serials: {}, equip: [], daily: {}, log: [] };
+  var EMPTY = { v: 1, spent: 0, sold: 0, bonus: 0, cards: [], serials: {}, equip: [], daily: {}, log: [], sets: {} };
   var POOL = null, EARN = null, LED = null, LSHA = null, ECO = null, MODELS = {}, BYRT = {}, AVG = {};
   var MODE = "view", TOKEN = null, REPO = null, ME = "";
   var tab = "shop", flt = { type: "all", rar: "all", sp: "all", sort: "value", q: "", limit: 90 };
@@ -738,15 +899,22 @@ window.BADGE_ICONS = {"flawless":{"icon":"<path d=\"M12 24 21 11h22l9 13-20 30z\
     busy = true;
     return go().then(function (r) { busy = false; renderTop(); return r; }, function (e) { busy = false; throw e; });
   }
-  function balance(L) { L = L || LED; return Math.round(((EARN ? EARN.crowns : 0) - L.spent + L.sold) * 100) / 100; }
+  function balance(L) { L = L || LED; return Math.round(((EARN ? EARN.crowns : 0) - L.spent + L.sold + (L.bonus || 0)) * 100) / 100; }
   function equipped(L) { L = L || LED; var e = L.equip[L.equip.length - 1]; return e && e.uid ? cardById(e.uid, L) : null; }
   function cardById(id, L) { L = L || LED; for (var i = 0; i < L.cards.length; i++) if (L.cards[i].id === id) return L.cards[i]; return null; }
   function logIt(L, entry) { entry.t = new Date().toISOString(); entry.by = ME || "someone"; L.log.push(entry); }
 
   // ================================================================ economy
   function baseVal(t) { return ECO.rarityValue[t.rarity] * (1 + ECO.closeBonus * (t.close || 0)) * (t.rc ? ECO.rcMult : 1); }
+  var AVG_INS = 1.8;
+  function insMult(ins) { return (ECO.insertSpecial && ECO.insertSpecial[ins]) || ECO.insertMult; }
   function indexPool() {
     BYRT = {}; AVG = {};
+    if (ECO.typeWeights) Object.keys(ECO.typeWeights).forEach(function (k) { if (k[0] !== "_") TYPE_W[k] = ECO.typeWeights[k]; });
+    var sw = 0, sm = 0; Object.keys(POOL.cards).forEach(function (k) { var t = POOL.cards[k], w = TYPE_W[t.type] || 1, base = insertBase(t),
+      e = (t.side !== "bad" && t.type !== "nemesis") ? (1 - (ECO.laserChance || 0)) * insMult(base) + (ECO.laserChance || 0) * insMult("laser") : insMult(base);
+      sw += w; sm += w * e; });
+    AVG_INS = sw ? sm / sw : ECO.insertMult;
     Object.keys(POOL.cards).forEach(function (k) { var t = POOL.cards[k]; ((BYRT[t.rarity] = BYRT[t.rarity] || {})[t.type] = BYRT[t.rarity][t.type] || []).push(k); });
     RAR.forEach(function (r) {
       var tw = 0, s = 0, types = BYRT[r] || {};
@@ -774,7 +942,7 @@ window.BADGE_ICONS = {"flawless":{"icon":"<path d=\"M12 24 21 11h22l9 13-20 30z\
     var lowest = RAR.filter(function (x) { return tier.rarity[x] > 0; })[0] || "common";
     var low = resolveR(lowest), El = AVG[low];
     function M(s) { var pi = Math.min(.95, tier.insert * s), pg = Math.min(.95, tier.graded * s);
-      return (1 + pi * (ECO.insertMult - 1)) * expMult(scaled(tier.par, s), ECO.parallels) * expMult(scaled(tier.hit, s), ECO.hits) * (1 + pg * (GRADE_E - 1)); }
+      return (1 + pi * (AVG_INS - 1)) * expMult(scaled(tier.par, s), ECO.parallels) * expMult(scaled(tier.hit, s), ECO.hits) * (1 + pg * (GRADE_E - 1)); }
     var target = tier.price * ECO.targetReturn, s = 1, t = 0;
     function EV(s, t) { return ((1 - t) * Eb + t * El) * M(s); }
     function bis(lo, hi) { for (var i = 0; i < 60; i++) { var mid = (lo + hi) / 2; if (EV(mid, 0) > target) hi = mid; else lo = mid; } return (lo + hi) / 2; }
@@ -791,17 +959,22 @@ window.BADGE_ICONS = {"flawless":{"icon":"<path d=\"M12 24 21 11h22l9 13-20 30z\
     return { tier: tier, rw: w, s: s, t: t, ev: EV(s, t), target: target, pIns: Math.min(.95, tier.insert * s), par: scaled(tier.par, s), hit: scaled(tier.hit, s), pGrade: Math.min(.95, tier.graded * s) };
   }
   function cat(probs) { var x = rnd(), k; for (k in probs) { x -= probs[k]; if (x < 0) return k; } return null; }
-  function insertFor(t) {
+  function insertBase(t) {
     var d = t.d, good = t.side !== "bad";
     switch (t.type) {
-      case "perf": return good ? "kapow" : "shame";
-      case "team": return good ? "dynasty" : "shame";
+      case "perf": return good ? (d.star && d.result === "victory" ? "clutch" : "kapow") : "shame";
+      case "team": case "duo": return good ? "dynasty" : "shame";
       case "brawler": return t.rc || good ? "rising" : "shame";
-      case "map": return good ? "turf" : "shame";
+      case "map": case "mode": return good ? "turf" : "shame";
       case "player": return d.kind === "random" ? (good ? "rising" : "shame") : "burst";
       case "badge": return good ? "burst" : "shame";
+      case "rival": return good ? "kapow" : "wanted";
+      case "nemesis": return "wanted";
+      case "record": return good ? "kapow" : "shame";
     }
+    return "kapow";
   }
+  function insertFor(t) { return t.side !== "bad" && t.type !== "nemesis" && rnd() < (ECO.laserChance || 0) ? "laser" : insertBase(t); }
   function roll(price) {
     var m = MODELS[price], r = weighted(m.rw), types = {}, ty;
     for (ty in (BYRT[r] || {})) types[ty] = TYPE_W[ty];
@@ -815,7 +988,7 @@ window.BADGE_ICONS = {"flawless":{"icon":"<path d=\"M12 24 21 11h22l9 13-20 30z\
   function hitInfo(id) { for (var i = 0; i < ECO.hits.length; i++) if (ECO.hits[i].id === id) return ECO.hits[i]; return null; }
   function gradeInfo(g) { for (var i = 0; i < ECO.grades.length; i++) if (ECO.grades[i].g === g) return ECO.grades[i]; return null; }
   function valueOf(c) {
-    var v = baseVal(c.s) * (c.ins ? ECO.insertMult : 1) * (c.par ? parInfo(c.par).mult : 1) * (c.hit ? hitInfo(c.hit).mult : 1) * (c.gr ? gradeInfo(c.gr).mult : 1);
+    var v = baseVal(c.s) * (c.ins ? insMult(c.ins) : 1) * (c.par ? parInfo(c.par).mult : 1) * (c.hit ? hitInfo(c.hit).mult : 1) * (c.gr ? gradeInfo(c.gr).mult : 1);
     return Math.round(v * 100) / 100;
   }
   function boostOf(v) { var b = ECO.boost; return v <= 1 ? 1 : Math.round(Math.min(b.max, 1 + b.perDoubling * Math.log2(v)) * 100) / 100; }
@@ -860,6 +1033,8 @@ window.BADGE_ICONS = {"flawless":{"icon":"<path d=\"M12 24 21 11h22l9 13-20 30z\
     switch (c.s.type) {
       case "perf": return d.name; case "brawler": return title(d.brawler.name); case "map": return d.map;
       case "badge": return d.name; case "player": return d.name; case "team": return "Team · " + d.map;
+      case "rival": return "vs " + title(d.brawler.name); case "nemesis": return d.name; case "duo": return title(d.b1.name) + " + " + title(d.b2.name);
+      case "record": return d.label; case "mode": return modeName(d.mode);
     }
   }
   function cardSub(c) {
@@ -869,12 +1044,15 @@ window.BADGE_ICONS = {"flawless":{"icon":"<path d=\"M12 24 21 11h22l9 13-20 30z\
       case "map": return modeName(d.mode); case "badge": return d.holder + " · " + d.map;
       case "player": return d.kind === "random" ? "Random teammate" : (d.rank ? title(d.rank) : "Player");
       case "team": return modeName(d.mode) + " · " + day(d.time);
+      case "rival": return d.name + " · " + d.games + " games"; case "nemesis": return title(d.brawler.name) + " · " + d.map;
+      case "duo": return d.games + " games together"; case "record": return (d.name || "") + " · " + title(d.brawler.name);
+      case "mode": return d.games + " games";
     }
   }
   function sigName(c) {
     var d = c.s.d;
     if (c.s.type === "badge") return d.holder === "Team" ? (POOL.players[0] || {}).name : d.holder;
-    if (c.s.type === "map" || c.s.type === "team") return (POOL.players[0] || {}).name;
+    if (c.s.type === "map" || c.s.type === "team" || c.s.type === "duo" || c.s.type === "mode") return (POOL.players[0] || {}).name;
     return d.name;
   }
   function parLabel(c) { return c.par ? parInfo(c.par).name : "Base"; }
@@ -890,6 +1068,8 @@ window.BADGE_ICONS = {"flawless":{"icon":"<path d=\"M12 24 21 11h22l9 13-20 30z\
       case "perf": case "brawler": return d.brawler;
       case "player": return d.showcase; case "map": return (d.top || [])[0];
       case "badge": return (d.brawlers || [])[0];
+      case "rival": case "nemesis": case "record": return d.brawler;
+      case "mode": return d.top;
     }
   }
   function frontHTML(c) {
@@ -899,18 +1079,29 @@ window.BADGE_ICONS = {"flawless":{"icon":"<path d=\"M12 24 21 11h22l9 13-20 30z\
     if (ins === "kapow") deco = '<div class="boom"></div>';
     if (ins === "turf") deco = '<div class="sky"></div>';
     if (ins === "burst") deco = '<div class="dust"></div><div class="dust2"></div>';
+    if (ins === "laser") deco = '<div class="lasers"></div>';
+    if (ins === "clutch") deco = '<div class="spot"></div>';
+    if (ins === "wanted") deco = '<div class="paper"></div>';
     h += '<div class="clip"><div class="bgl"></div>' + bgimg + deco + '<div class="rays"></div><i class="rf"></i><i class="glare"></i></div>';
     h += '<div class="frm"></div><div class="frm2"></div>';
     if (type === "badge") h += '<div class="medal">' + medalSVG(t.rarity, d.badge) + "</div>";
+    else if (type === "duo") h += '<div class="sub duo2"><div>' + img(bImg(d.b1)) + "</div><div>" + img(bImg(d.b2)) + "</div></div>";
+    else if (type === "mode") h += '<div class="modeart">' + img(modeImg(d.modeId)) + '</div><div class="sub">' + img(bImg(d.top)) + "</div>";
     else { var s = subjectOf(c); h += '<div class="sub">' + (s ? '<span class="ph">' + esc((s.name || "?")[0]) + "</span>" + img(bImg(s)) : "") + "</div>"; }
     // insert titles
-    if (ins === "kapow") h += '<div class="kpw">KAPOW!</div><div class="bubble">' + (d.damage >= 20000 ? kf(d.damage) + " DMG!" : d.kills + " KILLS!") + "</div>";
+    if (ins === "kapow") h += '<div class="kpw">KAPOW!</div><div class="bubble">' + (type === "record" ? recVal(d) + "!" : type === "rival" ? d.wins + "-" + d.losses + "!" : d.damage >= 20000 ? kf(d.damage) + " DMG!" : d.kills + " KILLS!") + "</div>";
     else if (ins === "shame") h += '<div class="plaque"><b>HALL OF SHAME</b><i>' + esc(shameLine(c)) + '</i></div><div class="lstamp">L</div>';
     else if (ins === "rising") h += '<div class="rs-logo"><b>RISING STARS</b><i>★ 2026 ★</i></div>';
     else if (ins === "turf") h += '<div class="neon">HOME TURF<i>' + esc(d.map || "") + "</i></div>";
     else if (ins === "burst") h += '<div class="gb">GEM BURST</div>';
-    if (ins !== "kapow" && ins !== "shame" && ins !== "rising" && ins !== "turf") h += '<div class="logo"><span class="crown"></span><b>BRAWL<i>CHROME</i></b></div>';
-    else h += '<div class="logo"><span class="crown"></span><b>BRAWL<i>CHROME</i></b></div>';
+    else if (ins === "laser") h += '<div class="lz">LASER SHOW</div>';
+    else if (ins === "dynasty") h += '<div class="dyn"><b>DUO DYNASTY</b></div>';
+    else if (ins === "clutch") h += '<div class="cg"><b>CLUTCH</b><i>GENE</i></div>';
+    else if (ins === "wanted") h += '<div class="wt"><b>WANTED</b><i>' + (t.type === "nemesis" ? "FOR CRIMES AGAINST THE DUO" : "DEAD OR ALIVE") + "</i></div>";
+    h += '<div class="logo"><span class="crown"></span><b>BRAWL<i>CHROME</i></b></div>';
+    if (type === "rival") h += '<div class="vs">VS</div>';
+    if (type === "nemesis") h += '<div class="nem">NEMESIS</div>';
+    if (type === "record") h += '<div class="rb"><b>#' + d.rank + '</b><i>RECORD BOOK</i></div>';
     if (t.rc) h += RC_SVG;
     // stat area
     if (type === "perf") {
@@ -927,23 +1118,41 @@ window.BADGE_ICONS = {"flawless":{"icon":"<path d=\"M12 24 21 11h22l9 13-20 30z\
       else h += '<div class="strip"><span><b>' + d.wins + "-" + d.losses + "</b>W-L</span><span><b>" + (d.kd == null ? "–" : d.kd) + "</b>K/D</span><span><b>" + kf(d.avgDmg) + "</b>DMG</span></div>";
     } else if (type === "badge") {
       h += '<div class="quip">“' + esc(d.quip) + '”</div>';
+    } else if (type === "rival" || type === "duo" || type === "mode") {
+      h += '<div class="big"><b class="' + (d.winPct >= 50 ? "wp-good" : "wp-bad") + '">' + (d.winPct == null ? "–" : Math.round(d.winPct) + "%") + "</b><i>Win · " + d.wins + "-" + d.losses + "</i></div>";
+      h += '<div class="strip"><span><b>' + d.games + "</b>GAMES</span>" + (type === "duo" ? "<span><b>" + esc(title(d.b1.name)) + "</b></span><span><b>" + esc(title(d.b2.name)) + "</b></span>" : type === "rival" ? "<span><b>" + esc(d.name) + "</b></span>" : "") + "</div>";
+    } else if (type === "nemesis") {
+      h += '<div class="strip"><span><b>' + d.kills + "</b>K</span><span><b>" + d.deaths + "</b>D</span><span><b>" + kf(d.damage) + "</b>DMG</span>" + (d.star ? "<span><b>★</b>MVP</span>" : "") + "</div>";
+    } else if (type === "record") {
+      h += '<div class="big"><b>' + esc(recVal(d)) + "</b><i>" + esc(d.label) + "</i></div>";
+      h += '<div class="strip"><span><b>' + (d.kills == null ? "–" : d.kills) + "</b>K</span><span><b>" + (d.deaths == null ? "–" : d.deaths) + "</b>D</span><span><b>" + kf(d.damage) + "</b>DMG</span></div>";
     }
     // hits
-    if (c.hit === "relic" || c.hit === "patchauto") h += '<div class="sw' + (c.hit === "patchauto" ? " patch" : "") + '"><i></i><b>' + (c.hit === "patchauto" ? "PATCH" : "MATCH-WORN") + "</b></div>";
-    if (c.hit === "auto" || c.hit === "patchauto") h += '<div class="sig ' + (c.hit === "auto" ? "sticker" : "oncard") + '"><div class="ink">' + esc(sigName(c)) + '</div><div class="ca">CERTIFIED AUTOGRAPH</div></div>';
-    if (c.ser) h += '<div class="sn"><span>' + (c.of === 1 ? "1/1" : ("0" + c.ser).slice(-2) + "/" + c.of) + "</span></div>";
+    h += hitsHTML(c);
+    if (c.ser) h += '<div class="sn"><span>' + serTxt(c) + "</span></div>";
     // nameplate
-    var md = type === "badge" ? img(bImg(subjectOf(c))) || "<b>★</b>" : type === "brawler" ? "<b>" + esc((d.name || "?")[0]).toUpperCase() + "</b>" : type === "player" ? '<b>' + (d.kind === "random" ? "R" : "★") + "</b>" : img(modeImg(d.modeId)) || "<b>" + esc((d.mode || "?")[0]).toUpperCase() + "</b>";
+    var md = type === "badge" ? img(bImg(subjectOf(c))) || "<b>★</b>" : (type === "brawler" || type === "rival") ? "<b>" + esc((d.name || "?")[0]).toUpperCase() + "</b>" : type === "duo" ? "<b>2</b>" : type === "record" ? "<b>#" + d.rank + "</b>" : type === "player" ? '<b>' + (d.kind === "random" ? "R" : "★") + "</b>" : img(modeImg(d.modeId)) || "<b>" + esc((d.mode || "?")[0]).toUpperCase() + "</b>";
     h += '<div class="np"><div class="bar"></div><div class="md">' + md + '</div><div class="nm">' + esc(cardName(c)) + '</div><div class="ps">' + esc(cardSub(c)) + "</div></div>";
     h += '<div class="pl">' + esc(parLabel(c) + " · " + setNo(c)) + '</div><i class="gem"></i>';
     return h;
   }
+  function serTxt(c) { return c.of === 1 ? "1/1" : (c.of >= 100 ? ("00" + c.ser).slice(-3) : ("0" + c.ser).slice(-2)) + "/" + c.of; }
+  function hitsHTML(c) {
+    var h = "", hit = c.hit; if (!hit) return "";
+    if (hit === "relic" || hit === "patchauto" || hit === "prime") h += '<div class="sw' + (hit === "relic" ? "" : hit === "prime" ? " prime" : " patch") + '"><i></i><b>' + (hit === "relic" ? "MATCH-WORN" : hit === "prime" ? "PRIME PATCH" : "PATCH") + "</b></div>";
+    if (hit === "auto" || hit === "patchauto") h += '<div class="sig ' + (hit === "auto" ? "sticker" : "oncard") + '"><div class="ink">' + esc(sigName(c)) + '</div><div class="ca">CERTIFIED AUTOGRAPH</div></div>';
+    if (hit === "dualauto") { var p = POOL.players || []; h += '<div class="sig sticker dual"><div class="ink">' + esc((p[0] || {}).name || "") + '</div><div class="ink two">' + esc((p[1] || {}).name || "") + '</div><div class="ca">DUAL CERTIFIED AUTOGRAPHS</div></div>'; }
+    return h;
+  }
+  function recVal(d) { var v = d.value; if (v == null) return "–"; if (/fast/.test(d.record)) return v + "s"; if (v >= 1000) return kf(Math.round(v)); return String(Math.round(v * 10) / 10); }
   function shameLine(c) {
     var d = c.s.d;
     if (c.s.type === "perf") return d.kills + " KILLS · " + d.deaths + " DEATHS";
     if (c.s.type === "brawler" || c.s.type === "map") return d.wins + "-" + d.losses + " ALL TIME";
     if (c.s.type === "team") return d.avg + " AVG GRADE";
     if (c.s.type === "player") return d.wins + "-" + d.losses + " TOGETHER";
+    if (c.s.type === "rival" || c.s.type === "duo" || c.s.type === "mode") return d.wins + "-" + d.losses;
+    if (c.s.type === "record") return d.label.toUpperCase();
     return "CERTIFIED L";
   }
   function teamHTML(c) {
@@ -957,9 +1166,8 @@ window.BADGE_ICONS = {"flawless":{"icon":"<path d=\"M12 24 21 11h22l9 13-20 30z\
     h += '<div class="tres ' + d.result + '">' + (d.result === "victory" ? "VICTORY" : d.result === "defeat" ? "DEFEAT" : "DRAW") + "<i>" + esc(d.map) + " · " + esc(modeName(d.mode)) + "</i></div>";
     h += '<div class="logo"><span class="crown"></span><b>BRAWL<i>CHROME</i></b></div>';
     h += '<div class="tnp">' + d.players.map(function (p) { return "<div><b>" + esc(p.name) + "</b><span>" + esc(title(p.brawler.name)) + " · " + p.kills + "K " + p.deaths + "D · " + kf(p.damage) + "</span></div>"; }).join("") + "</div>";
-    if (c.hit === "relic" || c.hit === "patchauto") h += '<div class="sw' + (c.hit === "patchauto" ? " patch" : "") + '"><i></i><b>' + (c.hit === "patchauto" ? "PATCH" : "MATCH-WORN") + "</b></div>";
-    if (c.hit === "auto" || c.hit === "patchauto") h += '<div class="sig ' + (c.hit === "auto" ? "sticker" : "oncard") + '"><div class="ink">' + esc(sigName(c)) + '</div><div class="ca">CERTIFIED AUTOGRAPH</div></div>';
-    if (c.ser) h += '<div class="sn"><span>' + (c.of === 1 ? "1/1" : ("0" + c.ser).slice(-2) + "/" + c.of) + "</span></div>";
+    h += hitsHTML(c);
+    if (c.ser) h += '<div class="sn"><span>' + serTxt(c) + "</span></div>";
     h += '<div class="pl">' + esc(parLabel(c) + " · " + setNo(c)) + '</div><i class="gem"></i>';
     return h;
   }
@@ -983,6 +1191,21 @@ window.BADGE_ICONS = {"flawless":{"icon":"<path d=\"M12 24 21 11h22l9 13-20 30z\
     } else if (t === "badge") {
       rows = [["Earned by", d.holder], ["Map", d.map], ["Mode", modeName(d.mode)], ["Date", day(d.time)], ["Times earned", d.earned], ["Rate", d.rate + "% of games"]];
       blurb = d.quip;
+    } else if (t === "rival") {
+      rows = [["Player", d.name], ["Against", title(d.brawler.name)], ["Record", d.wins + "-" + d.losses], ["Win %", d.winPct + "%"], ["Games", d.games]];
+      blurb = c.s.side === "bad" ? title(d.brawler.name) + " has " + d.name + "'s number." : d.name + " owns " + title(d.brawler.name) + ".";
+    } else if (t === "nemesis") {
+      rows = [["Opponent", d.name], ["Brawler", title(d.brawler.name)], ["Map", d.map], ["Kills / Deaths", d.kills + " / " + d.deaths], ["Damage", (d.damage || 0).toLocaleString()], ["Star Player", d.star ? "Yes" : "No"], ["Date", day(d.time)]];
+      blurb = d.name + " beat the duo on " + d.map + ". Never forget.";
+    } else if (t === "duo") {
+      rows = [[d.n1 || "Player 1", title(d.b1.name)], [d.n2 || "Player 2", title(d.b2.name)], ["Record", d.wins + "-" + d.losses], ["Win %", d.winPct == null ? "–" : d.winPct + "%"], ["Games", d.games]];
+      blurb = "The duo's record running " + title(d.b1.name) + " and " + title(d.b2.name) + " together.";
+    } else if (t === "record") {
+      rows = [["Record", d.label], ["Rank", "#" + d.rank], ["Value", recVal(d)], ["Set by", d.name], ["Brawler", title(d.brawler.name)], ["Map", d.map || "–"], ["Date", day(d.time)]];
+      blurb = "Number " + d.rank + " all time in the record book.";
+    } else if (t === "mode") {
+      rows = [["Mode", modeName(d.mode)], ["Record", d.wins + "-" + d.losses], ["Win %", d.winPct + "%"], ["Most played", d.top ? title(d.top.name) : "–"]];
+      blurb = "The duo in " + modeName(d.mode) + ".";
     } else if (t === "team") {
       rows = d.players.map(function (p) { return [p.name + " (" + title(p.brawler.name) + ")", p.kills + "/" + p.deaths + " · " + kf(p.damage) + " · " + p.grade]; }).concat([["Duration", (d.duration || "–") + "s"]]);
       blurb = (d.result === "victory" ? "Won" : "Lost") + " on " + d.map + " (" + modeName(d.mode) + ") on " + day(d.time) + ".";
@@ -994,7 +1217,7 @@ window.BADGE_ICONS = {"flawless":{"icon":"<path d=\"M12 24 21 11h22l9 13-20 30z\
   function cardHTML(c, o) {
     o = o || {};
     var t = c.s, wide = t.type === "team", hs = hueOf(c);
-    var cls = ["cd", "r-" + t.rarity, "t-" + t.type, "p-" + (c.par || "base"), c.ins ? "ins-" + c.ins : "", c.hit ? "has-" + (c.hit === "auto" ? "auto" : "relic") : "", c.ser ? "has-sn" : "", wide ? "wide" : "", o.cls || ""].filter(Boolean).join(" ");
+    var cls = ["cd", "r-" + t.rarity, "t-" + t.type, "p-" + (c.par || "base"), c.ins ? "ins-" + c.ins : "", c.hit ? "has-" + (c.hit === "auto" || c.hit === "dualauto" ? "auto" : "relic") : "", c.par && c.par.indexOf("plate") === 0 ? "p-plate" : "", c.ser ? "has-sn" : "", wide ? "wide" : "", o.cls || ""].filter(Boolean).join(" ");
     var back = o.cover ? '<div class="fc bk cover"><div class="em"><span class="crown"></span><b>BRAWL<br>CHROME</b><i>2026</i></div></div>' : '<div class="fc bk stats">' + backStats(c) + "</div>";
     var card = '<div class="' + cls + '" data-id="' + c.id + '" style="--H:' + hs[0] + ";--S:" + hs[1] + '"><div class="fl"><div class="fc fr">' + (wide ? teamHTML(c) : frontHTML(c)) + "</div>" + back + "</div></div>";
     if (c.gr && !o.raw) card = slabHTML(c, card);
@@ -1009,9 +1232,9 @@ window.BADGE_ICONS = {"flawless":{"icon":"<path d=\"M12 24 21 11h22l9 13-20 30z\
   }
   function tagsHTML(c) {
     var t = [];
-    if (c.ser) t.push('<span class="tag num">' + (c.of === 1 ? "1/1" : c.ser + "/" + c.of) + "</span>");
+    if (c.ser) t.push('<span class="tag num">' + (c.of === 1 ? (c.par.indexOf("plate") === 0 ? "Plate 1/1" : "1/1") : c.ser + "/" + c.of) + "</span>");
     else if (c.par) t.push('<span class="tag num">' + esc(parInfo(c.par).name.replace(" Refractor", "")) + "</span>");
-    if (c.hit) t.push('<span class="tag hit">' + { relic: "Relic", auto: "Auto", patchauto: "Patch Auto" }[c.hit] + "</span>");
+    if (c.hit) t.push('<span class="tag hit">' + { relic: "Relic", auto: "Auto", patchauto: "Patch Auto", prime: "Prime Patch", dualauto: "Dual Auto" }[c.hit] + "</span>");
     if (c.ins) t.push('<span class="tag ins">' + esc(INS[c.ins].name) + "</span>");
     if (c.gr) t.push('<span class="tag gd">' + c.gr + "</span>");
     if (c.s.rc) t.push('<span class="tag rc">RC</span>');
@@ -1054,11 +1277,11 @@ window.BADGE_ICONS = {"flawless":{"icon":"<path d=\"M12 24 21 11h22l9 13-20 30z\
   function setTab(t) {
     tab = t;
     $$("nav.tabs button").forEach(function (b) { b.setAttribute("aria-selected", b.dataset.tab === t); });
-    ["shop", "packs", "binder", "equip", "activity", "odds", "gallery"].forEach(function (k) { $("#v-" + k).hidden = k !== t; });
+    ["shop", "packs", "binder", "sets", "equip", "activity", "odds", "gallery"].forEach(function (k) { $("#v-" + k).hidden = k !== t; });
     try { history.replaceState(null, "", "#" + t); } catch (e) {}
     renderTab();
   }
-  function renderTab() { ({ shop: renderShop, packs: renderPacks, binder: renderBinder, equip: renderEquip, activity: renderActivity, odds: renderOdds, gallery: renderGallery })[tab](); renderTop(); }
+  function renderTab() { ({ shop: renderShop, packs: renderPacks, binder: renderBinder, sets: renderSets, equip: renderEquip, activity: renderActivity, odds: renderOdds, gallery: renderGallery })[tab](); renderTop(); }
 
   // ================================================================ shop
   function renderShop() {
@@ -1178,8 +1401,8 @@ window.BADGE_ICONS = {"flawless":{"icon":"<path d=\"M12 24 21 11h22l9 13-20 30z\
       particles(big ? 26 + big * 18 : 14, color);
       if (big >= 1) { sfx(big >= 3 ? "fanfare" : "chime"); vibrate(big >= 3 ? [40, 60, 80] : 25); }
       if (big >= 2) { stage.classList.add("shake"); setTimeout(function () { stage.classList.remove("shake"); }, 520); }
-      var bt = c.of === 1 ? ["ONE OF ONE", parInfo(c.par).name] : c.hit === "patchauto" ? ["PATCH AUTO!", "Certified autograph + patch"] : c.hit === "auto" ? ["AUTOGRAPH!", "Certified"] :
-        c.hit === "relic" ? ["RELIC HIT", "Match-worn material"] : c.ser ? ["NUMBERED " + c.ser + "/" + c.of, parInfo(c.par).name] : c.ins ? [INS[c.ins].name, "Insert"] :
+      var bt = c.of === 1 ? ["ONE OF ONE", parInfo(c.par).name] : c.hit === "patchauto" ? ["PATCH AUTO!", "Certified autograph + patch"] : c.hit === "dualauto" ? ["DUAL AUTO!", "Both signatures"] : c.hit === "auto" ? ["AUTOGRAPH!", "Certified"] :
+        c.hit === "prime" ? ["PRIME PATCH", "Multi-color patch"] : c.hit === "relic" ? ["RELIC HIT", "Match-worn material"] : c.ins === "laser" ? ["LASER SHOW", "Case hit"] : c.ser ? ["NUMBERED " + c.ser + "/" + c.of, parInfo(c.par).name] : c.ins ? [INS[c.ins].name, "Insert"] :
         c.s.rarity === "mythic" ? ["MYTHIC", RL.mythic] : c.s.rarity === "legendary" ? ["LEGENDARY", ""] : null;
       if (bt) { stage.insertAdjacentHTML("beforeend", '<div class="lightrays" style="--bc:' + color + '"></div><div class="banner" style="--bc:' + color + '">' + esc(bt[0]) + "<small>" + esc(bt[1]) + "</small></div>"); }
       if (c.gr) gradeIt(c); else showResult(c);
@@ -1311,6 +1534,63 @@ window.BADGE_ICONS = {"flawless":{"icon":"<path d=\"M12 24 21 11h22l9 13-20 30z\
     });
   }
 
+
+  // ================================================================ sets
+  function buildSets() {
+    var P = POOL.cards, keys = Object.keys(P), out = [];
+    function ofType(ty, f) { return keys.filter(function (k) { return P[k].type === ty && (!f || f(P[k], k)); }).sort(function (a, b) { return P[a].n - P[b].n; }); }
+    function km(k) { var t = P[k], d = t.d; return { id: k, label: cardNameT(t), img: t.type === "mode" ? modeImg(d.modeId) : bImg(t.type === "map" ? (d.top || [])[0] : t.type === "duo" ? d.b1 : t.type === "player" ? d.showcase : d.brawler) }; }
+    (POOL.players || []).forEach(function (p) {
+      var bk = ofType("brawler", function (t, k) { return k.indexOf("brawler:" + p.tag + ":") === 0; });
+      if (bk.length) out.push({ id: "br-" + p.tag, name: p.name + "'s Brawlers", desc: "A card of every brawler " + p.name + " has played ranked.", members: bk.map(km), match: function (c, m) { return c.k === m.id; } });
+    });
+    out.push({ id: "maps", name: "Map Atlas", desc: "Every map the duo has played.", members: ofType("map").map(km), match: function (c, m) { return c.k === m.id; } });
+    out.push({ id: "modes", name: "Game Modes", desc: "One card for each mode.", members: ofType("mode").map(km), match: function (c, m) { return c.k === m.id; } });
+    out.push({ id: "duos", name: "Duo Combos", desc: "Every brawler pair the duo has run.", members: ofType("duo").map(km), match: function (c, m) { return c.k === m.id; } });
+    out.push({ id: "records", name: "The Record Book", desc: "Top 3 of every single-game record.", members: ofType("record").map(km), match: function (c, m) { return c.k === m.id; } });
+    var bids = {}; ofType("badge").forEach(function (k) { var d = P[k].d; if (!bids[d.badge]) bids[d.badge] = { id: d.badge, label: d.name, svg: medalSVG(P[k].rarity, d.badge) }; });
+    out.push({ id: "badges", name: "Badge Case", desc: "Any card of each badge that's been earned.", members: Object.keys(bids).map(function (b) { return bids[b]; }), match: function (c, m) { return c.s.type === "badge" && c.s.d.badge === m.id; } });
+    out.push({ id: "inserts", name: "Insert Collection", desc: "One of every insert design.", members: Object.keys(INS).map(function (k) { return { id: k, label: INS[k].name }; }), match: function (c, m) { return c.ins === m.id; } });
+    out.push({ id: "rainbow", name: "The Rainbow", desc: "Every parallel, on any card. The plates and SuperFractor are 1 of 1.", members: ECO.parallels.map(function (p) { return { id: p.id, label: p.name + (p.of ? " /" + p.of : ""), par: p.id }; }), match: function (c, m) { return c.par === m.id; } });
+    out.push({ id: "hits", name: "Hit List", desc: "One of each hit.", members: ECO.hits.map(function (h) { return { id: h.id, label: h.name }; }), match: function (c, m) { return c.hit === m.id; } });
+    out.push({ id: "grades", name: "Grading Room", desc: "A slab of every grade from 6 to GEM MT 10.", members: ECO.grades.map(function (g) { return { id: g.g, label: g.label + " " + g.g }; }), match: function (c, m) { return c.gr === m.id; } });
+    (POOL.players || []).forEach(function (p) {
+      var rk = ofType("rival", function (t, k) { return k.indexOf("rival:" + p.tag + ":") === 0; });
+      if (rk.length) out.push({ id: "rv-" + p.tag, name: p.name + "'s Rivals", desc: "Every enemy brawler " + p.name + " has faced 3+ times.", members: rk.map(km), match: function (c, m) { return c.k === m.id; } });
+    });
+    out.forEach(function (s) { s.reward = Math.max(5, Math.round(s.members.length * 0.8)); });
+    return out.filter(function (s) { return s.members.length; });
+  }
+  function cardNameT(t) { return cardName({ s: t }); }
+  var openSet = null;
+  function renderSets() {
+    var v = $("#v-sets"), mine = owned(), sets = buildSets(), claimed = LED.sets || {};
+    var h = '<h2>Sets <small>Complete a set to claim a one-time Crown bonus</small></h2><div class="sets">';
+    sets.forEach(function (s) {
+      var got = s.members.filter(function (m) { return mine.some(function (c) { return s.match(c, m); }); });
+      var done = got.length === s.members.length, pc = Math.round(100 * got.length / s.members.length), cl = claimed[s.id];
+      h += '<div class="set' + (done ? " done" : "") + '"><div class="sh" data-set="' + esc(s.id) + '"><div><b>' + esc(s.name) + '</b><i>' + esc(s.desc) + '</i></div><div class="sp"><b>' + got.length + "/" + s.members.length + '</b><span class="bar"><i style="width:' + pc + '%"></i></span></div>' +
+        '<div class="sr">' + (cl ? '<span class="tag eq">Claimed</span>' : done && MODE !== "view" ? '<button class="btn" data-claimset="' + esc(s.id) + '"><span class="crown"></span> Claim ' + s.reward + "</button>" : '<span class="muted">' + CR(s.reward) + " bonus</span>") + "</div></div>";
+      if (openSet === s.id) {
+        h += '<div class="members">' + s.members.map(function (m) {
+          var has = got.indexOf(m) >= 0;
+          return '<div class="mem' + (has ? " has" : "") + '">' + (m.svg ? '<span class="mi">' + m.svg + "</span>" : m.img ? '<span class="mi">' + img(m.img) + "</span>" : m.par ? '<span class="mi sw-' + esc(m.par) + '"></span>' : '<span class="mi"><b>' + esc(m.label[0]) + "</b></span>") + "<em>" + esc(m.label) + "</em></div>";
+        }).join("") + "</div>";
+      }
+      h += "</div>";
+    });
+    v.innerHTML = h + "</div>";
+  }
+  function claimSet(id) {
+    var s = buildSets().filter(function (x) { return x.id === id; })[0]; if (!s) return;
+    commit(function (L) {
+      L.sets = L.sets || {}; if (L.sets[id]) throw new Error("Already claimed");
+      var mine = L.cards.filter(function (c) { return !c.sealed; });
+      if (!s.members.every(function (m) { return mine.some(function (c) { return s.match(c, m); }); })) throw new Error("Set isn't complete");
+      L.sets[id] = new Date().toISOString(); L.bonus = Math.round(((L.bonus || 0) + s.reward) * 100) / 100;
+      logIt(L, { a: "set", name: s.name, v: s.reward });
+    }, "Complete set " + s.name).then(function () { sfx("fanfare"); particles(60, "#ffd34d"); toast("Set complete! +" + s.reward + " Crowns"); renderTab(); }, function (e) { if (e.message !== "connect") toast(e.message, true); });
+  }
   // ================================================================ detail / zoom
   function zoom(id) {
     var c = cardById(id) || GAL[id]; if (!c) return;
@@ -1370,6 +1650,7 @@ window.BADGE_ICONS = {"flawless":{"icon":"<path d=\"M12 24 21 11h22l9 13-20 30z\
       case "deal": return who + "claimed <b>" + esc(l.deal) + "</b> (" + l.n + " packs)";
       case "equip": return who + "equipped <b>" + esc(l.name) + "</b> (×" + l.b + ")";
       case "unequip": return who + "unequipped the boost card";
+      case "set": return who + "completed <b>" + esc(l.name) + "</b> → +" + CR(l.v);
     }
     return who + esc(l.a);
   }
@@ -1421,19 +1702,27 @@ window.BADGE_ICONS = {"flawless":{"icon":"<path d=\"M12 24 21 11h22l9 13-20 30z\
     var plMe = find(function (t) { return t.type === "player" && t.d.kind === "me"; }), plPa = find(function (t) { return t.type === "player" && t.d.kind === "partner"; });
     var plRa = find(function (t) { return t.type === "player" && t.d.kind === "random" && t.side === "good"; });
     var S = [];
-    S.push(["Card types (base)", "Every kind of card with no extras.", [mk(perfMe), mk(perfPa), mk(perfRa), mk(br), mk(mp), mk(bd), mk(plMe), mk(plPa), mk(plRa), mk(team)]]);
+    function f1(ty, f) { return find(function (t) { return t.type === ty && (!f || f(t)); }); }
+    var rival = f1("rival", function (t) { return t.side === "good"; }), rivalBad = f1("rival", function (t) { return t.side === "bad"; });
+    var nemesis = f1("nemesis", function (t) { return t.rarity !== "common"; }) || f1("nemesis"), duoK = f1("duo", function (t) { return t.side === "good"; }) || f1("duo");
+    var rec = f1("record", function (t) { return t.d.rank === 1; }), recBad = f1("record", function (t) { return t.side === "bad"; }), modeK = f1("mode");
+    var clutchK = f1("perf", function (t) { return t.side === "good" && t.d.star && t.d.result === "victory"; });
+    S.push(["Card types (base)", "Every kind of card with no extras.", [mk(perfMe), mk(perfPa), mk(perfRa), mk(br), mk(mp), mk(modeK), mk(bd), mk(plMe), mk(plPa), mk(plRa), mk(rival), mk(rivalBad), mk(nemesis), mk(duoK), mk(rec), mk(recBad), mk(team)]]);
     S.push(["Rarities", "Same card at each rarity. The gem on the bottom edge and the value change; badge medals change color too.",
       RAR.map(function (r) { return mk(perfMe, { rarity: r }); }).concat(RAR.map(function (r) { return mk(bd, { rarity: r }); }))]);
-    S.push(["Parallels & numbering", "Refractor and Prism aren't numbered. Everything after is a real print run.",
+    S.push(["The parallel rainbow", "Unnumbered first, then real print runs all the way down to the 1 of 1s.",
       [mk(br)].concat(ECO.parallels.map(function (p) { return mk(br, { par: p.id, ser: p.of ? Math.max(1, Math.ceil(p.of / 3)) : null, of: p.of }); }))]);
-    S.push(["Parallels on other cards", "", [mk(perfMe, { par: "gold", ser: 12, of: 50 }), mk(plMe, { par: "red", ser: 2, of: 5 }), mk(mp, { par: "orange", ser: 9, of: 25 }), mk(bd, { par: "black", ser: 4, of: 10 }), mk(perfRa, { par: "green", ser: 61, of: 99 }), mk(team, { par: "superfractor", ser: 1, of: 1 })]]);
-    S.push(["Inserts", "Each insert goes with a certain kind of card.", [mk(perfMe, { ins: "kapow" }), mk(perfBad, { ins: "shame" }), mk(brRc || br, { ins: "rising" }), mk(plRa, { ins: "rising" }), mk(brBad || br, { ins: "shame" }),
-      mk(mp, { ins: "turf" }), mk(plMe, { ins: "burst" }), mk(bd, { ins: "burst" }), mk(team, { ins: "dynasty" }), mk(teamBad || team, { ins: "shame" })]]);
-    S.push(["Hits", "Relic, sticker autograph and on-card patch autograph.", [mk(plPa, { hit: "relic" }), mk(perfMe, { hit: "auto" }), mk(plMe, { hit: "patchauto" }), mk(br, { hit: "relic" }), mk(team, { hit: "auto" })]]);
+    S.push(["Parallels on other cards", "", [mk(perfMe, { par: "gold", ser: 12, of: 50 }), mk(plMe, { par: "galaxy", ser: 2, of: 7 }), mk(mp, { par: "ice", ser: 9, of: 35 }), mk(bd, { par: "pink", ser: 1, of: 3 }),
+      mk(rival, { par: "tiedye", ser: 61, of: 75 }), mk(nemesis, { par: "snake", ser: 4, of: 20 }), mk(duoK, { par: "wave" }), mk(rec, { par: "plate-m", ser: 1, of: 1 }), mk(team, { par: "superfractor", ser: 1, of: 1 })]]);
+    S.push(["Inserts", "Laser Show is the case hit: any good card can roll it.", [mk(perfMe, { ins: "kapow" }), mk(clutchK || perfMe, { ins: "clutch" }), mk(perfBad, { ins: "shame" }), mk(brRc || br, { ins: "rising" }), mk(plRa, { ins: "rising" }),
+      mk(mp, { ins: "turf" }), mk(modeK, { ins: "turf" }), mk(plMe, { ins: "burst" }), mk(bd, { ins: "burst" }), mk(nemesis, { ins: "wanted" }), mk(rivalBad || rival, { ins: "wanted" }), mk(rec, { ins: "kapow" }),
+      mk(br, { ins: "laser" }), mk(plPa, { ins: "laser" }), mk(duoK, { ins: "dynasty" }), mk(team, { ins: "dynasty" }), mk(teamBad || team, { ins: "shame" })]]);
+    S.push(["Hits", "Relic, autograph, prime patch, dual autograph and patch autograph.", ECO.hits.map(function (x, i) { return mk([plPa, perfMe, br, duoK, plMe][i % 5], { hit: x.id }); }).concat([mk(team, { hit: "dualauto" })])]);
     S.push(["Graded (Crown Grading)", "Red label for a 10, blue for everything else.", [10, 9, 8, 7, 6].map(function (g) { return mk(perfPa, { gr: g }); }).concat([mk(team, { gr: 10 })])]);
     S.push(["Rookies (RC)", "", [mk(brRc), mk(brRc, { par: "gold", ser: 3, of: 50 }), mk(brRc, { ins: "rising", hit: "auto" })]]);
-    S.push(["Chase cards", "Stacked combos: the stuff worth celebrating.", [mk(plMe, { par: "superfractor", ser: 1, of: 1, hit: "patchauto", gr: 10 }), mk(perfMe, { ins: "kapow", par: "red", ser: 5, of: 5, gr: 9 }),
-      mk(mp, { ins: "turf", par: "gold", ser: 21, of: 50, hit: "auto" }), mk(brRc, { ins: "rising", par: "orange", ser: 11, of: 25, hit: "patchauto" }), mk(perfBad, { ins: "shame", par: "black", ser: 7, of: 10, hit: "auto" })]]);
+    S.push(["Chase cards", "Stacked combos: the stuff worth celebrating.", [mk(plMe, { par: "superfractor", ser: 1, of: 1, hit: "patchauto", gr: 10 }), mk(perfMe, { ins: "laser", par: "pink", ser: 2, of: 3, gr: 10 }),
+      mk(clutchK || perfMe, { ins: "clutch", par: "red", ser: 5, of: 5, hit: "auto" }), mk(duoK, { ins: "dynasty", par: "galaxy", ser: 7, of: 7, hit: "dualauto" }), mk(nemesis, { ins: "wanted", par: "plate-k", ser: 1, of: 1 }),
+      mk(mp, { ins: "turf", par: "gold", ser: 21, of: 50, hit: "prime" }), mk(perfBad, { ins: "shame", par: "black", ser: 7, of: 10, hit: "auto" })]]);
     S.push(["Card backs", "Tap any card in the binder and press Flip to see its stats back. This is the back you see while ripping.", []]);
     var h = '<h2>Card gallery <small>Every kind of card, made from your real games. Nothing here is saved. Tap a card to zoom and flip it.</small></h2>';
     S.forEach(function (s) {
@@ -1552,6 +1841,8 @@ window.BADGE_ICONS = {"flawless":{"icon":"<path d=\"M12 24 21 11h22l9 13-20 30z\
     var buy = t.closest("[data-buy]"); if (buy) { if (MODE === "view") return connectModal(); return buyPack(+buy.dataset.buy); }
     var deal = t.closest("[data-deal]"); if (deal) { if (MODE === "view") return connectModal(); return claimDeal(deal.dataset.deal); }
     var rp = t.closest("[data-rip]"); if (rp) return startRip(rp.dataset.rip);
+    var cs = t.closest("[data-claimset]"); if (cs) return claimSet(cs.dataset.claimset);
+    var sh = t.closest("[data-set]"); if (sh) { openSet = openSet === sh.dataset.set ? null : sh.dataset.set; return renderSets(); }
     var f = t.closest(".fchip"); if (f) { flt[f.dataset.f] = f.dataset.v; flt.limit = 90; return renderBinder(); }
     var cd = t.closest(".tile .cd, .tile .slab, .eqwrap .cd, .eqwrap .slab"); if (cd) return zoom(cd.dataset.id);
   });
@@ -1570,7 +1861,7 @@ window.BADGE_ICONS = {"flawless":{"icon":"<path d=\"M12 24 21 11h22l9 13-20 30z\
     $("#ov-x").onclick = closeOv;
     try { muted = !!localStorage.getItem(LS_MUTE); ME = localStorage.getItem(LS_NAME) || ""; TOKEN = localStorage.getItem(LS_TOKEN); } catch (e) {}
     $("#mutebtn").textContent = muted ? "🔇" : "🔊";
-    var h0 = location.hash.slice(1); if (["shop", "packs", "binder", "equip", "activity", "odds", "gallery"].indexOf(h0) >= 0) tab = h0;
+    var h0 = location.hash.slice(1); if (["shop", "packs", "binder", "sets", "equip", "activity", "odds", "gallery"].indexOf(h0) >= 0) tab = h0;
     fetch("pool.json?t=" + Date.now(), { cache: "no-store" }).then(function (r) { return r.json(); }).then(function (p) {
       POOL = p; ECO = p.economy; REPO = detectRepo(); indexPool();
       if (/[?&]local=1/.test(location.search)) { MODE = "local"; ME = ME || "Tester"; window.__bp = { MODELS: MODELS, roll: roll, valueOf: valueOf, finalize: finalize, POOL: POOL, ECO: ECO, startRip: startRip, zoom: zoom, cardById: cardById, get LED() { return LED; }, cardHTML: cardHTML }; }

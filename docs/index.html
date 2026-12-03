@@ -249,7 +249,7 @@ img.broken { display: none !important; }
 .sig.sticker::before { content: ""; position: absolute; right: 2cqw; top: 1.8cqw; width: 7cqw; height: 7cqw; border-radius: 50%;
   background: conic-gradient(#ff9ad5, #9ae7ff, #b9ff9a, #ffe79a, #ff9ad5); opacity: .85; }
 .sig .ink { position: absolute; left: 4cqw; right: 6cqw; top: 50%; transform: translateY(-58%) rotate(-7deg); font: 15cqw/1 var(--sig); color: #13247a; white-space: nowrap; overflow: visible; text-align: center; letter-spacing: -.02em; }
-.sig.oncard .ink { color: #0d1660; text-shadow: 0 0 .6cqw rgba(255,255,255,.75), 0 0 1.6cqw rgba(255,255,255,.5); }
+.sig.oncard .ink { color: #0a1250; text-shadow: 0 0 .5cqw #fff, 0 0 .9cqw #fff, 0 0 1.8cqw rgba(255,255,255,.9), 0 0 3cqw rgba(255,255,255,.6); }
 .sig .ca { position: absolute; left: 0; right: 0; bottom: .9cqw; text-align: center; font: 800 2.5cqw/1 var(--cond); letter-spacing: .3em; color: #555; }
 .sig.oncard .ca { color: #fff; text-shadow: 0 .3cqw .6cqw #000; bottom: -2.4cqw; }
 .sw { position: absolute; right: 7cqw; top: 22cqw; z-index: 6; width: 25cqw; height: 31cqw; border-radius: 2.4cqw; padding: 1cqw;
@@ -601,6 +601,7 @@ footer { margin-top: 50px; color: var(--muted); font-size: 14px; text-align: cen
     <button role="tab" data-tab="equip" aria-selected="false">Equip</button>
     <button role="tab" data-tab="activity" aria-selected="false">Activity</button>
     <button role="tab" data-tab="odds" aria-selected="false">Odds</button>
+    <button role="tab" data-tab="gallery" aria-selected="false">Gallery</button>
   </nav>
   <section class="view" id="v-shop"></section>
   <section class="view" id="v-packs" hidden></section>
@@ -608,6 +609,7 @@ footer { margin-top: 50px; color: var(--muted); font-size: 14px; text-align: cen
   <section class="view" id="v-equip" hidden></section>
   <section class="view" id="v-activity" hidden></section>
   <section class="view" id="v-odds" hidden></section>
+  <section class="view" id="v-gallery" hidden></section>
   <footer id="foot">Loading…</footer>
 </div>
 <div class="ov" id="ov" hidden><button class="x" id="ov-x" aria-label="Close">✕</button><div class="stage" id="stage"></div></div>
@@ -1035,11 +1037,11 @@ window.BADGE_ICONS = {"flawless":{"icon":"<path d=\"M12 24 21 11h22l9 13-20 30z\
   function setTab(t) {
     tab = t;
     $$("nav.tabs button").forEach(function (b) { b.setAttribute("aria-selected", b.dataset.tab === t); });
-    ["shop", "packs", "binder", "equip", "activity", "odds"].forEach(function (k) { $("#v-" + k).hidden = k !== t; });
+    ["shop", "packs", "binder", "equip", "activity", "odds", "gallery"].forEach(function (k) { $("#v-" + k).hidden = k !== t; });
     try { history.replaceState(null, "", "#" + t); } catch (e) {}
     renderTab();
   }
-  function renderTab() { ({ shop: renderShop, packs: renderPacks, binder: renderBinder, equip: renderEquip, activity: renderActivity, odds: renderOdds })[tab](); renderTop(); }
+  function renderTab() { ({ shop: renderShop, packs: renderPacks, binder: renderBinder, equip: renderEquip, activity: renderActivity, odds: renderOdds, gallery: renderGallery })[tab](); renderTop(); }
 
   // ================================================================ shop
   function renderShop() {
@@ -1294,14 +1296,15 @@ window.BADGE_ICONS = {"flawless":{"icon":"<path d=\"M12 24 21 11h22l9 13-20 30z\
 
   // ================================================================ detail / zoom
   function zoom(id) {
-    var c = cardById(id); if (!c) return;
+    var c = cardById(id) || GAL[id]; if (!c) return;
+    var galleryCard = !cardById(id);
     var eq = equipped(), isEq = eq && eq.id === c.id;
     openOv('<div class="zoom">' + cardHTML(c) + '<div class="zinfo"><h3>' + esc(cardName(c)) + '</h3><div class="muted">' + esc(cardSub(c)) + '</div><div class="desc" style="display:flex;gap:6px;flex-wrap:wrap;margin-top:10px">' + tagsHTML(c) + "</div><dl>" +
       "<dt>Value</dt><dd>" + CR(c.v) + "</dd><dt>Rarity</dt><dd>" + RL[c.s.rarity] + "</dd><dt>Parallel</dt><dd>" + esc(parLabel(c)) + (c.ser ? " · " + (c.of === 1 ? "1 of 1" : c.ser + " of " + c.of) : "") + "</dd>" +
       (c.ins ? "<dt>Insert</dt><dd>" + esc(INS[c.ins].name) + "</dd>" : "") + (c.hit ? "<dt>Hit</dt><dd>" + esc(hitInfo(c.hit).name) + "</dd>" : "") +
       (c.gr ? "<dt>Grade</dt><dd>Crown Grading " + gradeInfo(c.gr).label + " " + c.gr + "</dd>" : "") +
       "<dt>Set #</dt><dd>" + esc(setNo(c)) + (c.s.rc ? " · Rookie" : "") + "</dd><dt>Win boost</dt><dd>×" + c.b + "</dd><dt>Pulled</dt><dd>" + esc(tierOf(c.tier).name) + " · " + esc(c.by) + " · " + day(c.at) + "</dd></dl>" +
-      '<div class="row"><button class="btn ghost" data-act="flip">Flip card</button>' + (MODE !== "view" ? (isEq ? '<button class="btn ghost" data-act="unequip">Unequip</button>' : '<button class="btn" data-act="equip" data-id="' + c.id + '">Equip ×' + c.b + "</button>") +
+      '<div class="row"><button class="btn ghost" data-act="flip">Flip card</button>' + (MODE !== "view" && !galleryCard ? (isEq ? '<button class="btn ghost" data-act="unequip">Unequip</button>' : '<button class="btn" data-act="equip" data-id="' + c.id + '">Equip ×' + c.b + "</button>") +
       '<button class="btn red" data-act="sellz" data-id="' + c.id + '"><span class="crown"></span> Sell ' + cr(c.v) + "</button>" : "") + "</div></div></div>");
     cur = null;
   }
@@ -1375,6 +1378,57 @@ window.BADGE_ICONS = {"flawless":{"icon":"<path d=\"M12 24 21 11h22l9 13-20 30z\
     v.innerHTML = h;
   }
 
+
+  // ================================================================ gallery (every kind of card, nothing saved)
+  function renderGallery() {
+    var v = $("#v-gallery"), P = POOL.cards, keys = Object.keys(P);
+    function find(f) { for (var i = 0; i < keys.length; i++) if (f(P[keys[i]])) return keys[i]; return null; }
+    function mk(k, o) {
+      if (!k) return null; var t = P[k];
+      var c = Object.assign({ id: "g" + Math.floor(rnd() * 1e9).toString(36), k: k, s: { n: t.n, type: t.type, rarity: t.rarity, close: t.close, side: t.side, rc: t.rc, d: t.d },
+        ins: null, par: null, ser: null, of: null, hit: null, gr: null, tier: 10, at: new Date().toISOString(), by: "Gallery", sealed: false }, o || {});
+      if (o && o.rarity) c.s.rarity = o.rarity;
+      c.v = valueOf(c); c.b = boostOf(c.v); GAL[c.id] = c; return c;
+    }
+    var perfMe = find(function (t) { return t.type === "perf" && t.d.kind === "me" && t.side === "good" && t.d.grade === "S"; }) || find(function (t) { return t.type === "perf" && t.d.kind === "me"; });
+    var perfPa = find(function (t) { return t.type === "perf" && t.d.kind === "partner" && t.side === "good"; });
+    var perfRa = find(function (t) { return t.type === "perf" && t.d.kind === "random"; });
+    var perfBad = find(function (t) { return t.type === "perf" && t.side === "bad" && t.rarity !== "common"; });
+    var team = find(function (t) { return t.type === "team" && t.side === "good" && t.rarity !== "common"; }) || find(function (t) { return t.type === "team"; });
+    var teamBad = find(function (t) { return t.type === "team" && t.side === "bad"; });
+    var br = find(function (t) { return t.type === "brawler" && t.side === "good" && !t.rc && t.rarity !== "common"; }) || find(function (t) { return t.type === "brawler"; });
+    var brBad = find(function (t) { return t.type === "brawler" && t.side === "bad" && t.rarity !== "common"; });
+    var brRc = find(function (t) { return t.type === "brawler" && t.rc; });
+    var mp = find(function (t) { return t.type === "map" && t.side === "good" && t.rarity !== "common"; }) || find(function (t) { return t.type === "map"; });
+    var bd = find(function (t) { return t.type === "badge"; });
+    var plMe = find(function (t) { return t.type === "player" && t.d.kind === "me"; }), plPa = find(function (t) { return t.type === "player" && t.d.kind === "partner"; });
+    var plRa = find(function (t) { return t.type === "player" && t.d.kind === "random" && t.side === "good"; });
+    var S = [];
+    S.push(["Card types (base)", "Every kind of card with no extras.", [mk(perfMe), mk(perfPa), mk(perfRa), mk(br), mk(mp), mk(bd), mk(plMe), mk(plPa), mk(plRa), mk(team)]]);
+    S.push(["Rarities", "Same card at each rarity. The gem on the bottom edge and the value change; badge medals change color too.",
+      RAR.map(function (r) { return mk(perfMe, { rarity: r }); }).concat(RAR.map(function (r) { return mk(bd, { rarity: r }); }))]);
+    S.push(["Parallels & numbering", "Refractor and Prism aren't numbered. Everything after is a real print run.",
+      [mk(br)].concat(ECO.parallels.map(function (p) { return mk(br, { par: p.id, ser: p.of ? Math.max(1, Math.ceil(p.of / 3)) : null, of: p.of }); }))]);
+    S.push(["Parallels on other cards", "", [mk(perfMe, { par: "gold", ser: 12, of: 50 }), mk(plMe, { par: "red", ser: 2, of: 5 }), mk(mp, { par: "orange", ser: 9, of: 25 }), mk(bd, { par: "black", ser: 4, of: 10 }), mk(perfRa, { par: "green", ser: 61, of: 99 }), mk(team, { par: "superfractor", ser: 1, of: 1 })]]);
+    S.push(["Inserts", "Each insert goes with a certain kind of card.", [mk(perfMe, { ins: "kapow" }), mk(perfBad, { ins: "shame" }), mk(brRc || br, { ins: "rising" }), mk(plRa, { ins: "rising" }), mk(brBad || br, { ins: "shame" }),
+      mk(mp, { ins: "turf" }), mk(plMe, { ins: "burst" }), mk(bd, { ins: "burst" }), mk(team, { ins: "dynasty" }), mk(teamBad || team, { ins: "shame" })]]);
+    S.push(["Hits", "Relic, sticker autograph and on-card patch autograph.", [mk(plPa, { hit: "relic" }), mk(perfMe, { hit: "auto" }), mk(plMe, { hit: "patchauto" }), mk(br, { hit: "relic" }), mk(team, { hit: "auto" })]]);
+    S.push(["Graded (Crown Grading)", "Red label for a 10, blue for everything else.", [10, 9, 8, 7, 6].map(function (g) { return mk(perfPa, { gr: g }); }).concat([mk(team, { gr: 10 })])]);
+    S.push(["Rookies (RC)", "", [mk(brRc), mk(brRc, { par: "gold", ser: 3, of: 50 }), mk(brRc, { ins: "rising", hit: "auto" })]]);
+    S.push(["Chase cards", "Stacked combos: the stuff worth celebrating.", [mk(plMe, { par: "superfractor", ser: 1, of: 1, hit: "patchauto", gr: 10 }), mk(perfMe, { ins: "kapow", par: "red", ser: 5, of: 5, gr: 9 }),
+      mk(mp, { ins: "turf", par: "gold", ser: 21, of: 50, hit: "auto" }), mk(brRc, { ins: "rising", par: "orange", ser: 11, of: 25, hit: "patchauto" }), mk(perfBad, { ins: "shame", par: "black", ser: 7, of: 10, hit: "auto" })]]);
+    S.push(["Card backs", "Tap any card in the binder and press Flip to see its stats back. This is the back you see while ripping.", []]);
+    var h = '<h2>Card gallery <small>Every kind of card, made from your real games. Nothing here is saved. Tap a card to zoom and flip it.</small></h2>';
+    S.forEach(function (s) {
+      h += '<h3 style="margin-top:34px">' + esc(s[0]) + "</h3>" + (s[1] ? '<p class="muted" style="margin:0 0 16px">' + esc(s[1]) + "</p>" : "");
+      if (s[0] === "Card backs") { var cb = s[2]; var any = GAL[Object.keys(GAL)[0]]; h += '<div class="cgrid"><div class="tile">' + cardHTML(any, { cover: true, raw: true, cls: "flipped" }) + '<div class="tags"><span class="tag">Pack back</span></div></div><div class="tile">' + cardHTML(any, { raw: true, cls: "flipped" }) + '<div class="tags"><span class="tag">Stats back</span></div></div></div>'; return; }
+      h += '<div class="cgrid">' + s[2].filter(Boolean).map(function (c) {
+        return '<div class="tile' + (c.s.type === "team" ? " wide" : "") + '">' + cardHTML(c) + '<div class="tags">' + tagsHTML(c) + '<span class="tag">' + RL[c.s.rarity] + '</span></div><div class="val">' + CR(c.v) + '<span class="muted" style="font:600 14px var(--cond)">' + esc(TYPES[c.s.type]) + "</span></div></div>";
+      }).join("") + "</div>";
+    });
+    v.innerHTML = h;
+  }
+  var GAL = {};
   // ================================================================ connect
   function connectModal() {
     var repo = REPO || "owner/repo";
@@ -1499,7 +1553,7 @@ window.BADGE_ICONS = {"flawless":{"icon":"<path d=\"M12 24 21 11h22l9 13-20 30z\
     $("#ov-x").onclick = closeOv;
     try { muted = !!localStorage.getItem(LS_MUTE); ME = localStorage.getItem(LS_NAME) || ""; TOKEN = localStorage.getItem(LS_TOKEN); } catch (e) {}
     $("#mutebtn").textContent = muted ? "🔇" : "🔊";
-    var h0 = location.hash.slice(1); if (["shop", "packs", "binder", "equip", "activity", "odds"].indexOf(h0) >= 0) tab = h0;
+    var h0 = location.hash.slice(1); if (["shop", "packs", "binder", "equip", "activity", "odds", "gallery"].indexOf(h0) >= 0) tab = h0;
     fetch("pool.json?t=" + Date.now(), { cache: "no-store" }).then(function (r) { return r.json(); }).then(function (p) {
       POOL = p; ECO = p.economy; REPO = detectRepo(); indexPool();
       if (/[?&]local=1/.test(location.search)) { MODE = "local"; ME = ME || "Tester"; window.__bp = { MODELS: MODELS, roll: roll, valueOf: valueOf, finalize: finalize, POOL: POOL, ECO: ECO, startRip: startRip, zoom: zoom, cardById: cardById, get LED() { return LED; }, cardHTML: cardHTML }; }
@@ -1511,7 +1565,7 @@ window.BADGE_ICONS = {"flawless":{"icon":"<path d=\"M12 24 21 11h22l9 13-20 30z\
     }).then(function () {
       setTab(tab);
       $("#foot").innerHTML = "Cards come from ranked games tracked on the stats site · Updated " + new Date(EARN.updated).toLocaleString() + (REPO ? ' · <a href="https://github.com/' + esc(REPO) + '">GitHub</a>' : "");
-      setInterval(function () { if (document.hidden || !ov.hidden || busy) return; Promise.all([loadLedger(), loadEarn()]).then(function () { renderTab(); }).catch(function () {}); }, 60000);
+      setInterval(function () { if (document.hidden || !ov.hidden || busy) return; Promise.all([loadLedger(), loadEarn()]).then(function () { if (tab === "gallery") renderTop(); else renderTab(); }).catch(function () {}); }, 60000);
     }).catch(function (e) { $("#foot").textContent = "Couldn't load the card data (" + e.message + ")"; });
   }
   boot();

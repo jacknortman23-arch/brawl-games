@@ -838,6 +838,187 @@ footer { margin-top: 50px; color: var(--muted); font-size: 14px; text-align: cen
 .b-fact { padding: calc(var(--u) * 2.2) calc(var(--u) * 2.6); } .b-fact span { font-size: calc(var(--u) * 3.9); } .b-fact b { font-size: calc(var(--u) * 3.5); }
 .bk.sback { gap: calc(var(--u) * 2.3); }
 
+/* ===================== v6: realistic parallels ===================== */
+/* color lives in the border + a soft tint; patterns sit behind the brawler; shine shows on tilt */
+.cd .rf { z-index: 1 !important; }
+.cd:not(.p-base) .rf { opacity: .32 !important; filter: none; animation-duration: 12s; }
+.p-superfractor .rf { opacity: .55 !important; }
+.p-plate .rf { opacity: .35 !important; }
+.pat-shimmer .rf, .pat-sparkle .rf { opacity: .45 !important; }
+.cd:not(.p-base) .clip::after { opacity: .42 !important; }
+.p-black .clip::after, .gp.col-black .clip::after { opacity: .5 !important; }
+.p-plate .clip::after { opacity: .55 !important; }
+.p-superfractor, .p-galaxy, .p-pink, .pat-cosmic, .pat-nebula, .pat-fireworks, .pat-vinyl, .pat-finite, .m-shadow, .m-void { filter: none; }
+.p-superfractor .fr { box-shadow: 0 0 0 .4cqw rgba(255,210,90,.6), 0 1.5cqw 4cqw rgba(0,0,0,.55); }
+.cd:not(.p-base) .glare { mix-blend-mode: color-dodge; background:
+  radial-gradient(farthest-corner circle at var(--mx) var(--my), rgba(255,255,255,.55), rgba(255,255,255,0) 40%),
+  linear-gradient(calc(110deg + (var(--mx) - 50%) * .4), transparent 28%, rgba(255,90,170,.22) 38%, rgba(255,220,90,.22) 44%, rgba(90,255,170,.22) 50%, rgba(80,170,255,.22) 56%, rgba(180,110,255,.22) 62%, transparent 72%); }
+.cd:not(.p-base):hover .glare, .zoom .cd:not(.p-base) .glare { opacity: .8; }
+
+/* ===================== v6: inserts (calmer + many new) ===================== */
+.ins-t .big, .ins-t .logo { display: none; }
+.ins-t .rcs { top: 30cqw; }
+.ins-t .sn { top: auto; bottom: 37cqw; }
+.ins-laser { filter: none !important; }
+.lasers { opacity: .55; filter: blur(.4cqw) saturate(1.1); animation: none; }
+.lz { text-shadow: 0 0 1.4cqw #19d3ff, 0 .5cqw 0 rgba(0,0,0,.5); font-size: 10cqw; }
+.ins-rising .rays { opacity: .6; }
+.it { position: absolute; left: 0; right: 0; top: 7cqw; z-index: 5; text-align: center; pointer-events: none; }
+.it b { display: block; font: 10cqw/0.95 var(--anton); letter-spacing: .06em; }
+.it i { display: block; font: 800 3.2cqw/1.2 var(--cond); font-style: normal; letter-spacing: .32em; margin-top: .8cqw; }
+
+/* Glasswork: leaded stained glass */
+.ins-glasswork .bgl { background: #20123a; } .ins-glasswork .bgl::before, .ins-glasswork .bgl::after, .ins-glasswork .rays { display: none; }
+.glass { position: absolute; inset: 0; z-index: 1; opacity: .9;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 140'%3E%3Cg stroke='%23161018' stroke-width='1.6' stroke-linejoin='round'%3E%3Cpath fill='%23c2410c' d='M0 0h34l-8 30H0z'/%3E%3Cpath fill='%231d4ed8' d='M34 0h32l-4 26-36 4z'/%3E%3Cpath fill='%23a21caf' d='M66 0h34v28l-38-2z'/%3E%3Cpath fill='%23047857' d='M0 30h26l6 34H0z'/%3E%3Cpath fill='%23ca8a04' d='M26 30l36-4 8 40-38-2z'/%3E%3Cpath fill='%230e7490' d='M62 26l38 2v40l-30-2z'/%3E%3Cpath fill='%237c3aed' d='M0 64h32l-6 38H0z'/%3E%3Cpath fill='%23be123c' d='M32 64l38 2-4 36-40 0z'/%3E%3Cpath fill='%23166534' d='M70 66l30 2v34H66z'/%3E%3Cpath fill='%231e40af' d='M0 102h26l8 38H0z'/%3E%3Cpath fill='%23d97706' d='M26 102h40l-4 38H34z'/%3E%3Cpath fill='%239d174d' d='M66 102h34v38H62z'/%3E%3C/g%3E%3C/svg%3E") center/100% 100%; }
+.glass::after { content: ""; position: absolute; inset: 0; background: radial-gradient(70% 45% at 50% 0%, rgba(255,250,220,.55), transparent 70%), radial-gradient(circle, rgba(255,255,255,.08) 30%, transparent 32%) 0 0/1.6cqw 1.6cqw; mix-blend-mode: screen; }
+.ins-glasswork .frm { background: linear-gradient(135deg, #3a2a10, #1a1206 30%, #6b5126 55%, #120c06 80%, #3a2a10); }
+.it-glass { top: auto; bottom: 37cqw; } .it-glass b { display: inline-block; font-size: 6cqw; letter-spacing: .3em; padding: 1.2cqw 3cqw; color: #f6e7b8; background: #161018; border: .5cqw solid #6b5126; }
+
+/* Noir: black & white with venetian blind light */
+.ins-noir .bgl { background: radial-gradient(80% 60% at 70% 30%, #9a9a9a, #2a2a2a 60%, #050505); }
+.ins-noir .bgl::before { background: radial-gradient(circle, rgba(255,255,255,.06) 20%, transparent 22%) 0 0/.8cqw .8cqw; } .ins-noir .bgl::after, .ins-noir .rays { display: none; }
+.blinds { position: absolute; inset: -10%; z-index: 1; transform: rotate(-18deg); background: repeating-linear-gradient(0deg, rgba(0,0,0,.55) 0 3.2cqw, transparent 3.2cqw 6.2cqw); -webkit-mask: linear-gradient(90deg, transparent, #000 30%, #000 70%, transparent); mask: linear-gradient(90deg, transparent, #000 30%, #000 70%, transparent); }
+.ins-noir .sub img, .ins-noir .duo2 img { filter: grayscale(1) contrast(1.35) drop-shadow(0 2cqw 2cqw rgba(0,0,0,.7)); }
+.ins-noir .frm { background: linear-gradient(135deg, #e8e8e8, #555 30%, #f4f4f4 55%, #222 80%, #e8e8e8); }
+.ins-noir .np .bar { background: linear-gradient(90deg, #111, #333); box-shadow: inset 0 .7cqw 0 #c8102e; }
+.it-noir { text-align: left; padding-left: 7cqw; } .it-noir b { font: italic 13cqw/1 var(--sig); color: #fff; letter-spacing: 0; text-shadow: 0 .5cqw 1.5cqw #000; }
+
+/* Blueprint */
+.ins-blueprint .bgl { background: #123f87; } .ins-blueprint .bgl::before, .ins-blueprint .bgl::after, .ins-blueprint .rays { display: none; }
+.bpgrid { position: absolute; inset: 0; z-index: 1; background:
+  linear-gradient(rgba(255,255,255,.28) .2cqw, transparent .2cqw) 0 0/10cqw 10cqw, linear-gradient(90deg, rgba(255,255,255,.28) .2cqw, transparent .2cqw) 0 0/10cqw 10cqw,
+  linear-gradient(rgba(255,255,255,.1) .1cqw, transparent .1cqw) 0 0/2cqw 2cqw, linear-gradient(90deg, rgba(255,255,255,.1) .1cqw, transparent .1cqw) 0 0/2cqw 2cqw; }
+.ins-blueprint .sub img, .ins-blueprint .duo2 img { filter: grayscale(1) brightness(2.2) contrast(.9) drop-shadow(0 0 .3cqw #fff); mix-blend-mode: screen; opacity: .9; }
+.ins-blueprint .frm { background: linear-gradient(135deg, #dbe8ff, #5a86c8 40%, #dbe8ff 60%, #3a63a8); }
+.it-bp { text-align: left; padding-left: 7cqw; color: #fff; } .it-bp b { font-size: 8cqw; letter-spacing: .14em; } .it-bp i { font-size: 2.6cqw; letter-spacing: .18em; opacity: .8; }
+.bpbox { position: absolute; right: 6cqw; bottom: 28cqw; z-index: 5; border: .35cqw solid rgba(255,255,255,.75); font: 700 2.4cqw/1.4 var(--cond); color: #fff; letter-spacing: .1em; text-transform: uppercase; display: grid; }
+.bpbox span { padding: .3cqw 1.4cqw; border-bottom: .25cqw solid rgba(255,255,255,.5); } .bpbox span:last-child { border: 0; }
+.ins-blueprint .np .bar { background: #0b2d63; box-shadow: inset 0 .7cqw 0 #fff; }
+
+/* Throwback '98: Memphis */
+.ins-throwback .bgl { background: #1fb5a8; } .ins-throwback .bgl::before, .ins-throwback .bgl::after, .ins-throwback .rays { display: none; }
+.memphis { position: absolute; inset: 0; z-index: 1; background:
+  radial-gradient(circle at 18% 20%, #ffd400 0 7%, transparent 7.5%), radial-gradient(circle at 85% 70%, #ff4f9a 0 9%, transparent 9.5%),
+  linear-gradient(135deg, transparent 46%, #6b2bd9 46% 54%, transparent 54%) 0 0/9cqw 9cqw,
+  conic-gradient(from 45deg at 80% 18%, #ff4f9a 0 25%, transparent 0) , repeating-linear-gradient(60deg, transparent 0 4cqw, rgba(255,255,255,.35) 4cqw 4.6cqw);
+  -webkit-mask: linear-gradient(#000, #000); }
+.ins-throwback .frm { background: linear-gradient(135deg, #ffd400, #6b2bd9 50%, #ff4f9a); }
+.it-tb { transform: rotate(-6deg); } .it-tb b { font: italic 10cqw/1 var(--anton); color: #fff; -webkit-text-stroke: .5cqw #2a0a5a; paint-order: stroke fill; text-shadow: .9cqw .9cqw 0 #ff4f9a; }
+.it-tb i { font: 9cqw/1 var(--lil); color: #ffd400; letter-spacing: 0; -webkit-text-stroke: .4cqw #2a0a5a; paint-order: stroke fill; margin-top: 0; }
+.ins-throwback .np .bar { background: linear-gradient(90deg, #6b2bd9, #ff4f9a); box-shadow: inset 0 .7cqw 0 #ffd400; transform: skewX(-20deg); }
+
+/* Heritage: woodgrain vintage */
+.ins-heritage .bgl { background: #efe6cf; } .ins-heritage .bgl::before, .ins-heritage .bgl::after, .ins-heritage .rays { display: none; }
+.wood { position: absolute; inset: 0; z-index: 1; background: repeating-linear-gradient(92deg, #5a3417 0 .7cqw, #7a4a22 .7cqw 1.6cqw, #4a2a12 1.6cqw 2cqw, #6b3f1c 2cqw 3.4cqw);
+  -webkit-mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0); mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0); padding: 9cqw 8cqw 30cqw; box-sizing: border-box; }
+.photo { position: absolute; left: 9cqw; right: 9cqw; top: 10cqw; bottom: 31cqw; z-index: 1; border-radius: 4cqw; background: linear-gradient(180deg, #9ad0ec, #e8f4fa 60%, #c9e6a0); box-shadow: inset 0 0 0 .8cqw #fff, 0 .6cqw 1.4cqw rgba(0,0,0,.4); }
+.ins-heritage .sub img { filter: sepia(.25) saturate(.9) drop-shadow(0 1.5cqw 1.5cqw rgba(0,0,0,.35)); }
+.ins-heritage .frm { background: linear-gradient(135deg, #8a5a2b, #3a2008 40%, #8a5a2b); }
+.it-her { top: auto; bottom: 28.5cqw; } .it-her b { font: 4cqw/1 var(--anton); color: #f6e7c8; letter-spacing: .4em; } .it-her i { display: none; }
+.ins-heritage .np .bar { background: #f6efd9; box-shadow: inset 0 .7cqw 0 #7a4a22; }
+.ins-heritage .np .nm, .ins-heritage .np .ps { color: #3a2008; text-shadow: none; }
+
+/* 8-Bit */
+.ins-pixel .bgl { background: linear-gradient(180deg, #5c94fc 0 70%, #00a800 70% 74%, #c84c0c 74%); } .ins-pixel .bgl::before, .ins-pixel .bgl::after, .ins-pixel .rays { display: none; }
+.pxsky { position: absolute; inset: 0; z-index: 1; background:
+  linear-gradient(#fff, #fff) 12% 18%/14cqw 3cqw no-repeat, linear-gradient(#fff, #fff) 15% 15%/8cqw 3cqw no-repeat, linear-gradient(#fff, #fff) 72% 26%/18cqw 3cqw no-repeat, linear-gradient(#fff, #fff) 75% 23%/10cqw 3cqw no-repeat,
+  linear-gradient(90deg, rgba(0,0,0,.18) .3cqw, transparent .3cqw) 0 74%/4cqw 26% repeat-x, linear-gradient(rgba(0,0,0,.18) .3cqw, transparent .3cqw) 0 74%/4cqw 4cqw; image-rendering: pixelated; }
+.ins-pixel .sub img { image-rendering: pixelated; width: 22%; height: auto; transform: translateX(-50%) scale(3.6); transform-origin: 50% 100%; bottom: 25%; filter: drop-shadow(.6cqw .6cqw 0 rgba(0,0,0,.4)); }
+.ins-pixel .frm { background: repeating-linear-gradient(90deg, #222 0 1.2cqw, #444 1.2cqw 2.4cqw); }
+.it-px b { font: 10cqw/1 var(--anton); color: #fff; letter-spacing: .1em; text-shadow: .7cqw 0 0 #000, -.7cqw 0 0 #000, 0 .7cqw 0 #000, 0 -.7cqw 0 #000, .9cqw .9cqw 0 #e40058; }
+.it-px i { color: #fff; text-shadow: .3cqw .3cqw 0 #000; }
+
+/* Inferno */
+.ins-inferno .bgl { background: radial-gradient(80% 60% at 50% 100%, #3a0800, #120200 70%); } .ins-inferno .bgl::before, .ins-inferno .bgl::after, .ins-inferno .rays { display: none; }
+.flames { position: absolute; left: -10%; right: -10%; bottom: 0; height: 75%; z-index: 1; filter: blur(1.2cqw); opacity: .85; background:
+  radial-gradient(14% 55% at 20% 100%, #ffd27a, #ff6a00 40%, transparent 70%), radial-gradient(16% 70% at 45% 100%, #ffe8a8, #ff5a00 45%, transparent 72%),
+  radial-gradient(14% 60% at 70% 100%, #ffd27a, #ff3d00 45%, transparent 70%), radial-gradient(12% 45% at 90% 100%, #ffb347, #e01e00 45%, transparent 70%), radial-gradient(60% 30% at 50% 100%, #ff6a00, transparent 70%);
+  animation: flicker 2.2s ease-in-out infinite alternate; }
+.flames::after { content: ""; position: absolute; inset: 0; background: radial-gradient(circle, #ffd27a 0 .3cqw, transparent .5cqw) 10% 30%/9cqw 11cqw, radial-gradient(circle, #ff9a3d 0 .25cqw, transparent .45cqw) 40% 10%/13cqw 9cqw; filter: blur(0); }
+.ins-inferno .frm { background: linear-gradient(135deg, #ffd27a, #8a1a00 30%, #ff6a00 55%, #2a0500 80%, #ffd27a); }
+.it-inf b { font-size: 13cqw; background: linear-gradient(180deg, #fff3b0, #ffb347 45%, #ff3d00); -webkit-background-clip: text; background-clip: text; color: transparent; filter: drop-shadow(0 .5cqw 0 #3a0800); }
+
+/* Deep Freeze */
+.ins-freeze .bgl { background: linear-gradient(180deg, #dff6ff, #8fd3f4 50%, #2a6a9a); } .ins-freeze .bgl::before, .ins-freeze .bgl::after, .ins-freeze .rays { display: none; }
+.frost { position: absolute; inset: 0; z-index: 1; box-shadow: inset 0 0 8cqw rgba(255,255,255,.95);
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cg stroke='rgba(255,255,255,.55)' stroke-width='.7' fill='none'%3E%3Cpath d='M20 4v32M6 12l28 16M6 28l28-16M20 8l-3-3M20 8l3-3M20 32l-3 3M20 32l3 3'/%3E%3C/g%3E%3C/svg%3E") 0 0/16cqw 16cqw; }
+.ins-freeze .sub img { filter: saturate(.7) brightness(1.08) drop-shadow(0 0 1.5cqw rgba(200,240,255,.9)); }
+.ins-freeze .frm { background: linear-gradient(135deg, #ffffff, #9fe0ff 30%, #ffffff 55%, #4aa8d6 80%, #ffffff); }
+.it-frz b { font-size: 10cqw; color: #fff; -webkit-text-stroke: .35cqw #1b6aa0; paint-order: stroke fill; text-shadow: 0 .6cqw 0 #1b4a7a; letter-spacing: .04em; }
+
+/* Thunderstruck */
+.ins-thunder .bgl { background: radial-gradient(90% 70% at 50% 20%, #4a3a8a, #1a1240 55%, #07050f); } .ins-thunder .bgl::before, .ins-thunder .bgl::after, .ins-thunder .rays { display: none; }
+.storm { position: absolute; inset: 0; z-index: 1; filter: blur(1.4cqw); opacity: .7; background: radial-gradient(30% 14% at 20% 10%, #8a80b8, transparent 70%), radial-gradient(34% 16% at 70% 8%, #6a5fa0, transparent 70%), radial-gradient(28% 12% at 45% 18%, #9a90c8, transparent 70%); }
+.bolt { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 1; }
+.bolt path { fill: #fff; filter: drop-shadow(0 0 1cqw #b8a8ff) drop-shadow(0 0 2.4cqw #7a5aff); opacity: .9; } .bolt .b2 { opacity: .55; }
+.ins-thunder .frm { background: linear-gradient(135deg, #fff8a0, #3a2a8a 30%, #ffe14d 55%, #1a1240 80%, #fff8a0); }
+.it-thu b { font-size: 8.5cqw; color: #ffe14d; text-shadow: 0 .5cqw 0 #1a1240, 0 0 2cqw rgba(255,225,77,.5); letter-spacing: .02em; }
+
+/* Street Art */
+.ins-streetart .bgl { background: #8a4a3a; } .ins-streetart .bgl::before, .ins-streetart .bgl::after, .ins-streetart .rays { display: none; }
+.bricks { position: absolute; inset: 0; z-index: 1; background:
+  linear-gradient(rgba(220,210,200,.5) .5cqw, transparent .5cqw) 0 0/100% 6cqw, linear-gradient(90deg, rgba(220,210,200,.5) .5cqw, transparent .5cqw) 0 0/13cqw 12cqw,
+  linear-gradient(90deg, rgba(220,210,200,.5) .5cqw, transparent .5cqw) 6.5cqw 6cqw/13cqw 12cqw, linear-gradient(180deg, #9a5240, #7a3c2c); }
+.spray { position: absolute; inset: 0; z-index: 1; opacity: .85; background: radial-gradient(20% 14% at 25% 30%, rgba(255,43,214,.75), transparent 70%), radial-gradient(22% 16% at 75% 45%, rgba(25,211,255,.75), transparent 70%),
+  radial-gradient(18% 12% at 40% 70%, rgba(125,255,79,.7), transparent 70%), linear-gradient(rgba(255,43,214,.7), rgba(255,43,214,.7)) 22% 38%/.8cqw 9cqw no-repeat, linear-gradient(rgba(25,211,255,.7), rgba(25,211,255,.7)) 78% 52%/.8cqw 12cqw no-repeat; }
+.ins-streetart .frm { background: linear-gradient(135deg, #222, #555 50%, #222); }
+.it-sa { transform: rotate(-5deg); } .it-sa b { font: 12cqw/1 var(--bang); color: #fff; letter-spacing: .06em; -webkit-text-stroke: .6cqw #111; paint-order: stroke fill; text-shadow: 1cqw 1cqw 0 #ff2bd6; }
+
+/* Manga */
+.ins-manga .bgl { background: #f6f4ee; } .ins-manga .bgl::before, .ins-manga .bgl::after, .ins-manga .rays { display: none; }
+.speed { position: absolute; inset: 0; z-index: 1; background: repeating-conic-gradient(from 0deg at 50% 45%, #111 0 .8deg, transparent .8deg 5deg); -webkit-mask: radial-gradient(circle at 50% 45%, transparent 26%, #000 60%); mask: radial-gradient(circle at 50% 45%, transparent 26%, #000 60%); opacity: .85; }
+.tone { position: absolute; left: 0; right: 0; bottom: 0; height: 35%; z-index: 1; background: radial-gradient(circle, #111 28%, transparent 30%) 0 0/1.6cqw 1.6cqw; -webkit-mask: linear-gradient(transparent, #000); mask: linear-gradient(transparent, #000); opacity: .5; }
+.ins-manga .frm { background: #111; padding: 2.6cqw; } .ins-manga .frm2 { box-shadow: inset 0 0 0 .8cqw #fff; }
+.it-mg { text-align: right; padding-right: 7cqw; top: 6cqw; } .it-mg b { font: 15cqw/1 var(--anton); color: #111; transform: rotate(8deg); display: inline-block; } .it-mg i { color: #111; font-size: 3cqw; }
+.ins-manga .np .bar { background: #111; box-shadow: inset 0 .7cqw 0 #e4002b; }
+.ins-manga .strip span { background: #fff; color: #111; box-shadow: inset 0 0 0 .4cqw #111; }
+
+/* Crowned */
+.ins-crowned .bgl { background: radial-gradient(80% 60% at 50% 40%, #5a1a8a, #2a0a4a 60%, #12031f); } .ins-crowned .bgl::after, .ins-crowned .rays { display: none; }
+.ins-crowned .bgl::before { background: radial-gradient(circle at 50% 50%, transparent 30%, rgba(255,205,80,.12) 31% 34%, transparent 35%) 0 0/8cqw 8cqw; }
+.velvet { position: absolute; inset: 0; z-index: 1; background: radial-gradient(120% 80% at 50% 0%, rgba(255,255,255,.12), transparent 60%); }
+.bigcrown { position: absolute; left: 50%; top: 34%; width: 80%; transform: translate(-50%, -50%); z-index: 1; fill: url(#g-legendary-o); opacity: .55; filter: drop-shadow(0 0 2cqw rgba(255,200,60,.5)); }
+.bigcrown path { fill: #ffcf4a; }
+.ins-crowned .frm { background: linear-gradient(135deg, #fff3b0, #c78a00 25%, #ffe27a 45%, #6a4300 65%, #fff0a8 85%, #c78a00); }
+.it-crw b { font: 11cqw/1 var(--anton); letter-spacing: .3em; padding-left: .3em; background: linear-gradient(180deg, #fff6c8, #ffd34d 50%, #b37a00); -webkit-background-clip: text; background-clip: text; color: transparent; filter: drop-shadow(0 .4cqw 0 #2a0a4a); }
+.ins-crowned .np .bar { background: linear-gradient(90deg, #2a0a4a, #5a1a8a); box-shadow: inset 0 .7cqw 0 #ffcf4a; }
+
+/* Headliner: gig poster */
+.ins-headliner .bgl { background: #ff5a36; } .ins-headliner .bgl::before, .ins-headliner .bgl::after, .ins-headliner .rays { display: none; }
+.poster { position: absolute; inset: 0; z-index: 1; background: radial-gradient(circle, rgba(0,0,0,.22) 30%, transparent 32%) 0 0/2cqw 2cqw, linear-gradient(180deg, #ffd23a 0 34%, #ff5a36 34% 100%); }
+.poster::after { content: ""; position: absolute; left: 50%; top: 30%; width: 90%; aspect-ratio: 1; transform: translate(-50%, 0); border-radius: 50%; background: #1d1b4a; }
+.ins-headliner .frm { background: #1d1b4a; }
+.it-hl { top: 5cqw; } .it-hl i { font-size: 3.2cqw; color: #1d1b4a; letter-spacing: .5em; margin: 0 0 .6cqw; } .it-hl b { font-size: 13cqw; color: #1d1b4a; letter-spacing: .02em; }
+.ins-headliner .np .bar { background: #1d1b4a; box-shadow: inset 0 .7cqw 0 #ffd23a; }
+
+/* Kaleidoscope */
+.ins-kaleidoscope .bgl { background: #120a2a; } .ins-kaleidoscope .bgl::before, .ins-kaleidoscope .bgl::after, .ins-kaleidoscope .rays { display: none; }
+.kscope { position: absolute; left: 50%; top: 44%; width: 150%; aspect-ratio: 1; transform: translate(-50%, -50%); z-index: 1; border-radius: 50%; opacity: .8;
+  background: repeating-conic-gradient(from 0deg, #ff4f9a 0 15deg, #ffd23a 15deg 30deg, #19d3c8 30deg 45deg, #6b2bd9 45deg 60deg),
+    repeating-radial-gradient(circle, transparent 0 4cqw, rgba(0,0,0,.35) 4cqw 4.5cqw); background-blend-mode: multiply;
+  -webkit-mask: radial-gradient(circle, #000 40%, transparent 70%); mask: radial-gradient(circle, #000 40%, transparent 70%); animation: spin 60s linear infinite; }
+.ins-kaleidoscope .frm { background: conic-gradient(#ff4f9a, #ffd23a, #19d3c8, #6b2bd9, #ff4f9a); }
+.it-ks b { font-size: 7.6cqw; letter-spacing: .18em; color: #fff; text-shadow: 0 .4cqw 0 #120a2a; }
+
+/* Atlas: parchment topo map */
+.ins-atlas .bgl { background: #e9dcb8; } .ins-atlas .bgl::before, .ins-atlas .bgl::after, .ins-atlas .rays { display: none; } .ins-atlas .bgimg { opacity: .25; mix-blend-mode: multiply; filter: sepia(1); }
+.topo { position: absolute; inset: 0; z-index: 1; background: repeating-radial-gradient(ellipse at 30% 40%, transparent 0 2.6cqw, rgba(110,70,30,.4) 2.6cqw 2.9cqw), repeating-radial-gradient(ellipse at 75% 75%, transparent 0 3.2cqw, rgba(110,70,30,.3) 3.2cqw 3.5cqw); }
+.compass { position: absolute; right: 7cqw; top: 27cqw; z-index: 2; width: 13cqw; height: 13cqw; border-radius: 50%; border: .4cqw solid #6b4a1e; background: conic-gradient(from -22.5deg, #6b4a1e 0 45deg, transparent 0 90deg, #6b4a1e 0 135deg, transparent 0 180deg, #6b4a1e 0 225deg, transparent 0 270deg, #6b4a1e 0 315deg, transparent 0); opacity: .7; }
+.ins-atlas .frm { background: linear-gradient(135deg, #8a6a3a, #4a3010 40%, #b8955a 60%, #4a3010); }
+.it-at b { font: 10cqw/1 var(--anton); color: #4a3010; letter-spacing: .3em; padding-left: .3em; } .it-at i { color: #6b4a1e; }
+.ins-atlas .np .bar { background: #f3ead0; box-shadow: inset 0 .7cqw 0 #6b4a1e; } .ins-atlas .np .nm, .ins-atlas .np .ps { color: #3a2008; text-shadow: none; }
+
+@keyframes flicker { 0% { transform: scaleY(1); opacity: .8; } 100% { transform: scaleY(1.06); opacity: .95; } }
+
+/* Safari: don't trust backface-visibility for layered faces; swap faces halfway through the flip */
+.cd .fr { visibility: visible; transition: visibility 0s linear .36s; -webkit-transform: translateZ(.1px); transform: translateZ(.1px); }
+.cd.flipped .fr { visibility: hidden; }
+.cd .bk { visibility: hidden; transition: visibility 0s linear .36s; }
+.cd.flipped .bk { visibility: visible; }
+.cd .bk { -webkit-transform: rotateY(180deg) translateZ(.1px); transform: rotateY(180deg) translateZ(.1px); }
+.bigcrown { opacity: .3; width: 70%; top: 30%; }
+
 </style>
 </head>
 <body>
@@ -904,10 +1085,32 @@ window.BADGE_ICONS = {"flawless":{"icon":"<path d=\"M12 24 21 11h22l9 13-20 30z\
   var TYPE_W = { perf: 26, team: 10, brawler: 14, map: 9, badge: 9, player: 12, rival: 10, nemesis: 7, duo: 7, record: 6, mode: 4 };
   var MODES = { bounty: "Bounty", brawlBall: "Brawl Ball", gemGrab: "Gem Grab", heist: "Heist", hotZone: "Hot Zone", knockout: "Knockout" };
   var INS = {
-    kapow: { name: "KAPOW!", code: "KP" }, shame: { name: "Hall of Shame", code: "HS" }, rising: { name: "Rising Stars", code: "RS" },
-    turf: { name: "Home Turf", code: "HT" }, dynasty: { name: "Duo Dynasty", code: "DD" }, burst: { name: "Gem Burst", code: "GB" },
-    clutch: { name: "Clutch Gene", code: "CG" }, laser: { name: "Laser Show", code: "LS" }, wanted: { name: "Most Wanted", code: "MW" }
+    kapow: { name: "KAPOW!", code: "KP", w: 3, el: function (t, g) { return g && /perf|rival|record/.test(t.type); } },
+    clutch: { name: "Clutch Gene", code: "CG", w: 4, el: function (t, g) { return g && t.type === "perf" && t.d.star && t.d.result === "victory"; } },
+    shame: { name: "Hall of Shame", code: "HS", w: 3, el: function (t, g) { return !g && t.type !== "nemesis"; } },
+    rising: { name: "Rising Stars", code: "RS", w: 3, el: function (t, g) { return (t.type === "brawler" && (t.rc || g)) || (t.type === "player" && t.d.kind === "random" && g); } },
+    turf: { name: "Home Turf", code: "HT", w: 3, el: function (t, g) { return g && (t.type === "map" || t.type === "mode"); } },
+    dynasty: { name: "Duo Dynasty", code: "DD", w: 3, el: function (t, g) { return g && (t.type === "team" || t.type === "duo"); } },
+    burst: { name: "Gem Burst", code: "GB", w: 1.2, el: function (t, g) { return (t.type === "player" && t.d.kind !== "random") || (t.type === "badge" && g); } },
+    wanted: { name: "Most Wanted", code: "MW", w: 3, el: function (t, g) { return t.type === "nemesis" || (t.type === "rival" && !g); } },
+    laser: { name: "Laser Show", code: "LS", w: .35, el: function (t, g) { return g && t.type !== "nemesis"; } },
+    crowned: { name: "Crowned", code: "CR", w: .5, el: function (t, g) { return g && ((t.type === "record" && t.d.rank === 1) || (t.type === "player" && t.d.kind !== "random") || (t.type === "brawler" && /legendary|mythic/.test(t.rarity))); } },
+    glasswork: { name: "Glasswork", code: "GW", w: .7, el: function (t, g) { return g && /player|brawler|badge|mode/.test(t.type); } },
+    kaleidoscope: { name: "Kaleidoscope", code: "KS", w: .7, el: function (t, g) { return /badge|mode|map/.test(t.type); } },
+    noir: { name: "Noir", code: "NR", w: 2, el: function (t, g) { return t.type === "nemesis" || (!g && /perf|record|rival/.test(t.type)); } },
+    blueprint: { name: "Blueprint", code: "BP", w: 2, el: function (t) { return /brawler|map|mode|duo/.test(t.type); } },
+    throwback: { name: "Throwback '98", code: "TB", w: 2, el: function (t) { return /perf|player|brawler|duo/.test(t.type); } },
+    heritage: { name: "Heritage", code: "HE", w: 2, el: function (t, g) { return g && /player|brawler|record/.test(t.type); } },
+    pixel: { name: "8-Bit", code: "8B", w: 2, el: function (t) { return t.type !== "team"; } },
+    inferno: { name: "Inferno", code: "IN", w: 2, el: function (t, g) { return g && ((t.type === "perf" && (t.d.damage || 0) >= 25000) || (t.type === "record" && /damage|dpk|kills/.test(t.d.record))); } },
+    freeze: { name: "Deep Freeze", code: "DF", w: 2, el: function (t, g) { return g && ((t.type === "perf" && t.d.deaths === 0) || t.type === "brawler"); } },
+    thunder: { name: "Thunderstruck", code: "TS", w: 2, el: function (t, g) { return g && ((t.type === "perf" && t.d.kills >= 4) || t.type === "rival"); } },
+    streetart: { name: "Street Art", code: "SA", w: 2, el: function (t) { return (t.type === "player" && t.d.kind === "random") || t.type === "nemesis" || t.type === "perf"; } },
+    manga: { name: "Manga", code: "MG", w: 1.5, el: function (t) { return /perf|rival|nemesis|duo/.test(t.type); } },
+    headliner: { name: "Headliner", code: "HL", w: 1.5, el: function (t, g) { return g && /player|duo/.test(t.type); } },
+    atlas: { name: "Atlas", code: "AT", w: 3, el: function (t) { return t.type === "map"; } }
   };
+  var TITLED = { kapow: 1, shame: 1, rising: 1, turf: 1, clutch: 1, laser: 1, wanted: 1, crowned: 1, glasswork: 1, kaleidoscope: 1, noir: 1, blueprint: 1, throwback: 1, heritage: 1, pixel: 1, inferno: 1, freeze: 1, thunder: 1, streetart: 1, manga: 1, headliner: 1, atlas: 1 };
   var CDN = "https://cdn.brawlify.com/";
   var LS_TOKEN = "bp.token", LS_NAME = "bp.name", LS_MUTE = "bp.mute", LS_LOCAL = "bp.localLedger";
   var EMPTY = { v: 1, spent: 0, sold: 0, bonus: 0, cards: [], serials: {}, equip: [], daily: {}, log: [], sets: {} };
@@ -1021,9 +1224,7 @@ window.BADGE_ICONS = {"flawless":{"icon":"<path d=\"M12 24 21 11h22l9 13-20 30z\
   function indexPool() {
     BYRT = {}; AVG = {};
     if (ECO.typeWeights) Object.keys(ECO.typeWeights).forEach(function (k) { if (k[0] !== "_") TYPE_W[k] = ECO.typeWeights[k]; });
-    var sw = 0, sm = 0; Object.keys(POOL.cards).forEach(function (k) { var t = POOL.cards[k], w = TYPE_W[t.type] || 1, base = insertBase(t),
-      e = (t.side !== "bad" && t.type !== "nemesis") ? (1 - (ECO.laserChance || 0)) * insMult(base) + (ECO.laserChance || 0) * insMult("laser") : insMult(base);
-      sw += w; sm += w * e; });
+    var sw = 0, sm = 0; Object.keys(POOL.cards).forEach(function (k) { var t = POOL.cards[k], w = TYPE_W[t.type] || 1; sw += w; sm += w * insExp(t); });
     AVG_INS = sw ? sm / sw : ECO.insertMult;
     Object.keys(POOL.cards).forEach(function (k) { var t = POOL.cards[k]; ((BYRT[t.rarity] = BYRT[t.rarity] || {})[t.type] = BYRT[t.rarity][t.type] || []).push(k); });
     RAR.forEach(function (r) {
@@ -1069,22 +1270,9 @@ window.BADGE_ICONS = {"flawless":{"icon":"<path d=\"M12 24 21 11h22l9 13-20 30z\
     return { tier: tier, rw: w, s: s, t: t, ev: EV(s, t), target: target, pIns: Math.min(.95, tier.insert * s), par: scaled(tier.par, s), hit: scaled(tier.hit, s), pGrade: Math.min(.95, tier.graded * s) };
   }
   function cat(probs) { var x = rnd(), k; for (k in probs) { x -= probs[k]; if (x < 0) return k; } return null; }
-  function insertBase(t) {
-    var d = t.d, good = t.side !== "bad";
-    switch (t.type) {
-      case "perf": return good ? (d.star && d.result === "victory" ? "clutch" : "kapow") : "shame";
-      case "team": case "duo": return good ? "dynasty" : "shame";
-      case "brawler": return t.rc || good ? "rising" : "shame";
-      case "map": case "mode": return good ? "turf" : "shame";
-      case "player": return d.kind === "random" ? (good ? "rising" : "shame") : "burst";
-      case "badge": return good ? "burst" : "shame";
-      case "rival": return good ? "kapow" : "wanted";
-      case "nemesis": return "wanted";
-      case "record": return good ? "kapow" : "shame";
-    }
-    return "kapow";
-  }
-  function insertFor(t) { return t.side !== "bad" && t.type !== "nemesis" && rnd() < (ECO.laserChance || 0) ? "laser" : insertBase(t); }
+  function insEligible(t) { var g = t.side !== "bad", out = {}; for (var k in INS) if (INS[k].el(t, g)) out[k] = INS[k].w; if (!Object.keys(out).length) out.pixel = 1; return out; }
+  function insExp(t) { var e = insEligible(t), s = 0, m = 0; for (var k in e) { s += e[k]; m += e[k] * insMult(k); } return m / s; }
+  function insertFor(t) { return weighted(insEligible(t)); }
   function roll(price) {
     var m = MODELS[price], r = weighted(m.rw), types = {}, ty;
     for (ty in (BYRT[r] || {})) types[ty] = TYPE_W[ty];
@@ -1094,6 +1282,7 @@ window.BADGE_ICONS = {"flawless":{"icon":"<path d=\"M12 24 21 11h22l9 13-20 30z\
     if (rnd() < m.pGrade) { var gw = {}; ECO.grades.forEach(function (x) { gw[x.g] = x.w; }); g = +weighted(gw); }
     return { k: k, ins: rnd() < m.pIns ? insertFor(t) : null, par: cat(m.par), hit: cat(m.hit), gr: g, tier: price };
   }
+  function activePars() { return ECO.parallels.filter(function (p) { return !p.retired; }); }
   function parInfo(id) { for (var i = 0; i < ECO.parallels.length; i++) if (ECO.parallels[i].id === id) return ECO.parallels[i]; return null; }
   function hitInfo(id) { for (var i = 0; i < ECO.hits.length; i++) if (ECO.hits[i].id === id) return ECO.hits[i]; return null; }
   function gradeInfo(g) { for (var i = 0; i < ECO.grades.length; i++) if (ECO.grades[i].g === g) return ECO.grades[i]; return null; }
@@ -1112,7 +1301,7 @@ window.BADGE_ICONS = {"flawless":{"icon":"<path d=\"M12 24 21 11h22l9 13-20 30z\
         var free = []; for (var i = 1; i <= pi.of; i++) if (taken.indexOf(i) < 0) free.push(i);
         ser = pick(free); of = pi.of; (L.serials[key] = taken).push(ser); break;
       }
-      var idx = ECO.parallels.indexOf(pi); par = idx > 0 ? ECO.parallels[idx - 1].id : null;   // print run gone: step down
+      var act = activePars(), idx = act.indexOf(pi); par = idx > 0 ? act[idx - 1].id : null;   // print run gone: step down
     }
     var c = { id: "c" + Date.now().toString(36) + Math.floor(rnd() * 1e6).toString(36), k: dr.k, s: { n: t.n, type: t.type, rarity: t.rarity, close: t.close, side: t.side, rc: t.rc, d: t.d },
       ins: dr.ins, par: par, ser: ser, of: of, hit: dr.hit, gr: dr.gr, tier: dr.tier, at: new Date().toISOString(), by: ME || "someone", sealed: true, src: src || "shop" };
@@ -1182,6 +1371,40 @@ window.BADGE_ICONS = {"flawless":{"icon":"<path d=\"M12 24 21 11h22l9 13-20 30z\
       case "mode": return d.top;
     }
   }
+  var INSDECO = {
+    glasswork: function () { return '<div class="glass"></div>'; },
+    noir: function () { return '<div class="blinds"></div>'; },
+    blueprint: function () { return '<div class="bpgrid"></div>'; },
+    throwback: function () { return '<div class="memphis"></div>'; },
+    heritage: function () { return '<div class="wood"></div><div class="photo"></div>'; },
+    pixel: function () { return '<div class="pxsky"></div>'; },
+    inferno: function () { return '<div class="flames"></div>'; },
+    freeze: function () { return '<div class="frost"></div>'; },
+    thunder: function () { return '<div class="storm"></div><svg class="bolt" viewBox="0 0 100 140" preserveAspectRatio="none"><path d="M62 0 L38 52 L54 54 L30 108 L72 46 L55 44 L76 0Z"/><path class="b2" d="M18 10 L8 40 L16 41 L6 70 L26 36 L18 35 L26 10Z"/></svg>'; },
+    streetart: function () { return '<div class="bricks"></div><div class="spray"></div>'; },
+    manga: function () { return '<div class="speed"></div><div class="tone"></div>'; },
+    crowned: function () { return '<div class="velvet"></div><svg class="bigcrown" viewBox="0 0 24 20"><path d="M2 6l5 4 5-8 5 8 5-4-2 12H4z"/></svg>'; },
+    headliner: function () { return '<div class="poster"></div>'; },
+    kaleidoscope: function () { return '<div class="kscope"></div>'; },
+    atlas: function () { return '<div class="topo"></div><div class="compass"></div>'; }
+  };
+  var INSTITLE = {
+    glasswork: function () { return '<div class="it it-glass"><b>GLASSWORK</b></div>'; },
+    noir: function () { return '<div class="it it-noir"><b>Noir</b></div>'; },
+    blueprint: function (c) { return '<div class="it it-bp"><b>BLUEPRINT</b><i>DWG NO. ' + esc(String(c.s.n)) + ' · SCALE 1:1</i></div><div class="bpbox"><span>' + esc(cardName(c)) + "</span><span>REV. 2026</span></div>"; },
+    throwback: function () { return "<div class=\"it it-tb\"><b>THROWBACK</b><i>'98</i></div>"; },
+    heritage: function () { return '<div class="it it-her"><b>HERITAGE</b><i>EST. 2026</i></div>'; },
+    pixel: function () { return '<div class="it it-px"><b>8-BIT</b><i>PLAYER 1</i></div>'; },
+    inferno: function () { return '<div class="it it-inf"><b>INFERNO</b></div>'; },
+    freeze: function () { return '<div class="it it-frz"><b>DEEP FREEZE</b></div>'; },
+    thunder: function () { return '<div class="it it-thu"><b>THUNDERSTRUCK</b></div>'; },
+    streetart: function () { return '<div class="it it-sa"><b>STREET ART</b></div>'; },
+    manga: function () { return '<div class="it it-mg"><b>ドン!</b><i>MANGA</i></div>'; },
+    crowned: function () { return '<div class="it it-crw"><b>CROWNED</b></div>'; },
+    headliner: function (c) { return '<div class="it it-hl"><i>TONIGHT ONLY</i><b>HEADLINER</b></div>'; },
+    kaleidoscope: function () { return '<div class="it it-ks"><b>KALEIDOSCOPE</b></div>'; },
+    atlas: function () { return '<div class="it it-at"><b>ATLAS</b><i>' + "SURVEYED 2026" + "</i></div>"; }
+  };
   function frontHTML(c) {
     var t = c.s, d = t.d, type = t.type, ins = c.ins, h = "";
     var bgimg = type === "map" ? img(mapImg(d.mapId), "bgimg") : "";
@@ -1192,6 +1415,7 @@ window.BADGE_ICONS = {"flawless":{"icon":"<path d=\"M12 24 21 11h22l9 13-20 30z\
     if (ins === "laser") deco = '<div class="lasers"></div>';
     if (ins === "clutch") deco = '<div class="spot"></div>';
     if (ins === "wanted") deco = '<div class="paper"></div>';
+    if (INSDECO[ins]) deco += INSDECO[ins](c);
     h += '<div class="clip"><div class="bgl"></div>' + bgimg + deco + '<div class="rays"></div><i class="rf"></i><i class="glare"></i></div>';
     h += '<div class="frm"></div><div class="frm2"></div>';
     if (type === "badge") h += '<div class="medal">' + medalSVG(t.rarity, d.badge) + "</div>";
@@ -1208,6 +1432,7 @@ window.BADGE_ICONS = {"flawless":{"icon":"<path d=\"M12 24 21 11h22l9 13-20 30z\
     else if (ins === "dynasty") h += '<div class="dyn"><b>DUO DYNASTY</b></div>';
     else if (ins === "clutch") h += '<div class="cg"><b>CLUTCH</b><i>GENE</i></div>';
     else if (ins === "wanted") h += '<div class="wt"><b>WANTED</b><i>' + (t.type === "nemesis" ? "FOR CRIMES AGAINST THE DUO" : "DEAD OR ALIVE") + "</i></div>";
+    else if (INSTITLE[ins]) h += INSTITLE[ins](c);
     h += '<div class="logo"><span class="crown"></span><b>BRAWL<i>CHROME</i></b></div>';
     if (type === "rival") h += '<div class="vs">VS</div>';
     if (type === "nemesis") h += '<div class="nem">NEMESIS</div>';
@@ -1218,7 +1443,7 @@ window.BADGE_ICONS = {"flawless":{"icon":"<path d=\"M12 24 21 11h22l9 13-20 30z\
       h += '<div class="strip"><span><b>' + d.kills + "</b>K</span><span><b>" + d.deaths + "</b>D</span><span><b>" + kf(d.damage) + '</b>DMG</span><span class="gr g-' + d.grade + '">' + d.grade + "</span>" + (d.star ? "<span><b>★</b>MVP</span>" : "") + "</div>";
     } else if (type === "brawler" || type === "map") {
       h += '<div class="big"><b class="' + (d.winPct >= 50 ? "wp-good" : "wp-bad") + '">' + (d.winPct == null ? "–" : Math.round(d.winPct) + "%") + "</b><i>Win · " + d.wins + "-" + d.losses + "</i></div>";
-      var wpIn = (ins === "rising" || ins === "turf" || ins === "shame") ? '<span><b>' + (d.winPct == null ? "–" : Math.round(d.winPct) + "%") + "</b>WIN</span>" : "";
+      var wpIn = (ins && TITLED[ins]) ? '<span><b>' + (d.winPct == null ? "–" : Math.round(d.winPct) + "%") + "</b>WIN</span>" : "";
       if (type === "brawler") h += '<div class="strip">' + wpIn + '<span><b>' + (d.kd == null ? "–" : d.kd) + "</b>K/D</span><span><b>" + kf(d.avgDmg) + "</b>AVG DMG</span><span><b>" + (d.stars || 0) + "</b>★</span></div>";
       else h += '<div class="strip">' + wpIn + '<span><b>' + d.games + "</b>GAMES</span>" + (d.top && d.top[0] ? "<span><b>" + esc(title(d.top[0].name)) + "</b></span>" : "") + "</div>";
     } else if (type === "player") {
@@ -1372,7 +1597,7 @@ window.BADGE_ICONS = {"flawless":{"icon":"<path d=\"M12 24 21 11h22l9 13-20 30z\
   function cardHTML(c, o) {
     o = o || {};
     var t = c.s, wide = t.type === "team", hs = hueOf(c);
-    var cls = ["cd", "r-" + t.rarity, "t-" + t.type, "p-" + (c.par || "base"), c.ins ? "ins-" + c.ins : "", c.hit ? "has-" + (c.hit === "auto" || c.hit === "dualauto" ? "auto" : "relic") : "", c.par && c.par.indexOf("plate") === 0 ? "p-plate" : "", c.ser ? "has-sn" : "", wide ? "wide" : "", o.cls || ""].filter(Boolean).join(" ");
+    var cls = ["cd", "r-" + t.rarity, "t-" + t.type, "p-" + (c.par || "base"), c.ins ? "ins-" + c.ins : "", c.ins && TITLED[c.ins] ? "ins-t" : "", c.hit ? "has-" + (c.hit === "auto" || c.hit === "dualauto" ? "auto" : "relic") : "", c.par && c.par.indexOf("plate") === 0 ? "p-plate" : "", c.ser ? "has-sn" : "", wide ? "wide" : "", o.cls || ""].filter(Boolean).join(" ");
     var back = o.cover ? '<div class="fc bk cover"><div class="em"><span class="crown"></span><b>BRAWL<br>CHROME</b><i>2026</i></div></div>' : '<div class="fc bk sback">' + backStats(c) + "</div>";
     var pi = c.par && parInfo(c.par), gv = "";
     if (pi && pi.col && ECO.colors && ECO.colors[pi.col]) { var cc = ECO.colors[pi.col]; cls += " gp pat-" + pi.pat + " col-" + pi.col; gv = ";--f1:" + cc[0] + ";--f2:" + cc[1] + ";--f3:" + cc[2] + ";--pc:" + cc[1] + ";--pc2:" + cc[2]; }
@@ -1708,7 +1933,7 @@ window.BADGE_ICONS = {"flawless":{"icon":"<path d=\"M12 24 21 11h22l9 13-20 30z\
     var bids = {}; ofType("badge").forEach(function (k) { var d = P[k].d; if (!bids[d.badge]) bids[d.badge] = { id: d.badge, label: d.name, svg: medalSVG(P[k].rarity, d.badge) }; });
     out.push({ id: "badges", name: "Badge Case", desc: "Any card of each badge that's been earned.", members: Object.keys(bids).map(function (b) { return bids[b]; }), match: function (c, m) { return c.s.type === "badge" && c.s.d.badge === m.id; } });
     out.push({ id: "inserts", name: "Insert Collection", desc: "One of every insert design.", members: Object.keys(INS).map(function (k) { return { id: k, label: INS[k].name }; }), match: function (c, m) { return c.ins === m.id; } });
-    out.push({ id: "rainbow", name: "The Rainbow", desc: "Every parallel, on any card. The plates and SuperFractor are 1 of 1.", members: ECO.parallels.map(function (p) { return { id: p.id, label: p.name + (p.of ? " /" + p.of : ""), par: p.id }; }), match: function (c, m) { return c.par === m.id; } });
+    out.push({ id: "rainbow", name: "The Rainbow", desc: "Every active parallel, on any card. The plates and SuperFractor are 1 of 1.", members: activePars().map(function (p) { return { id: p.id, label: p.name + (p.of ? " /" + p.of : ""), par: p.id }; }), match: function (c, m) { return c.par === m.id; } });
     out.push({ id: "hits", name: "Hit List", desc: "One of each hit.", members: ECO.hits.map(function (h) { return { id: h.id, label: h.name }; }), match: function (c, m) { return c.hit === m.id; } });
     out.push({ id: "grades", name: "Grading Room", desc: "A slab of every grade from 6 to GEM MT 10.", members: ECO.grades.map(function (g) { return { id: g.g, label: g.label + " " + g.g }; }), match: function (c, m) { return c.gr === m.id; } });
     (POOL.players || []).forEach(function (p) {
@@ -1825,7 +2050,7 @@ window.BADGE_ICONS = {"flawless":{"icon":"<path d=\"M12 24 21 11h22l9 13-20 30z\
       }).join("") + "</table></div>";
     var top = MODELS[ECO.tiers[ECO.tiers.length - 1].price];
     h += '<div class="row" style="align-items:flex-start;gap:30px;margin-top:26px"><div><h3>Parallels</h3><table class="odds"><tr><th>Parallel</th><th>Print run</th><th>Value</th><th>' + esc(ECO.tiers[ECO.tiers.length - 1].name) + "</th></tr>" +
-      ECO.parallels.map(function (p) { return "<tr><td>" + esc(p.name) + "</td><td>" + (p.of ? "/" + p.of : "–") + "</td><td>×" + p.mult + "</td><td>" + pct(top.par[p.id] || 0) + "</td></tr>"; }).join("") + "</table></div>" +
+      activePars().map(function (p) { return "<tr><td>" + esc(p.name) + "</td><td>" + (p.of ? "/" + p.of : "–") + "</td><td>×" + p.mult + "</td><td>" + pct(top.par[p.id] || 0) + "</td></tr>"; }).join("") + "</table></div>" +
       '<div><h3>Hits & grading</h3><table class="odds"><tr><th>Hit</th><th>Value</th></tr>' + ECO.hits.map(function (x) { return "<tr><td>" + esc(x.name) + "</td><td>×" + x.mult + "</td></tr>"; }).join("") +
       '<tr><td>Insert</td><td>×' + ECO.insertMult + "</td></tr><tr><td>Rookie (RC)</td><td>×" + ECO.rcMult + '</td></tr></table><table class="odds" style="margin-top:14px"><tr><th>Grade</th><th>Chance</th><th>Value</th></tr>' +
       ECO.grades.map(function (g) { var tw = ECO.grades.reduce(function (s, x) { return s + x.w; }, 0); return "<tr><td>" + g.label + " " + g.g + "</td><td>" + Math.round(100 * g.w / tw) + "%</td><td>×" + g.mult + "</td></tr>"; }).join("") + "</table></div>" +
@@ -1869,17 +2094,19 @@ window.BADGE_ICONS = {"flawless":{"icon":"<path d=\"M12 24 21 11h22l9 13-20 30z\
     S.push(["Rarities", "Same card at each rarity. The gem on the bottom edge and the value change; badge medals change color too.",
       RAR.map(function (r) { return mk(perfMe, { rarity: r }); }).concat(RAR.map(function (r) { return mk(bd, { rarity: r }); }))]);
     S.push(["The parallel rainbow", "Unnumbered first, then real print runs all the way down to the 1 of 1s.",
-      [mk(br)].concat(ECO.parallels.map(function (p) { return mk(br, { par: p.id, ser: p.of ? Math.max(1, Math.ceil(p.of / 3)) : null, of: p.of }); }))]);
-    S.push(["Parallels on other cards", "", [mk(perfMe, { par: "gold", ser: 12, of: 50 }), mk(plMe, { par: "galaxy", ser: 2, of: 7 }), mk(mp, { par: "ice", ser: 9, of: 35 }), mk(bd, { par: "pink", ser: 1, of: 3 }),
-      mk(rival, { par: "tiedye", ser: 61, of: 75 }), mk(nemesis, { par: "snake", ser: 4, of: 20 }), mk(duoK, { par: "wave" }), mk(rec, { par: "plate-m", ser: 1, of: 1 }), mk(team, { par: "superfractor", ser: 1, of: 1 })]]);
-    S.push(["Inserts", "Laser Show is the case hit: any good card can roll it.", [mk(perfMe, { ins: "kapow" }), mk(clutchK || perfMe, { ins: "clutch" }), mk(perfBad, { ins: "shame" }), mk(brRc || br, { ins: "rising" }), mk(plRa, { ins: "rising" }),
-      mk(mp, { ins: "turf" }), mk(modeK, { ins: "turf" }), mk(plMe, { ins: "burst" }), mk(bd, { ins: "burst" }), mk(nemesis, { ins: "wanted" }), mk(rivalBad || rival, { ins: "wanted" }), mk(rec, { ins: "kapow" }),
-      mk(br, { ins: "laser" }), mk(plPa, { ins: "laser" }), mk(duoK, { ins: "dynasty" }), mk(team, { ins: "dynasty" }), mk(teamBad || team, { ins: "shame" })]]);
+      [mk(br)].concat(activePars().map(function (p) { return mk(br, { par: p.id, ser: p.of ? Math.max(1, Math.ceil(p.of / 3)) : null, of: p.of }); }))]);
+    S.push(["Parallels on other cards", "", [mk(perfMe, { par: "gold", ser: 12, of: 50 }), mk(plMe, { par: "black", ser: 2, of: 10 }), mk(mp, { par: "ice", ser: 9, of: 35 }), mk(bd, { par: "pink-pulsar", ser: 11, of: 75 }),
+      mk(rival, { par: "aqua-wave", ser: 61, of: 125 }), mk(nemesis, { par: "red", ser: 4, of: 5 }), mk(duoK, { par: "mojo" }), mk(rec, { par: "plate-m", ser: 1, of: 1 }), mk(team, { par: "superfractor", ser: 1, of: 1 })]]);
+    var insCards = Object.keys(INS).map(function (k) {
+      var key = null; for (var i = 0; i < keys.length && !key; i++) { var t = P[keys[i]]; if (INS[k].el(t, t.side !== "bad") && (t.type !== "badge" || k === "burst" || k === "kaleidoscope" || k === "glasswork")) key = keys[i]; }
+      return mk(key, { ins: k });
+    });
+    S.push(["Inserts", Object.keys(INS).length + " insert designs. Laser Show, Crowned, Glasswork and Kaleidoscope are the rare case hits.", insCards]);
     S.push(["Hits", "Relic, autograph, prime patch, dual autograph and patch autograph.", ECO.hits.map(function (x, i) { return mk([plPa, perfMe, br, duoK, plMe][i % 5], { hit: x.id }); }).concat([mk(team, { hit: "dualauto" })])]);
     S.push(["Graded (Crown Grading)", "Red label for a 10, blue for everything else.", [10, 9, 8, 7, 6].map(function (g) { return mk(perfPa, { gr: g }); }).concat([mk(team, { gr: 10 })])]);
     S.push(["Rookies (RC)", "", [mk(brRc), mk(brRc, { par: "gold", ser: 3, of: 50 }), mk(brRc, { ins: "rising", hit: "auto" })]]);
-    S.push(["Chase cards", "Stacked combos: the stuff worth celebrating.", [mk(plMe, { par: "superfractor", ser: 1, of: 1, hit: "patchauto", gr: 10 }), mk(perfMe, { ins: "laser", par: "pink", ser: 2, of: 3, gr: 10 }),
-      mk(clutchK || perfMe, { ins: "clutch", par: "red", ser: 5, of: 5, hit: "auto" }), mk(duoK, { ins: "dynasty", par: "galaxy", ser: 7, of: 7, hit: "dualauto" }), mk(nemesis, { ins: "wanted", par: "plate-k", ser: 1, of: 1 }),
+    S.push(["Chase cards", "Stacked combos: the stuff worth celebrating.", [mk(plMe, { par: "superfractor", ser: 1, of: 1, hit: "patchauto", gr: 10 }), mk(perfMe, { ins: "laser", par: "red", ser: 2, of: 5, gr: 10 }),
+      mk(clutchK || perfMe, { ins: "clutch", par: "red", ser: 5, of: 5, hit: "auto" }), mk(duoK, { ins: "dynasty", par: "black", ser: 7, of: 10, hit: "dualauto" }), mk(nemesis, { ins: "wanted", par: "plate-k", ser: 1, of: 1 }),
       mk(mp, { ins: "turf", par: "gold", ser: 21, of: 50, hit: "prime" }), mk(perfBad, { ins: "shame", par: "black", ser: 7, of: 10, hit: "auto" })]]);
     S.push(["Card backs", "The pack back you see while ripping, then the stats back of every card type. Tap Flip on any card to see its back.", []]);
     var h = '<h2>Card gallery <small>Every kind of card, made from your real games. Nothing here is saved. Tap a card to zoom and flip it.</small></h2>';

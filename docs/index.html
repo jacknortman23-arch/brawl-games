@@ -381,18 +381,12 @@ img.broken { display: none !important; }
 .bk.cover .em b { display: block; font: 13cqw/0.9 var(--anton); letter-spacing: .04em; color: #fff; }
 .bk.cover .em i { display: block; font: 800 4cqw/1 var(--cond); font-style: normal; letter-spacing: .5em; color: #ffcf4a; margin-top: 1.4cqw; }
 .cd.wide .bk.cover .em b { font-size: 7cqw; } .cd.wide .bk.cover .em .crown { width: 11cqw; height: 9cqw; }
-.bk.stats { background: #efeadb; color: #1b1b22; box-shadow: 0 1.5cqw 4cqw rgba(0,0,0,.55), inset 0 0 0 2cqw #fff; overflow: hidden; padding: 5cqw 6cqw; display: flex; flex-direction: column; gap: 2cqw; }
-.bk.stats .hd { display: flex; align-items: center; gap: 3cqw; padding: 2cqw 3cqw; border-radius: 1.4cqw; color: #fff; background: linear-gradient(90deg, hsl(var(--H) 70% 32%), hsl(var(--H) 70% 45%)); }
-.bk.stats .no { width: 12cqw; height: 12cqw; border-radius: 50%; display: grid; place-items: center; flex: none; background: #fff; color: #1b1b22; font: 5cqw/1 var(--anton); }
-.bk.stats .hd b { display: block; font: 7cqw/1 var(--anton); text-transform: uppercase; }
-.bk.stats .hd i { display: block; font: 700 3.6cqw/1.1 var(--cond); font-style: normal; letter-spacing: .1em; opacity: .9; }
-.bk.stats table { width: 100%; border-collapse: collapse; font: 700 4cqw/1.25 var(--cond); }
-.bk.stats td { padding: .7cqw 1cqw; border-bottom: .3cqw solid rgba(0,0,0,.12); }
-.bk.stats td:last-child { text-align: right; font-family: var(--anton); font-weight: 400; }
-.bk.stats p { margin: 0; font: 600 3.8cqw/1.28 var(--cond); color: #33333d; }
-.bk.stats .fine { margin-top: auto; font: 700 2.4cqw/1.2 var(--cond); letter-spacing: .12em; color: #77737a; text-transform: uppercase; display: flex; justify-content: space-between; }
-.cd.wide .bk.stats { padding: 3cqw 4cqw; } .cd.wide .bk.stats table, .cd.wide .bk.stats p { font-size: 2.3cqw; } .cd.wide .bk.stats .hd b { font-size: 4cqw; }
-.cd.wide .bk.stats .no { width: 7cqw; height: 7cqw; font-size: 3cqw; } .cd.wide .bk.stats .hd i { font-size: 2cqw; } .cd.wide .bk.stats .fine { font-size: 1.5cqw; }
+.bk.sback { background: #efeadb; color: #1b1b22; box-shadow: 0 1.5cqw 4cqw rgba(0,0,0,.55), inset 0 0 0 2cqw #fff; overflow: hidden; padding: 5cqw 6cqw; display: flex; flex-direction: column; gap: 2cqw; }
+.bk.sback .hd { display: flex; align-items: center; gap: 3cqw; padding: 2cqw 3cqw; border-radius: 1.4cqw; color: #fff; background: linear-gradient(90deg, hsl(var(--H) 70% 32%), hsl(var(--H) 70% 45%)); }
+.bk.sback .no { width: 12cqw; height: 12cqw; border-radius: 50%; display: grid; place-items: center; flex: none; background: #fff; color: #1b1b22; font: 5cqw/1 var(--anton); }
+.bk.sback .hd b { display: block; font: 7cqw/1 var(--anton); text-transform: uppercase; }
+.bk.sback .hd i { display: block; font: 700 3.6cqw/1.1 var(--cond); font-style: normal; letter-spacing: .1em; opacity: .9; }
+.bk.sback .fine { margin-top: auto; font: 700 2.4cqw/1.2 var(--cond); letter-spacing: .12em; color: #77737a; text-transform: uppercase; display: flex; justify-content: space-between; }
 
 /* glare */
 .glare { position: absolute; inset: 0; z-index: 8; border-radius: inherit; pointer-events: none; mix-blend-mode: soft-light; opacity: 0; transition: opacity .3s;
@@ -789,6 +783,60 @@ footer { margin-top: 50px; color: var(--muted); font-size: 14px; text-align: cen
 @keyframes lavaflow { 0% { background-position: 0% 0%; } 100% { background-position: 100% 100%; } }
 .pat-zebra .rf, .pat-tiger .rf, .pat-leopard .rf, .pat-camo .rf, .pat-mosaic .rf, .pat-disco .rf { z-index: 1; }
 .pat-zebra .rf, .pat-tiger .rf, .pat-leopard .rf { opacity: .65; }
+
+/* ===================== v5: real card backs ===================== */
+.cd { --u: 1cqw; } .cd.wide { --u: .52cqw; }
+.bk.sback { padding: calc(var(--u) * 4.2) calc(var(--u) * 4.4); gap: calc(var(--u) * 1.6); color: #1b1b22; overflow: hidden;
+  background: radial-gradient(circle, rgba(0,0,0,.05) 22%, transparent 24%) 0 0/calc(var(--u) * 2.2) calc(var(--u) * 2.2), linear-gradient(180deg, #f4efe2, #e9e2cf);
+  box-shadow: 0 1.5cqw 4cqw rgba(0,0,0,.55), inset 0 0 0 calc(var(--u) * 1.6) #fbfaf5, inset 0 0 0 calc(var(--u) * 2.1) var(--pc, #9aa4b1); }
+.cd.p-base .bk.sback { box-shadow: 0 1.5cqw 4cqw rgba(0,0,0,.55), inset 0 0 0 calc(var(--u) * 1.6) #fbfaf5, inset 0 0 0 calc(var(--u) * 2.1) hsl(var(--H) 60% 40%); }
+.b-top { display: flex; align-items: center; gap: calc(var(--u) * 2); }
+.b-no { display: grid; place-items: center; width: calc(var(--u) * 14); height: calc(var(--u) * 14); flex: none; border-radius: calc(var(--u) * 2); color: #fff;
+  background: linear-gradient(160deg, hsl(var(--H) 70% 45%), hsl(var(--H) 70% 25%)); font: calc(var(--u) * 5.6)/0.9 var(--anton); box-shadow: inset 0 0 0 calc(var(--u) * .6) rgba(255,255,255,.35); }
+.b-no i { font: 800 calc(var(--u) * 2.4)/1 var(--cond); font-style: normal; letter-spacing: .14em; opacity: .85; display: block; text-align: center; }
+.b-set { display: flex; flex-direction: column; line-height: 1; flex: 1; }
+.b-set .crown { width: calc(var(--u) * 5); height: calc(var(--u) * 4.2); margin-bottom: calc(var(--u) * .6); background: hsl(var(--H) 70% 35%); }
+.b-set b { font: calc(var(--u) * 5.2)/0.95 var(--anton); letter-spacing: .05em; }
+.b-set i { font: 800 calc(var(--u) * 2.4)/1.2 var(--cond); font-style: normal; letter-spacing: .2em; color: #6b6672; }
+.b-rc { font: calc(var(--u) * 4.4)/1 var(--anton); color: #c8102e; border: calc(var(--u) * .5) solid #0b2a6f; border-radius: calc(var(--u) * 1.2); padding: calc(var(--u) * 1) calc(var(--u) * 1.4); background: #fff; }
+.b-name { background: linear-gradient(90deg, hsl(var(--H) 70% 30%), hsl(var(--H) 70% 45%)); color: #fff; padding: calc(var(--u) * 1.6) calc(var(--u) * 2.6); border-radius: calc(var(--u) * 1); transform: skewX(-8deg); }
+.b-name > * { transform: skewX(8deg); display: block; }
+.b-name b { font: calc(var(--u) * 7.2)/1 var(--anton); text-transform: uppercase; letter-spacing: .02em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.b-name i { font: 700 calc(var(--u) * 3.2)/1.2 var(--cond); font-style: normal; letter-spacing: .12em; text-transform: uppercase; opacity: .92; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.b-bio { display: flex; gap: calc(var(--u) * 2.4); align-items: center; }
+.b-head { width: calc(var(--u) * 19); height: calc(var(--u) * 19); flex: none; border-radius: 50%; overflow: hidden; display: grid; place-items: center;
+  background: radial-gradient(circle at 50% 35%, hsl(var(--H) 60% 70%), hsl(var(--H) 60% 35%)); box-shadow: 0 0 0 calc(var(--u) * .7) #fff, 0 0 0 calc(var(--u) * 1.2) hsl(var(--H) 60% 35%); }
+.b-head img { width: 100%; height: 100%; object-fit: cover; }
+.b-head img.mapth { object-fit: cover; } .b-head img.modeth { width: 70%; height: 70%; object-fit: contain; }
+.b-head .bm svg { width: calc(var(--u) * 16); height: calc(var(--u) * 16); display: block; }
+.b-head .b2 { display: flex; width: 100%; height: 100%; } .b-head .b2 img { width: 50%; object-fit: cover; }
+.b-bio dl { margin: 0; display: grid; grid-template-columns: auto 1fr; gap: calc(var(--u) * .3) calc(var(--u) * 2); font: 700 calc(var(--u) * 3.4)/1.2 var(--cond); min-width: 0; }
+.b-bio dt { color: #6b6672; text-transform: uppercase; letter-spacing: .08em; font-size: calc(var(--u) * 2.8); align-self: center; }
+.b-bio dd { margin: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.b-tbl { width: 100%; border-collapse: collapse; font: 700 calc(var(--u) * 3.2)/1.25 var(--cond); }
+.b-tbl th { background: #1b1b22; color: #fff; font: 800 calc(var(--u) * 2.6)/1.4 var(--cond); letter-spacing: .1em; padding: calc(var(--u) * .4) calc(var(--u) * 1); text-align: right; }
+.b-tbl th:first-child, .b-tbl td:first-child { text-align: left; }
+.b-tbl td { padding: calc(var(--u) * .5) calc(var(--u) * 1); text-align: right; border-bottom: calc(var(--u) * .25) solid rgba(0,0,0,.12); white-space: nowrap; }
+.b-tbl tr:nth-child(odd) td { background: rgba(0,0,0,.035); }
+.b-tbl.tot td { font-family: var(--anton); font-weight: 400; background: hsl(var(--H) 60% 85%); }
+.b-tbl td:first-child { text-transform: uppercase; letter-spacing: .04em; font-size: calc(var(--u) * 2.8); max-width: calc(var(--u) * 22); overflow: hidden; text-overflow: ellipsis; }
+.b-fact { display: flex; gap: calc(var(--u) * 2); align-items: flex-start; background: #fff; border-radius: calc(var(--u) * 1.4); padding: calc(var(--u) * 1.6) calc(var(--u) * 2.2); box-shadow: inset 0 0 0 calc(var(--u) * .4) hsl(var(--H) 60% 40%); }
+.b-fact b { flex: none; font: calc(var(--u) * 3)/1.05 var(--anton); color: hsl(var(--H) 70% 35%); width: calc(var(--u) * 12); letter-spacing: .04em; }
+.b-fact span { font: 600 calc(var(--u) * 3.2)/1.25 var(--cond); color: #33333d; }
+.b-foot { margin-top: auto; display: flex; align-items: center; justify-content: space-between; gap: calc(var(--u) * 2); font: 800 calc(var(--u) * 2.1)/1.2 var(--cond); letter-spacing: .1em; color: #77737a; }
+.b-foot > span:first-child { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.b-sn { flex: none; font: calc(var(--u) * 5.4)/1 var(--anton); letter-spacing: .04em; padding: calc(var(--u) * .9) calc(var(--u) * 1.8); border-radius: calc(var(--u) * 1); color: #2b1800;
+  background: linear-gradient(135deg, #fff6c8, var(--pc, #ffd34d) 50%, #fff6c8); box-shadow: inset 0 0 0 calc(var(--u) * .4) rgba(0,0,0,.25); }
+.b-bc { flex: none; width: calc(var(--u) * 16); height: calc(var(--u) * 4.4); background: repeating-linear-gradient(90deg, #222 0 calc(var(--u) * .35), transparent calc(var(--u) * .35) calc(var(--u) * .7), #222 calc(var(--u) * .7) calc(var(--u) * 1.4), transparent calc(var(--u) * 1.4) calc(var(--u) * 1.8)); }
+.b-tbl { font-size: calc(var(--u) * 4.1); }
+.b-tbl th { font-size: calc(var(--u) * 3); }
+.b-tbl td { padding: calc(var(--u) * .9) calc(var(--u) * 1); }
+.b-tbl td:first-child { font-size: calc(var(--u) * 3.2); }
+.b-tbl.tot td { font-size: calc(var(--u) * 4.6); }
+.b-bio dl { font-size: calc(var(--u) * 4); } .b-bio dt { font-size: calc(var(--u) * 3.1); }
+.b-head { width: calc(var(--u) * 22); height: calc(var(--u) * 22); }
+.b-fact { padding: calc(var(--u) * 2.2) calc(var(--u) * 2.6); } .b-fact span { font-size: calc(var(--u) * 3.9); } .b-fact b { font-size: calc(var(--u) * 3.5); }
+.bk.sback { gap: calc(var(--u) * 2.3); }
 
 </style>
 </head>
@@ -1233,54 +1281,99 @@ window.BADGE_ICONS = {"flawless":{"icon":"<path d=\"M12 24 21 11h22l9 13-20 30z\
     h += '<div class="pl">' + esc(parLabel(c) + " · " + setNo(c)) + '</div><i class="gem"></i>';
     return h;
   }
+  function brawlerRec(tag, id) { var t = POOL.cards["brawler:" + tag + ":" + id]; return t ? t.d : null; }
+  function playerRec(tag) { var t = POOL.cards["player:" + tag]; return t ? t.d : null; }
+  function tagOf(name) { var p = (POOL.players || []).filter(function (x) { return x.name === name; })[0]; return p ? p.tag : null; }
   function backStats(c) {
-    var d = c.s.d, t = c.s.type, rows = [], blurb = "";
+    var d = c.s.d, t = c.s.type, bio = [], tables = [], fact = "", head = "", sub = cardSub(c);
+    var num = setNo(c).replace("#", ""), wl = function (w, l) { return w + "-" + l; }, pc = function (w, l) { return (w + l) ? Math.round(100 * w / (w + l)) + "%" : "–"; };
+    function hd(b) { return b && b.id ? img(CDN + "brawlers/borderless/" + b.id + ".png") : ""; }
     if (t === "perf") {
-      rows = [["Result", d.result === "victory" ? "Win" : d.result === "defeat" ? "Loss" : "Draw"], ["Map", d.map], ["Mode", modeName(d.mode)], ["Kills / Deaths", d.kills + " / " + d.deaths],
-        ["Damage", (d.damage || 0).toLocaleString()], ["Healing", (d.healing || 0).toLocaleString()], ["Grade", d.grade + " (" + d.ovr + ")"], ["Star Player", d.star ? "Yes" : "No"]];
-      blurb = c.s.side === "bad" ? d.name + " went " + d.kills + "-" + d.deaths + " on " + title(d.brawler.name) + " at " + d.map + ". The team would like a word." :
-        d.name + " put up " + kf(d.damage) + " damage on " + title(d.brawler.name) + " at " + d.map + " on " + day(d.time) + ".";
+      head = hd(d.brawler);
+      bio = [["Brawler", title(d.brawler.name)], ["Map", d.map], ["Mode", modeName(d.mode)], ["Date", day(d.time)], ["Result", d.result === "victory" ? "Win" : d.result === "defeat" ? "Loss" : "Draw"]];
+      tables.push({ cols: ["", "K", "D", "DMG", "HEAL", "GRD"], rows: [["This game", d.kills, d.deaths, kf(d.damage), kf(d.healing || 0), d.grade]] });
+      var br = d.tag && brawlerRec(d.tag, d.brawler.id);
+      if (br) tables.push({ cols: ["", "G", "W-L", "WIN", "K/D", "AVG"], rows: [["Season", br.games, wl(br.wins, br.losses), pc(br.wins, br.losses), br.kd == null ? "–" : br.kd, kf(br.avgDmg)]], total: true });
+      if (d.ratings) tables.push({ cols: ["", "DMG", "KIL", "SUP", "SUR", "OBJ"], rows: [["Ratings", d.ratings.dmg, d.ratings.kil, d.ratings.sup, d.ratings.sur, d.ratings.obj]] });
+      fact = c.s.side === "bad" ? d.name + " went " + d.kills + "-" + d.deaths + " here. Statisticians are still looking for the positives." : d.name + " put up " + kf(d.damage) + " damage on " + title(d.brawler.name) + (d.star ? " and took Star Player." : ".");
     } else if (t === "brawler") {
-      rows = [["Record", d.wins + "-" + d.losses], ["Win %", d.winPct == null ? "–" : d.winPct + "%"], ["Games", d.games], ["K/D", d.kd == null ? "–" : d.kd], ["Avg damage", kf(d.avgDmg)], ["Star Player", d.stars || 0]];
-      blurb = d.name + " on " + title(d.brawler.name) + (c.s.rc ? ". A rookie pick with only " + d.games + " games so far." : ".");
+      head = hd(d.brawler);
+      bio = [["Player", d.name], ["Games", d.games], ["Star Player", d.stars || 0], ["Status", c.s.rc ? "Rookie" : "Veteran"]];
+      tables.push({ cols: ["", "G", "W", "L", "WIN", "K/D", "AVG"], rows: [["2026", d.games, d.wins, d.losses, pc(d.wins, d.losses), d.kd == null ? "–" : d.kd, kf(d.avgDmg)]] });
+      tables.push({ cols: ["", "G", "W", "L", "WIN", "K/D", "AVG"], rows: [["Career", d.games, d.wins, d.losses, pc(d.wins, d.losses), d.kd == null ? "–" : d.kd, kf(d.avgDmg)]], total: true });
+      fact = c.s.rc ? "Rookie card! " + d.name + " has only " + d.games + " ranked games on " + title(d.brawler.name) + "." : d.winPct >= 55 ? title(d.brawler.name) + " is one of " + d.name + "'s best picks." : d.winPct < 45 ? "Maybe pick someone else, " + d.name + "." : d.name + " keeps coming back to " + title(d.brawler.name) + ".";
     } else if (t === "map") {
-      rows = [["Record", d.wins + "-" + d.losses + (d.draws ? "-" + d.draws : "")], ["Win %", d.winPct == null ? "–" : d.winPct + "%"], ["Mode", modeName(d.mode)]].concat((d.top || []).map(function (b, i) { return ["Top pick " + (i + 1), title(b.name) + " (" + b.wins + "-" + (b.games - b.wins) + ")"]; }));
-      blurb = "The duo's record on " + d.map + ".";
+      head = img(mapImg(d.mapId), "mapth");
+      bio = [["Mode", modeName(d.mode)], ["Games", d.games], ["Record", wl(d.wins, d.losses)]];
+      tables.push({ cols: ["Top picks", "G", "W", "WIN"], rows: (d.top || []).map(function (b) { return [title(b.name), b.games, b.wins, pc(b.wins, b.games - b.wins)]; }) });
+      tables.push({ cols: ["", "G", "W", "L", "WIN"], rows: [["Totals", d.games, d.wins, d.losses, pc(d.wins, d.losses)]], total: true });
+      fact = d.winPct >= 55 ? d.map + " is home turf." : d.winPct < 45 ? "The duo would rather not see " + d.map + " again." : d.map + " is a coin flip.";
     } else if (t === "player") {
-      rows = d.ratings ? Object.keys(d.ratings).map(function (k) { return [{ dmg: "Damage", kil: "Kills", sup: "Support", sur: "Survival", obj: "Objective", clu: "Clutch" }[k] || k, d.ratings[k]]; }).concat([["Rank", title(d.rank || "–")], ["Games", d.games]])
-        : [["Games together", d.games], ["Record", d.wins + "-" + d.losses], ["K/D", d.kd == null ? "–" : d.kd], ["Avg damage", kf(d.avgDmg)], ["Star Player", d.stars]];
-      blurb = d.kind === "random" ? "Random teammate. Matched with the duo " + d.games + (d.games === 1 ? " time." : " times.") : (d.title ? "Title: " + d.title + "." : "");
+      head = hd(d.showcase);
+      if (d.ratings) {
+        bio = [["Rank", title(d.rank || "–")], ["Best", title(d.best || "–")], ["Trophies", d.trophies ? d.trophies.toLocaleString() : "–"], ["Title", d.title || "–"]];
+        tables.push({ cols: ["", "DMG", "KIL", "SUP", "SUR", "OBJ", "CLU"], rows: [["Ratings", d.ratings.dmg, d.ratings.kil, d.ratings.sup, d.ratings.sur, d.ratings.obj, d.ratings.clu]] });
+        tables.push({ cols: ["", "G", "OVR"], rows: [["Career", d.games, d.ovr]], total: true });
+        fact = d.name + " carries a " + d.ovr + " overall into every ranked match.";
+      } else {
+        bio = [["Role", "Random teammate"], ["Games", d.games], ["Star Player", d.stars]];
+        tables.push({ cols: ["", "G", "W-L", "K/D", "AVG", "GRD"], rows: [["With duo", d.games, wl(d.wins, d.losses), d.kd == null ? "–" : d.kd, kf(d.avgDmg), d.ovr]], total: true });
+        fact = d.games > 1 ? "Matched with the duo " + d.games + " times. A familiar face." : "A one-time teammate, immortalized forever.";
+      }
     } else if (t === "badge") {
-      rows = [["Earned by", d.holder], ["Map", d.map], ["Mode", modeName(d.mode)], ["Date", day(d.time)], ["Times earned", d.earned], ["Rate", d.rate + "% of games"]];
-      blurb = d.quip;
-    } else if (t === "rival") {
-      rows = [["Player", d.name], ["Against", title(d.brawler.name)], ["Record", d.wins + "-" + d.losses], ["Win %", d.winPct + "%"], ["Games", d.games]];
-      blurb = c.s.side === "bad" ? title(d.brawler.name) + " has " + d.name + "'s number." : d.name + " owns " + title(d.brawler.name) + ".";
-    } else if (t === "nemesis") {
-      rows = [["Opponent", d.name], ["Brawler", title(d.brawler.name)], ["Map", d.map], ["Kills / Deaths", d.kills + " / " + d.deaths], ["Damage", (d.damage || 0).toLocaleString()], ["Star Player", d.star ? "Yes" : "No"], ["Date", day(d.time)]];
-      blurb = d.name + " beat the duo on " + d.map + ". Never forget.";
-    } else if (t === "duo") {
-      rows = [[d.n1 || "Player 1", title(d.b1.name)], [d.n2 || "Player 2", title(d.b2.name)], ["Record", d.wins + "-" + d.losses], ["Win %", d.winPct == null ? "–" : d.winPct + "%"], ["Games", d.games]];
-      blurb = "The duo's record running " + title(d.b1.name) + " and " + title(d.b2.name) + " together.";
-    } else if (t === "record") {
-      rows = [["Record", d.label], ["Rank", "#" + d.rank], ["Value", recVal(d)], ["Set by", d.name], ["Brawler", title(d.brawler.name)], ["Map", d.map || "–"], ["Date", day(d.time)]];
-      blurb = "Number " + d.rank + " all time in the record book.";
-    } else if (t === "mode") {
-      rows = [["Mode", modeName(d.mode)], ["Record", d.wins + "-" + d.losses], ["Win %", d.winPct + "%"], ["Most played", d.top ? title(d.top.name) : "–"]];
-      blurb = "The duo in " + modeName(d.mode) + ".";
+      head = '<span class="bm">' + medalSVG(c.s.rarity, d.badge) + "</span>";
+      bio = [["Earned by", d.holder], ["Map", d.map], ["Mode", modeName(d.mode)], ["Date", day(d.time)]];
+      tables.push({ cols: ["", "TIMES", "RATE", "RESULT"], rows: [["Badge", d.earned, d.rate + "%", d.result === "victory" ? "W" : "L"]], total: true });
+      fact = "“" + d.quip + "”";
     } else if (t === "team") {
-      rows = d.players.map(function (p) { return [p.name + " (" + title(p.brawler.name) + ")", p.kills + "/" + p.deaths + " · " + kf(p.damage) + " · " + p.grade]; }).concat([["Duration", (d.duration || "–") + "s"]]);
-      blurb = (d.result === "victory" ? "Won" : "Lost") + " on " + d.map + " (" + modeName(d.mode) + ") on " + day(d.time) + ".";
+      head = img(mapImg(d.mapId), "mapth");
+      bio = [["Map", d.map], ["Mode", modeName(d.mode)], ["Date", day(d.time)], ["Length", (d.duration || "–") + "s"]];
+      tables.push({ cols: ["", "BRAWLER", "K", "D", "DMG", "GRD"], rows: d.players.map(function (p) { return [p.name, title(p.brawler.name), p.kills, p.deaths, kf(p.damage), p.grade]; }) });
+      tables.push({ cols: ["", "", "K", "D", "DMG", "AVG"], rows: [["Team", "", d.kills, d.deaths, kf(d.damage), d.avg]], total: true });
+      fact = (d.result === "victory" ? "A win" : "A loss") + " on " + d.map + (d.badges && d.badges.length ? ", featuring the " + d.badges.join(", ") + " badge." : ".");
+    } else if (t === "rival") {
+      head = hd(d.brawler);
+      bio = [["Player", d.name], ["Against", title(d.brawler.name)], ["Games", d.games]];
+      tables.push({ cols: ["", "G", "W", "L", "WIN"], rows: [["Head to head", d.games, d.wins, d.losses, pc(d.wins, d.losses)]], total: true });
+      fact = c.s.side === "bad" ? title(d.brawler.name) + " has " + d.name + "'s number." : d.name + " owns " + title(d.brawler.name) + ".";
+    } else if (t === "nemesis") {
+      head = hd(d.brawler);
+      bio = [["Opponent", d.name], ["Brawler", title(d.brawler.name)], ["Map", d.map], ["Date", day(d.time)]];
+      tables.push({ cols: ["", "K", "D", "DMG", "MVP"], rows: [["vs the duo", d.kills, d.deaths, kf(d.damage), d.star ? "★" : "–"]], total: true });
+      fact = d.name + " beat the duo on " + d.map + ". Never forget.";
+    } else if (t === "duo") {
+      head = '<span class="b2">' + hd(d.b1) + hd(d.b2) + "</span>";
+      bio = [[d.n1 || "Player 1", title(d.b1.name)], [d.n2 || "Player 2", title(d.b2.name)], ["Games", d.games]];
+      tables.push({ cols: ["", "G", "W", "L", "WIN"], rows: [["Together", d.games, d.wins, d.losses, pc(d.wins, d.losses)]], total: true });
+      fact = d.winPct >= 55 ? "A combo that works." : d.winPct < 45 ? "Some combos just aren't meant to be." : "Results are mixed so far.";
+    } else if (t === "record") {
+      head = hd(d.brawler);
+      bio = [["Record", d.label], ["Set by", d.name], ["Map", d.map || "–"], ["Date", day(d.time)]];
+      tables.push({ cols: ["", "VALUE", "K", "D", "DMG"], rows: [["#" + d.rank + " all time", recVal(d), d.kills == null ? "–" : d.kills, d.deaths == null ? "–" : d.deaths, kf(d.damage)]], total: true });
+      fact = "Number " + d.rank + " in the duo's record book" + (c.s.side === "bad" ? ". Not the good kind." : ".");
+    } else if (t === "mode") {
+      head = img(modeImg(d.modeId), "modeth");
+      bio = [["Mode", modeName(d.mode)], ["Games", d.games], ["Most played", d.top ? title(d.top.name) : "–"]];
+      tables.push({ cols: ["", "G", "W", "L", "WIN"], rows: [["2026", d.games, d.wins, d.losses, pc(d.wins, d.losses)]], total: true });
+      fact = d.winPct >= 52 ? modeName(d.mode) + " is the duo's best mode." : "The duo is still figuring out " + modeName(d.mode) + ".";
     }
-    return '<div class="hd"><span class="no">' + esc(setNo(c).replace("#", "")) + '</span><div><b>' + esc(cardName(c)) + "</b><i>" + esc(cardSub(c)) + "</i></div></div>" +
-      "<table>" + rows.map(function (r) { return "<tr><td>" + esc(r[0]) + "</td><td>" + esc(r[1]) + "</td></tr>"; }).join("") + "</table>" +
-      "<p>" + esc(blurb) + '</p><div class="fine"><span>© 2026 Brawl Chrome</span><span>' + esc(RL[c.s.rarity] + " · " + parLabel(c)) + "</span></div>";
+    var h = '<div class="b-top"><span class="b-no"><i>NO.</i>' + esc(num) + '</span><span class="b-set"><span class="crown"></span><b>BRAWL CHROME</b><i>2026 RANKED SERIES</i></span>' + (c.s.rc ? '<span class="b-rc">RC</span>' : "") + "</div>";
+    h += '<div class="b-name"><b>' + esc(cardName(c)) + "</b><i>" + esc(sub) + "</i></div>";
+    h += '<div class="b-bio"><span class="b-head">' + head + '</span><dl>' + bio.map(function (r) { return "<dt>" + esc(r[0]) + "</dt><dd>" + esc(r[1]) + "</dd>"; }).join("") + "</dl></div>";
+    tables.forEach(function (tb) {
+      h += '<table class="b-tbl' + (tb.total ? " tot" : "") + '"><tr>' + tb.cols.map(function (x) { return "<th>" + esc(x) + "</th>"; }).join("") + "</tr>" +
+        tb.rows.map(function (r) { return "<tr>" + r.map(function (x) { return "<td>" + esc(x == null ? "–" : x) + "</td>"; }).join("") + "</tr>"; }).join("") + "</table>";
+    });
+    h += '<div class="b-fact"><b>DID YOU KNOW?</b><span>' + esc(fact) + "</span></div>";
+    h += '<div class="b-foot"><span>© 2026 BRAWL CHROME · ' + esc(RL[c.s.rarity].toUpperCase()) + " · " + esc(parLabel(c).toUpperCase()) + (c.ins ? " · " + esc(INS[c.ins].name.toUpperCase()) : "") + "</span>" +
+      (c.ser ? '<span class="b-sn">' + serTxt(c) + "</span>" : '<span class="b-bc"></span>') + "</div>";
+    return h;
   }
   function cardHTML(c, o) {
     o = o || {};
     var t = c.s, wide = t.type === "team", hs = hueOf(c);
     var cls = ["cd", "r-" + t.rarity, "t-" + t.type, "p-" + (c.par || "base"), c.ins ? "ins-" + c.ins : "", c.hit ? "has-" + (c.hit === "auto" || c.hit === "dualauto" ? "auto" : "relic") : "", c.par && c.par.indexOf("plate") === 0 ? "p-plate" : "", c.ser ? "has-sn" : "", wide ? "wide" : "", o.cls || ""].filter(Boolean).join(" ");
-    var back = o.cover ? '<div class="fc bk cover"><div class="em"><span class="crown"></span><b>BRAWL<br>CHROME</b><i>2026</i></div></div>' : '<div class="fc bk stats">' + backStats(c) + "</div>";
+    var back = o.cover ? '<div class="fc bk cover"><div class="em"><span class="crown"></span><b>BRAWL<br>CHROME</b><i>2026</i></div></div>' : '<div class="fc bk sback">' + backStats(c) + "</div>";
     var pi = c.par && parInfo(c.par), gv = "";
     if (pi && pi.col && ECO.colors && ECO.colors[pi.col]) { var cc = ECO.colors[pi.col]; cls += " gp pat-" + pi.pat + " col-" + pi.col; gv = ";--f1:" + cc[0] + ";--f2:" + cc[1] + ";--f3:" + cc[2] + ";--pc:" + cc[1] + ";--pc2:" + cc[2]; }
     var card = '<div class="' + cls + '" data-id="' + c.id + '" style="--H:' + hs[0] + ";--S:" + hs[1] + gv + '"><div class="fl"><div class="fc fr">' + (wide ? teamHTML(c) : frontHTML(c)) + "</div>" + back + "</div></div>";
@@ -1723,7 +1816,7 @@ window.BADGE_ICONS = {"flawless":{"icon":"<path d=\"M12 24 21 11h22l9 13-20 30z\
   // ================================================================ odds
   function pct(p) { return p >= .1 ? (p * 100).toFixed(0) + "%" : p >= .01 ? (p * 100).toFixed(1) + "%" : p > 0 ? "1:" + Math.round(1 / p).toLocaleString() : "–"; }
   function renderOdds() {
-    var v = $("#v-odds"), h = '<p class="muted" style="max-width:760px">Every pack holds one card. The site tunes each pack so the average card is worth ' + Math.round(ECO.targetReturn * 100) + '% of what you paid, which means the house wins slowly. Big hits are where profit comes from. Numbered cards are real print runs: once all 25 Orange copies of a card are pulled, there are no more.</p>';
+    var v = $("#v-odds"), h = '<p class="muted" style="max-width:760px">Every pack holds one card. The site tunes each pack so the average card is worth ' + Math.round(ECO.targetReturn * 100) + '% of what you paid, ' + (ECO.targetReturn >= 1 ? "so on average you come out ahead, but most of that comes from the big hits." : "which means the house wins slowly. Big hits are where profit comes from.") + ' Numbered cards are real print runs: once all 25 Orange copies of a card are pulled, there are no more.</p>';
     h += '<div class="scroll"><table class="odds"><tr><th>Pack</th><th>Cost</th><th>Common</th><th>Rare</th><th>Epic</th><th>Legendary</th><th>Mythic</th><th>Insert</th><th>Parallel</th><th>Numbered</th><th>Hit</th><th>Graded</th><th>Avg value</th></tr>' +
       ECO.tiers.map(function (t) {
         var m = MODELS[t.price];
@@ -1788,11 +1881,13 @@ window.BADGE_ICONS = {"flawless":{"icon":"<path d=\"M12 24 21 11h22l9 13-20 30z\
     S.push(["Chase cards", "Stacked combos: the stuff worth celebrating.", [mk(plMe, { par: "superfractor", ser: 1, of: 1, hit: "patchauto", gr: 10 }), mk(perfMe, { ins: "laser", par: "pink", ser: 2, of: 3, gr: 10 }),
       mk(clutchK || perfMe, { ins: "clutch", par: "red", ser: 5, of: 5, hit: "auto" }), mk(duoK, { ins: "dynasty", par: "galaxy", ser: 7, of: 7, hit: "dualauto" }), mk(nemesis, { ins: "wanted", par: "plate-k", ser: 1, of: 1 }),
       mk(mp, { ins: "turf", par: "gold", ser: 21, of: 50, hit: "prime" }), mk(perfBad, { ins: "shame", par: "black", ser: 7, of: 10, hit: "auto" })]]);
-    S.push(["Card backs", "Tap any card in the binder and press Flip to see its stats back. This is the back you see while ripping.", []]);
+    S.push(["Card backs", "The pack back you see while ripping, then the stats back of every card type. Tap Flip on any card to see its back.", []]);
     var h = '<h2>Card gallery <small>Every kind of card, made from your real games. Nothing here is saved. Tap a card to zoom and flip it.</small></h2>';
     S.forEach(function (s) {
       h += '<h3 style="margin-top:34px">' + esc(s[0]) + "</h3>" + (s[1] ? '<p class="muted" style="margin:0 0 16px">' + esc(s[1]) + "</p>" : "");
-      if (s[0] === "Card backs") { var cb = s[2]; var any = GAL[Object.keys(GAL)[0]]; h += '<div class="cgrid"><div class="tile">' + cardHTML(any, { cover: true, raw: true, cls: "flipped" }) + '<div class="tags"><span class="tag">Pack back</span></div></div><div class="tile">' + cardHTML(any, { raw: true, cls: "flipped" }) + '<div class="tags"><span class="tag">Stats back</span></div></div></div>'; return; }
+      if (s[0] === "Card backs") { var any = GAL[Object.keys(GAL)[0]], backs = S[0][2].filter(Boolean).concat([S[2][2][20], S[8][2][0]]).filter(Boolean);
+        h += '<div class="cgrid"><div class="tile">' + cardHTML(any, { cover: true, raw: true, cls: "flipped" }) + '<div class="tags"><span class="tag">Pack back</span></div></div>' +
+          backs.map(function (c) { return '<div class="tile' + (c.s.type === "team" ? " wide" : "") + '">' + cardHTML(c, { raw: true, cls: "flipped" }) + '<div class="tags"><span class="tag">' + esc(TYPES[c.s.type]) + (c.ser ? " · " + serTxt(c) : "") + "</span></div></div>"; }).join("") + "</div>"; return; }
       h += '<div class="cgrid">' + s[2].filter(Boolean).map(function (c) {
         return '<div class="tile' + (c.s.type === "team" ? " wide" : "") + '">' + cardHTML(c) + '<div class="tags">' + tagsHTML(c) + '<span class="tag">' + RL[c.s.rarity] + '</span></div><div class="val">' + CR(c.v) + '<span class="muted" style="font:600 14px var(--cond)">' + esc(TYPES[c.s.type]) + "</span></div></div>";
       }).join("") + "</div>";

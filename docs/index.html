@@ -1029,6 +1029,26 @@ footer { margin-top: 50px; color: var(--muted); font-size: 14px; text-align: cen
 .cd.flipped .bk.sback { display: flex; }
 .cd.cover-up { }
 
+/* ===================== v7: insert art is background; card info always on top ===================== */
+.it, .kpw, .plaque, .rs-logo, .neon, .lz, .cg, .wt, .nem, .dyn, .gb, .bpbox, .bubble, .lstamp, .boom, .rb { z-index: 2 !important; }
+.cd .sub, .cd .medal, .cd .modeart, .cd .trio { z-index: 3; }
+.cd .big, .cd .logo, .cd .strip, .cd .np, .cd .quip, .cd .rcs, .cd .vs, .cd .sn, .cd .sig, .cd .sw { z-index: 6 !important; }
+.cd[class*="ins-"] .big { display: block !important; }
+.cd[class*="ins-"] .logo { display: flex !important; top: 6.8cqw !important; }
+.cd[class*="ins-"] .vs { display: grid !important; }
+.cd[class*="ins-"] .nem { display: block !important; }
+.cd[class*="ins-"] .rcs { top: 5.5cqw !important; right: 6.5cqw !important; }
+.cd.has-sn[class*="ins-"] .rcs { top: 15.5cqw !important; }
+.cd[class*="ins-"] .sn { top: 6cqw !important; bottom: auto !important; right: 6.2cqw !important; }
+.cd[class*="ins-"] .rb { top: auto !important; bottom: 37cqw !important; }
+/* titles read as part of the artwork behind the brawler */
+.it, .kpw, .rs-logo, .neon, .lz, .cg, .wt, .nem { opacity: .92; }
+.it { top: 16cqw; } .kpw { top: 14cqw; } .rs-logo { top: 22cqw; } .neon { top: 22cqw; } .lz { top: 20cqw; } .cg { top: 22cqw; left: auto; right: 6cqw; text-align: right; } .wt { top: 15cqw; }
+.it-glass, .it-her { top: auto; bottom: 36cqw; }
+.plaque { top: 15cqw; } .bubble { top: 50cqw; } .lstamp { top: 46cqw; }
+.it-noir, .it-bp { padding-left: 0; text-align: center; }
+.cd.wide .dyn { top: 14%; } .cd.wide .plaque { top: 14% !important; }
+
 </style>
 </head>
 <body>

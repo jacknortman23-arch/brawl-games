@@ -665,7 +665,7 @@ window.BADGE_ICONS = {"flawless":{"icon":"<path d=\"M12 24 21 11h22l9 13-20 30z\
   function bImg(b) { return b && b.id ? CDN + "brawlers/model/" + b.id + ".png" : null; }
   function mapImg(id) { return id ? CDN + "maps/regular/" + id + ".png" : null; }
   function modeImg(mid) { return mid != null ? CDN + "game-modes/regular/" + (48000000 + mid) + ".png" : null; }
-  function toast(msg, bad) { var t = document.createElement("div"); t.className = "toast" + (bad ? " bad" : ""); t.textContent = msg; document.body.appendChild(t); setTimeout(function () { t.remove(); }, 3400); }
+  function toast(msg, bad) { var t = document.createElement("div"); t.className = "toast" + (bad ? " bad" : ""); t.textContent = msg; document.body.appendChild(t); setTimeout(function () { t.remove(); }, bad ? 9000 : 3400); }
   function ptDate(d) { return new Intl.DateTimeFormat("en-CA", { timeZone: "America/Los_Angeles", year: "numeric", month: "2-digit", day: "2-digit" }).format(d || new Date()); }
   function untilMidnightPT() {
     var p = new Intl.DateTimeFormat("en-US", { timeZone: "America/Los_Angeles", hour: "numeric", minute: "numeric", second: "numeric", hourCycle: "h23" }).formatToParts(new Date());
@@ -700,7 +700,13 @@ window.BADGE_ICONS = {"flawless":{"icon":"<path d=\"M12 24 21 11h22l9 13-20 30z\
   function ghWrite(file, data, sha, msg) {
     return gh("/contents/" + file, { method: "PUT", body: { message: msg, content: b64e(JSON.stringify(data)), sha: sha, branch: "main" } }).then(function (r) {
       if (r.status === 409 || r.status === 422) return { conflict: true };
-      if (!r.ok) return r.text().then(function (t) { throw new Error("Save failed (" + r.status + ")"); });
+      if (!r.ok) return r.text().then(function (t) {
+        var why = r.status === 403 ? "Your GitHub key can read but not save. Edit the key on GitHub and set Contents to \"Read and write\"."
+          : r.status === 404 ? "Your GitHub key doesn't have access to the " + (REPO || "").split("/")[1] + " repo. Make the key while signed in as " + (REPO || "").split("/")[0] + " and pick that repo."
+          : r.status === 401 ? "Your GitHub key expired or was deleted. Click Connect and paste a new one."
+          : "Save failed (" + r.status + ").";
+        throw new Error(why);
+      });
       return r.json().then(function (j) { return { sha: j.content.sha }; });
     });
   }

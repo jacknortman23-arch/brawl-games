@@ -642,6 +642,38 @@ img.broken { display: none; }
 @keyframes sn-expand { 0% { transform: scale(.15); opacity: .95; } 80% { opacity: .2; } 100% { transform: scale(1); opacity: 0; } }
 @media (prefers-reduced-motion: reduce) { .sn-wave { animation: none; } .sn-wave.w1 { opacity: .5; transform: scale(.55); } .sn-wave.w2 { opacity: .35; transform: scale(.8); } }
 
+/* ---------- zerog: ZERO G - space-station window with Earth below, drifting tools and bubbles ----------
+   Everything sits in the background layer, behind the brawler and every info plate. */
+.cd.ins-zerog { --bg: linear-gradient(180deg, #2a3038, #1a1f26 60%, #0d1014); --bg-tex-show: none; --bg-dots-show: none; --rays-show: none; --halo-op: 0; --map-op: 0;
+  --frame: linear-gradient(135deg, #f4f7fa, #8a96a3 18%, #ffffff 36%, #4a5663 54%, #e2e8ee 72%, #7a8693 88%, #f4f7fa); --nb: linear-gradient(90deg, #0a1018, #1e2a38 60%, #0f1620);
+  --accent: #8fd3ff; --rim: #d8f0ff;
+  --it-font: var(--cond); --it-size: 11cqw; --it-ls: .34em; --it-b-ink: #ffffff; --it-shadow: 0 .3cqw .5cqw rgba(0,0,0,.6), 0 0 1.4cqw rgba(140,210,255,.45);
+  --it-i-size: 2.6cqw; --it-i-ls: .42em; --it-i-ink: #a9dcff; --it-i-margin: .9cqw 0 0; --it-i-shadow: 0 .2cqw .4cqw rgba(0,0,0,.7); }
+.it-zerog b { font-weight: 800; padding-left: .34em; }
+.it-zerog i { padding-left: .42em; }
+.cd.ins-zerog.has-relic:not(.wide) { --it-pad: 0 24cqw 0 2cqw; --it-size: 8.6cqw; --it-i-size: 2.1cqw; }   /* relic window sits top-right */
+.cd.wide.ins-zerog { --it-top: 2.6%; --it-size: 4.6cqw; --it-pad: 0; --it-i-display: none; }                /* safety only: team cards can't get it */
+.cd.wide.ins-zerog .trio { top: 23%; }
+/* the big window: dark space with stars, framed by the station hull */
+.zg-win { position: absolute; left: 6%; right: 6%; top: 7%; bottom: 10%; z-index: 1; pointer-events: none; border-radius: 9cqw;
+  background: radial-gradient(circle, #fff 0 .12cqw, transparent .26cqw) 0 0/5.7cqw 6.6cqw, radial-gradient(circle, rgba(200,220,255,.8) 0 .1cqw, transparent .22cqw) 2.4cqw 3cqw/8.3cqw 5.1cqw,
+    radial-gradient(90% 70% at 50% 30%, #0c1530, #050912 70%, #020408); box-shadow: inset 0 0 0 1.4cqw #3a434e, inset 0 0 0 2cqw #1a1f26, inset 0 0 4cqw rgba(0,0,0,.8); }
+.zg-earth { position: absolute; left: 50%; bottom: -152cqw; width: 200cqw; aspect-ratio: 1; translate: -50% 0; z-index: 1; border-radius: 50%; pointer-events: none;
+  background: radial-gradient(circle at 50% 8%, #9fd8ff 0 6%, #3a8fd6 14%, #1f5fa8 26%, #12407a 40%, #0a2a52 60%), radial-gradient(circle at 38% 6%, rgba(120,200,110,.6) 0 5%, transparent 9%);
+  box-shadow: 0 -1cqw 3cqw rgba(140,210,255,.75), 0 -.3cqw .8cqw #d8f2ff; }
+.zg-hull { position: absolute; inset: 0; z-index: 1; pointer-events: none;
+  background: radial-gradient(circle, #8a96a3 0 .5cqw, #2a3038 .6cqw, transparent .8cqw) 3.5% 6%/100% 100% no-repeat, radial-gradient(circle, #8a96a3 0 .5cqw, #2a3038 .6cqw, transparent .8cqw) 96.5% 6%/100% 100% no-repeat,
+    radial-gradient(circle, #8a96a3 0 .5cqw, #2a3038 .6cqw, transparent .8cqw) 3.5% 94%/100% 100% no-repeat, radial-gradient(circle, #8a96a3 0 .5cqw, #2a3038 .6cqw, transparent .8cqw) 96.5% 94%/100% 100% no-repeat; }
+/* floating objects drift very slowly */
+.zg-it { position: absolute; z-index: 1; width: var(--s); translate: -50% -50%; rotate: var(--r); pointer-events: none; filter: drop-shadow(0 .6cqw .8cqw rgba(0,0,0,.5));
+  animation: zg-drift 14s ease-in-out infinite alternate; }
+.zg-it svg { display: block; width: 100%; height: auto; }
+.zg-bolt { aspect-ratio: 1; background: radial-gradient(circle, #1a1f26 0 22%, transparent 24%), linear-gradient(135deg, #e2e8ee, #7a8693);
+  clip-path: polygon(25% 5%, 75% 5%, 100% 50%, 75% 95%, 25% 95%, 0 50%); }
+.zg-bub { aspect-ratio: 1; border-radius: 50%; background: radial-gradient(circle at 32% 30%, rgba(255,255,255,.9) 0 10%, rgba(200,235,255,.25) 22%, rgba(140,200,255,.08) 60%, rgba(200,235,255,.5) 92%, transparent 96%); }
+@keyframes zg-drift { 0% { transform: translate(0, 0) rotate(0deg); } 100% { transform: translate(1.6cqw, -2.4cqw) rotate(24deg); } }
+@media (prefers-reduced-motion: reduce) { .zg-it { animation: none; } }
+
 /* ---------- 6. card types ---------- */
 .cd.t-badge { --bg: radial-gradient(70% 55% at 50% 42%, hsl(var(--H) 60% 38%), hsl(var(--H) 70% 16%) 60%, #05050a); }
 .cd.t-nemesis {
@@ -1199,9 +1231,11 @@ window.BADGE_ICONS = {"flawless":{"icon":"<path d=\"M12 24 21 11h22l9 13-20 30z\
     untouchable: { name: "Untouchable", code: "UT", w: 1, cs: 1, rule: "wins with 0 deaths and 4+ kills", how: "A win with 0 deaths and 4+ kills",
       el: function (t) { return t.type === "perf" && !!t.d && t.d.result === "victory" && t.d.deaths === 0 && (t.d.kills || 0) >= 4; } },
     supernova: { name: "Supernova", code: "SN", w: 1, cs: 1, rule: "S-grade games", how: "Any game graded S",
-      el: function (t) { return t.type === "perf" && !!t.d && t.d.grade === "S"; } }
+      el: function (t) { return t.type === "perf" && !!t.d && t.d.grade === "S"; } },
+    zerog: { name: "Zero G", code: "ZG", w: 1, rule: "0 deaths, grade A or S", how: "0 deaths with a grade of A or S",
+      el: function (t) { return t.type === "perf" && !!t.d && t.d.deaths === 0 && (t.d.grade === "A" || t.d.grade === "S"); } }
   };
-  var TITLED = { untouchable: 1, supernova: 1 };
+  var TITLED = { untouchable: 1, supernova: 1, zerog: 1 };
   var CDN = "https://cdn.brawlify.com/";
   var LS_TOKEN = "bp.token", LS_NAME = "bp.name", LS_MUTE = "bp.mute", LS_LOCAL = "bp.localLedger";
   var EMPTY = { v: 1, spent: 0, sold: 0, bonus: 0, cards: [], serials: {}, equip: [], daily: {}, log: [], sets: {} };
@@ -1531,6 +1565,14 @@ window.BADGE_ICONS = {"flawless":{"icon":"<path d=\"M12 24 21 11h22l9 13-20 30z\
     }
   }
   var INSDECO = {
+    // Zero G: space-station window, Earth's curve below, tools / bolts / bubbles drifting around the brawler
+    zerog: function () {
+      var WR = '<svg viewBox="0 0 40 12"><path d="M4 2a4 4 0 1 0 0 8l2-2h28l2 2a4 4 0 1 0 0-8l-2 2H6z" fill="#b8c2cc" stroke="#3a4550" stroke-width="1"/></svg>';
+      var SD = '<svg viewBox="0 0 40 10"><rect x="1" y="2" width="14" height="6" rx="3" fill="#ff7a3a" stroke="#5a2a10"/><rect x="15" y="4" width="22" height="2" fill="#c9d2da" stroke="#3a4550" stroke-width=".6"/></svg>';
+      var items = [["wr", 13, 30, 22, -20, WR], ["sd", 82, 26, 19, 35, SD], ["bolt", 20, 56, 5.4, 10, ""], ["bolt", 86, 50, 4.6, 40, ""], ["bolt", 80, 40, 4, 0, ""],
+        ["bub", 24, 44, 5, 0, ""], ["bub", 90, 62, 3.4, 0, ""], ["bub", 9, 44, 2.6, 0, ""], ["bub", 70, 64, 4, 0, ""], ["bub", 14, 66, 2.4, 0, ""]];
+      return '<div class="zg-win"></div><div class="zg-earth"></div><div class="zg-hull"></div>' + items.map(function (x, i) {
+        return '<i class="zg-it zg-' + x[0] + '" style="left:' + x[1] + "%;top:" + x[2] + "%;--s:" + x[3] + "cqw;--r:" + x[4] + "deg;animation-delay:-" + (i * 1.7).toFixed(1) + 's">' + x[5] + "</i>"; }).join(""); },
     // Supernova: a star blowing up behind the brawler, purple/blue shockwave rings, scattered tiny stars
     supernova: function () {
       return '<div class="sn-stars"></div><div class="sn-nebula"></div><div class="sn-wave w1"></div><div class="sn-wave w2"></div><div class="sn-wave w3"></div>' +
@@ -1546,6 +1588,7 @@ window.BADGE_ICONS = {"flawless":{"icon":"<path d=\"M12 24 21 11h22l9 13-20 30z\
         '<circle cx="50" cy="50" r="49.5" fill="url(#' + id + ')"/></svg><i class="ut-rip r1"></i><i class="ut-rip r2"></i><i class="ut-rip r3"></i>' + shots + "</div>"; }
   };
   var INSTITLE = {
+    zerog: function () { return '<div class="it it-zerog"><b>ZERO G</b><i>MICROGRAVITY · MISSION LOG</i></div>'; },
     supernova: function () { return '<div class="it it-supernova"><b>SUPERNOVA</b></div>'; },
     untouchable: function () { return '<div class="it it-untouchable"><b>UNTOUCHABLE</b></div>'; }
   };

@@ -926,7 +926,8 @@
     "insertSpecial": {
       "_help": "Value multiplier per insert (others use insertMult). Case hits are rarer and worth more.",
       "untouchable": 10,
-      "supernova": 12
+      "supernova": 12,
+      "zerog": 2.5
     },
     "laserChance": 0.1,
     "typeWeights": {

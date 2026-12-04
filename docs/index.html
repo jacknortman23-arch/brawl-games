@@ -1024,6 +1024,12 @@ img.broken { display: none; }
   padding: calc(var(--u) * 2.2) calc(var(--u) * 2.6); box-shadow: inset 0 0 0 calc(var(--u) * .4) hsl(var(--H) 60% 40%); }
 .b-fact b { flex: none; font: calc(var(--u) * 3.5)/1.05 var(--anton); color: hsl(var(--H) 70% 35%); width: calc(var(--u) * 12); letter-spacing: .04em; }
 .b-fact span { font: 600 calc(var(--u) * 3.9)/1.25 var(--cond); color: #33333d; }
+/* insert card backs: how the insert is earned, just above the footer */
+.bk.sback:has(.b-ins) { gap: calc(var(--u) * 1.5); }
+.b-ins { display: flex; align-items: center; gap: calc(var(--u) * 2); padding: calc(var(--u) * 1.1) calc(var(--u) * 2.4); border-radius: calc(var(--u) * 1.2);
+  background: #1b1b22; color: #fff; margin-top: auto; }
+.b-ins b { flex: none; font: calc(var(--u) * 3.4)/1 var(--anton); letter-spacing: .06em; color: #ffd86a; }
+.b-ins span { font: 700 calc(var(--u) * 3.6)/1.15 var(--cond); letter-spacing: .02em; min-width: 0; }
 .b-foot {
   margin-top: auto; display: flex; align-items: center; justify-content: space-between; gap: calc(var(--u) * 2); font: 800 calc(var(--u) * 2.1)/1.2 var(--cond);
   letter-spacing: .1em; color: #77737a; }
@@ -1190,9 +1196,9 @@ window.BADGE_ICONS = {"flawless":{"icon":"<path d=\"M12 24 21 11h22l9 13-20 30z\
   // Inserts: none right now. Add entries as  id: { name, code, w, el(t, good) }  and give each a style block in the card CSS.
   // Inserts: el() = which cards it can land on; cs = case hit (rarer, worth more); rule = shown in the Odds tab.
   var INS = {
-    untouchable: { name: "Untouchable", code: "UT", w: 1, cs: 1, rule: "wins with 0 deaths and 4+ kills",
+    untouchable: { name: "Untouchable", code: "UT", w: 1, cs: 1, rule: "wins with 0 deaths and 4+ kills", how: "A win with 0 deaths and 4+ kills",
       el: function (t) { return t.type === "perf" && !!t.d && t.d.result === "victory" && t.d.deaths === 0 && (t.d.kills || 0) >= 4; } },
-    supernova: { name: "Supernova", code: "SN", w: 1, cs: 1, rule: "S-grade games",
+    supernova: { name: "Supernova", code: "SN", w: 1, cs: 1, rule: "S-grade games", how: "Any game graded S",
       el: function (t) { return t.type === "perf" && !!t.d && t.d.grade === "S"; } }
   };
   var TITLED = { untouchable: 1, supernova: 1 };
@@ -1823,6 +1829,7 @@ window.BADGE_ICONS = {"flawless":{"icon":"<path d=\"M12 24 21 11h22l9 13-20 30z\
         tb.rows.map(function (r) { return "<tr>" + r.map(function (x) { return "<td>" + esc(x == null ? "–" : x) + "</td>"; }).join("") + "</tr>"; }).join("") + "</table>";
     });
     h += '<div class="b-fact"><b>DID YOU KNOW?</b><span>' + esc(fact) + "</span></div>";
+    if (c.ins && INS[c.ins]) h += '<div class="b-ins"><b>' + esc(INS[c.ins].name.toUpperCase()) + (INS[c.ins].cs ? " · CASE HIT" : " INSERT") + "</b><span>" + esc(INS[c.ins].how || INS[c.ins].rule || "") + "</span></div>";
     h += '<div class="b-foot"><span>© 2026 BRAWL CHROME · ' + esc(RL[c.s.rarity].toUpperCase()) + " · " + esc(parLabel(c).toUpperCase()) + (c.ins ? " · " + esc(INS[c.ins].name.toUpperCase()) : "") + "</span>" +
       (c.ser ? '<span class="b-sn">' + serTxt(c) + "</span>" : '<span class="b-bc"></span>') + "</div>";
     return h;

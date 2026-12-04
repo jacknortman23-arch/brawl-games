@@ -315,7 +315,7 @@ footer { margin-top: 50px; color: var(--muted); font-size: 14px; text-align: cen
   /* z-index ladder: background < pattern < brawler art < info plates < text < foil/glare */
   --z-clip: 1;      /* background + pattern + under-art glare (own stacking context) */
   --z-frame: 2;     /* chrome border */
-  --z-title: 2;     /* insert titles: artwork behind the brawler */
+  --z-title: 4;     /* insert titles: over the brawler, under the info plates */
   --z-art: 3;       /* brawler / medal / mode art (pops over the frame) */
   --z-label: 5;     /* set footer strip */
   --z-info: 6;      /* plates and the text on them */
@@ -559,6 +559,15 @@ img.broken { display: none; }
 
 /* ---------- 5. classic inserts (the card type below still owns their background + frame) ---------- */
 .cd[class*=" ins-"] { --wm-show: none; }
+/* titled inserts own the top of the card: the headline stat drops to the lower left, above the chips (or above an autograph) */
+.cd.ins-t .big, .cd.ins-dynasty:not(.wide) .big { top: auto; bottom: 39cqw; }
+.cd.ins-t.has-auto .big, .cd.ins-dynasty.has-auto:not(.wide) .big { bottom: 55.5cqw; }
+.cd.ins-t:has(.sig.dual) .big, .cd.ins-dynasty:has(.sig.dual):not(.wide) .big { bottom: 60.5cqw; }
+/* Glasswork + Heritage print their title low, so their headline stays on top */
+.cd.ins-glasswork .big, .cd.ins-heritage .big { top: 15.6cqw; bottom: auto; }
+/* a titled insert's own title replaces the NEMESIS label */
+.cd.ins-t .nem { display: none; }
+
 /* KAPOW! */
 .cd.ins-kapow {
   --bg: radial-gradient(circle at 50% 46%, #fffbd1 0 10%, #ffe600 22%, #ff9f00 45%, #ff2d55 78%, #a0002a);
@@ -570,7 +579,7 @@ img.broken { display: none; }
   clip-path: polygon(50% 0, 58% 22%, 78% 6%, 74% 30%, 100% 26%, 82% 46%, 100% 62%, 76% 64%, 86% 90%, 62% 76%, 54% 100%, 44% 78%, 22% 96%, 28% 70%, 0 74%, 18% 54%, 2% 34%, 26% 34%, 18% 8%, 40% 22%); }
 .boom::after { content: ""; position: absolute; inset: 4%; background: #ffe600; clip-path: inherit; }
 .kpw {
-  position: absolute; left: 0; right: 0; top: 10cqw; z-index: var(--z-title); text-align: center; transform: rotate(-8deg); font: 30cqw/1 var(--bang);
+  position: absolute; left: 0; right: 0; top: 13cqw; z-index: var(--z-title); text-align: center; transform: rotate(-8deg); font: 30cqw/1 var(--bang);
   letter-spacing: .02em; color: #ffe600; -webkit-text-stroke: 1.1cqw #000; paint-order: stroke fill; text-shadow: 1.4cqw 1.4cqw 0 #e4002b, 2.4cqw 2.4cqw 0 #000; }
 .bubble {
   position: absolute; right: 6cqw; top: 44cqw; z-index: var(--z-info); background: #fff; color: #000; font: 6.2cqw/1 var(--bang); letter-spacing: .03em;
@@ -584,7 +593,7 @@ img.broken { display: none; }
   --frame: linear-gradient(135deg, #4a3a2a, #1a120a 30%, #6b5136 55%, #120c06 80%, #4a3a2a); --nb: linear-gradient(90deg, #2a2a2a, #444);
   --nb-shadow: inset 0 .7cqw 0 #ff3b4e; }
 .plaque {
-  position: absolute; left: 6cqw; right: 6cqw; top: 12cqw; z-index: var(--z-title); text-align: center; padding: 1.8cqw 0 1.4cqw; border-radius: 1.2cqw;
+  position: absolute; left: 6cqw; right: 6cqw; top: 14cqw; z-index: var(--z-title); text-align: center; padding: 1.8cqw 0 1.4cqw; border-radius: 1.2cqw;
   background: linear-gradient(180deg, #e6c48a, #a87a3a 55%, #6b4a1e); box-shadow: inset 0 .4cqw 0 rgba(255,255,255,.5), 0 1cqw 2cqw rgba(0,0,0,.6); }
 .plaque b { display: block; font: 10cqw/1 var(--anton); letter-spacing: .1em; color: #2a1a06; text-shadow: 0 .3cqw 0 rgba(255,255,255,.35); }
 .plaque i { display: block; font: 800 2.8cqw/1 var(--cond); font-style: normal; letter-spacing: .3em; color: #3a2508; margin-top: .6cqw; }
@@ -700,7 +709,7 @@ img.broken { display: none; }
 /* ---------- 8. art inserts (replace the background; before parallels so a parallel's frame + plates win) ---------- */
 /* shared insert-title block (.it-*) */
 .it {
-  position: absolute; left: 0; right: 0; top: var(--it-top, 9cqw); bottom: var(--it-bottom, auto); z-index: var(--z-title); text-align: var(--it-align, center);
+  position: absolute; left: 0; right: 0; top: var(--it-top, 14cqw); bottom: var(--it-bottom, auto); z-index: var(--z-title); text-align: var(--it-align, center);
   padding: var(--it-pad, 0); transform: var(--it-rot, none); color: var(--it-ink, var(--text)); pointer-events: none; }
 .it b {
   display: var(--it-b-display, block); font-family: var(--it-font, var(--anton)); font-style: var(--it-style, normal); font-weight: 400;
@@ -742,14 +751,14 @@ img.broken { display: none; }
   --frame: linear-gradient(135deg, #8a5a2b, #3a1d05 30%, #b98a4a 55%, #2a1405 80%, #8a5a2b); --nb: linear-gradient(90deg, #3a1d05, #6b3d12);
   --nb-shadow: inset 0 .7cqw 0 #d9c08f; }
 .paper { position: absolute; inset: 7%; z-index: 1; border: .5cqw solid rgba(60,30,5,.6); outline: .3cqw solid rgba(60,30,5,.4); outline-offset: -1.6cqw; }
-.wt { position: absolute; left: 0; right: 0; top: 9cqw; z-index: var(--z-title); text-align: center; color: #3a1d05; }
+.wt { position: absolute; left: 0; right: 0; top: 14cqw; z-index: var(--z-title); text-align: center; color: #3a1d05; }
 .wt b { display: block; font: 24cqw/0.9 var(--anton); letter-spacing: .06em; }
 .wt i { display: block; font: 800 3cqw/1 var(--cond); font-style: normal; letter-spacing: .14em; }
 
 /* Glasswork */
 .cd.ins-glasswork {
   --bg: #20123a; --bg-tex-show: none; --bg-dots-show: none; --rays-show: none; --frame: linear-gradient(135deg, #3a2a10, #1a1206 30%, #6b5126 55%, #120c06 80%, #3a2a10);
-  --it-top: auto; --it-bottom: 36cqw; --it-b-display: inline-block; --it-size: 6.5cqw; --it-ls: .3em; --it-b-pad: 1.2cqw 3cqw; --it-b-ink: #f6e7b8; --it-fill: #161018;
+  --it-top: auto; --it-bottom: 39cqw; --it-b-display: inline-block; --it-size: 6.5cqw; --it-ls: .3em; --it-b-pad: 1.2cqw 3cqw; --it-b-ink: #f6e7b8; --it-fill: #161018;
   --it-border: .5cqw solid #6b5126; }
 .glass { position: absolute; inset: 0; z-index: 1; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 140'%3E%3Cg stroke='%23161018' stroke-width='1.6' stroke-linejoin='round'%3E%3Cpath fill='%23c2410c' d='M0 0h34l-8 30H0z'/%3E%3Cpath fill='%231d4ed8' d='M34 0h32l-4 26-36 4z'/%3E%3Cpath fill='%23a21caf' d='M66 0h34v28l-38-2z'/%3E%3Cpath fill='%23047857' d='M0 30h26l6 34H0z'/%3E%3Cpath fill='%23ca8a04' d='M26 30l36-4 8 40-38-2z'/%3E%3Cpath fill='%230e7490' d='M62 26l38 2v40l-30-2z'/%3E%3Cpath fill='%237c3aed' d='M0 64h32l-6 38H0z'/%3E%3Cpath fill='%23be123c' d='M32 64l38 2-4 36-40 0z'/%3E%3Cpath fill='%23166534' d='M70 66l30 2v34H66z'/%3E%3Cpath fill='%231e40af' d='M0 102h26l8 38H0z'/%3E%3Cpath fill='%23d97706' d='M26 102h40l-4 38H34z'/%3E%3Cpath fill='%239d174d' d='M66 102h34v38H62z'/%3E%3C/g%3E%3C/svg%3E") center/100% 100%; }
 .glass::after {
@@ -802,7 +811,7 @@ img.broken { display: none; }
 .cd.ins-heritage {
   --bg: #efe6cf; --bg-tex-show: none; --bg-dots-show: none; --rays-show: none; --art-filter: sepia(.25) saturate(.9) drop-shadow(0 1.5cqw 1.5cqw rgba(0,0,0,.35));
   --frame: linear-gradient(135deg, #8a5a2b, #3a2008 40%, #8a5a2b); --nb: #f6efd9; --nb-shadow: inset 0 .7cqw 0 #7a4a22; --nb-ink: #3a2008; --nb-text-shadow: none;
-  --ps-ink: #3a2008; --it-top: auto; --it-bottom: 36cqw; --it-size: 6.5cqw; --it-b-ink: #f6e7c8; --it-ls: .4em; --it-i-display: none; }
+  --ps-ink: #3a2008; --it-top: auto; --it-bottom: 39cqw; --it-size: 6.5cqw; --it-b-ink: #f6e7c8; --it-ls: .4em; --it-i-display: none; }
 .wood {
   position: absolute; inset: 0; z-index: 1;
   background: repeating-linear-gradient(92deg, #5a3417 0 .7cqw, #7a4a22 .7cqw 1.6cqw, #4a2a12 1.6cqw 2cqw, #6b3f1c 2cqw 3.4cqw);

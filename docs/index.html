@@ -581,6 +581,36 @@ img.broken { display: none; }
 .cd.t-rival[class*=" ins-"]:not(.wide) .rcs { top: 48cqw; }
 .cd[class*=" ins-"] .nem { display: none; }
 
+/* ---------- untouchable: UNTOUCHABLE (case hit) - hexagon force field, frozen shots bouncing off ----------
+   Everything sits in the background layer, behind the brawler and every info plate. */
+.cd.ins-untouchable { --bg: radial-gradient(80% 55% at 50% 50%, #1a2a3c, #0c1420 55%, #04070c); --bg-tex-show: none; --bg-dots-show: none; --rays-show: none; --halo-op: 0; --map-op: 0;
+  --frame: linear-gradient(135deg, #f2fbff, #5a6c7c 18%, #dff7ff 36%, #1c2a36 54%, #c9f4ff 72%, #4a5c6c 88%, #f2fbff); --nb: linear-gradient(90deg, #04101a, #0f2a3c 60%, #061622);
+  --accent: #5ff0ff; --rim: #9ff8ff;
+  --art-filter: drop-shadow(0 0 .3cqw #c8fbff) drop-shadow(0 0 1.6cqw rgba(80,235,255,.55)) drop-shadow(0 2cqw 2cqw rgba(0,0,0,.6));
+  --it-font: var(--anton); --it-size: 11cqw; --it-ls: .1em; --it-b-ink: transparent; --it-clip: text; --it-paint: stroke fill; --it-stroke: .45cqw #0a1822;
+  --it-fill: linear-gradient(180deg, #ffffff 0 30%, #b9c6d2 46%, #f4f8fb 50%, #7d8c99 72%, #dfe8ef);
+  --it-filter: drop-shadow(0 .35cqw 0 #0a1822) drop-shadow(0 0 1.2cqw rgba(80,235,255,.85)) drop-shadow(0 0 3cqw rgba(60,200,255,.5)); }
+.cd.ins-untouchable.has-relic:not(.wide) { --it-pad: 0 24cqw 0 2cqw; --it-size: 8.6cqw; }   /* relic window sits top-right */
+.cd.wide.ins-untouchable { --it-top: 2.6%; --it-size: 4.6cqw; --it-pad: 0; }   /* safety only: team cards can't get it */
+.cd.wide.ins-untouchable .trio { top: 23%; }
+.ut-arena { position: absolute; inset: 0; z-index: 1; pointer-events: none;
+  background: radial-gradient(60% 12% at 50% 96%, rgba(80,200,255,.22), transparent), repeating-linear-gradient(90deg, rgba(120,200,255,.05) 0 .2cqw, transparent .2cqw 9cqw),
+    radial-gradient(3cqw 3cqw at 12% 8%, rgba(200,240,255,.5), transparent), radial-gradient(3cqw 3cqw at 88% 8%, rgba(200,240,255,.5), transparent); }
+.ut-ff { position: absolute; left: 50%; top: 51%; width: 98cqw; aspect-ratio: 1; translate: -50% -50%; z-index: 1; pointer-events: none; border-radius: 50%;
+  background: radial-gradient(circle, rgba(60,220,255,.05) 0 55%, rgba(80,235,255,.16) 78%, rgba(160,250,255,.5) 92%, rgba(220,255,255,.85) 96%, transparent 98%);
+  box-shadow: 0 0 3cqw rgba(80,235,255,.55), inset 0 0 4cqw rgba(80,235,255,.35); }
+.ut-hex { position: absolute; inset: 0; width: 100%; height: 100%; opacity: .5; -webkit-mask: radial-gradient(circle, rgba(0,0,0,.25) 40%, #000 96%); mask: radial-gradient(circle, rgba(0,0,0,.25) 40%, #000 96%); }
+.ut-rip { position: absolute; inset: 0; border-radius: 50%; opacity: 0; background: radial-gradient(circle, transparent 0 62%, rgba(170,250,255,.55) 68%, transparent 74%);
+  animation: ut-ripple 3.6s ease-out infinite; }
+.ut-rip.r2 { animation-delay: -1.2s; } .ut-rip.r3 { animation-delay: -2.4s; }
+@keyframes ut-ripple { 0% { transform: scale(.2); opacity: .9; } 85% { opacity: .15; } 100% { transform: scale(1); opacity: 0; } }
+/* frozen projectiles: glowing slugs stopped on the shell; "bounce" ones are glancing away */
+.ut-shot { position: absolute; width: 5.4cqw; height: 1.7cqw; translate: -50% -50%; border-radius: 1cqw; transform-origin: 50% 50%;
+  background: linear-gradient(90deg, rgba(255,150,60,0), #ffb14a 45%, #fff3c4 85%, #fff); box-shadow: 0 0 1.4cqw rgba(255,160,60,.85); }
+.ut-shot.bounce { width: 7cqw; background: linear-gradient(90deg, #fff, #ffe08a 20%, rgba(255,140,40,.35) 70%, transparent); }
+.ut-hit { position: absolute; width: 5cqw; aspect-ratio: 1; translate: -50% -50%; border-radius: 50%; background: radial-gradient(circle, #fff 0 12%, rgba(140,245,255,.8) 24%, transparent 60%); }
+@media (prefers-reduced-motion: reduce) { .ut-rip { animation: none; } .ut-rip.r1 { opacity: .35; transform: scale(.75); } }
+
 /* ---------- 6. card types ---------- */
 .cd.t-badge { --bg: radial-gradient(70% 55% at 50% 42%, hsl(var(--H) 60% 38%), hsl(var(--H) 70% 16%) 60%, #05050a); }
 .cd.t-nemesis {
@@ -1127,8 +1157,12 @@ window.BADGE_ICONS = {"flawless":{"icon":"<path d=\"M12 24 21 11h22l9 13-20 30z\
   var TYPE_W = { perf: 26, team: 10, brawler: 14, map: 9, badge: 9, player: 12, rival: 10, nemesis: 7, duo: 7, record: 6, mode: 4 };
   var MODES = { bounty: "Bounty", brawlBall: "Brawl Ball", gemGrab: "Gem Grab", heist: "Heist", hotZone: "Hot Zone", knockout: "Knockout" };
   // Inserts: none right now. Add entries as  id: { name, code, w, el(t, good) }  and give each a style block in the card CSS.
-  var INS = {};
-  var TITLED = {};
+  // Inserts: el() = which cards it can land on; cs = case hit (rarer, worth more); rule = shown in the Odds tab.
+  var INS = {
+    untouchable: { name: "Untouchable", code: "UT", w: 1, cs: 1, rule: "wins with 0 deaths and 4+ kills",
+      el: function (t) { return t.type === "perf" && !!t.d && t.d.result === "victory" && t.d.deaths === 0 && (t.d.kills || 0) >= 4; } }
+  };
+  var TITLED = { untouchable: 1 };
   var CDN = "https://cdn.brawlify.com/";
   var LS_TOKEN = "bp.token", LS_NAME = "bp.name", LS_MUTE = "bp.mute", LS_LOCAL = "bp.localLedger";
   var EMPTY = { v: 1, spent: 0, sold: 0, bonus: 0, cards: [], serials: {}, equip: [], daily: {}, log: [], sets: {} };
@@ -1379,7 +1413,7 @@ window.BADGE_ICONS = {"flawless":{"icon":"<path d=\"M12 24 21 11h22l9 13-20 30z\
       } else { c.ser = null; c.of = null; }
     } else if (pi && pi.of && c.of !== pi.of) { c.of = pi.of; if (c.ser > pi.of) c.ser = pi.of; }
     if (c.ins && !INS[c.ins]) c.ins = insertFor(c.s) || null;
-    // inserts only stay on cards they're allowed on (Gear 5 = great performances only)
+    // inserts only stay on cards they're allowed on
     if (c.ins && INS[c.ins] && !INS[c.ins].el(c.s, c.s.side !== "bad")) c.ins = null;
     if (c.hit && !hitInfo(c.hit)) c.hit = "relic";
     if (c.gr && !gradeInfo(c.gr)) c.gr = null;
@@ -1453,8 +1487,20 @@ window.BADGE_ICONS = {"flawless":{"icon":"<path d=\"M12 24 21 11h22l9 13-20 30z\
       case "mode": return d.top;
     }
   }
-  var INSDECO = {};
-  var INSTITLE = {};
+  var INSDECO = {
+    // Untouchable: hexagon force-field bubble behind the brawler, frozen shots bouncing off it, ripples running across
+    untouchable: function (c) {
+      var id = "uth" + String(c.id).replace(/[^a-z0-9]/gi, ""), shots = [[200, 1], [228, 0], [252, 1], [292, 0], [318, 1], [338, 0], [160, 0], [20, 1], [-8, 0], [130, 1]].map(function (a, i) {
+        var r = Math.PI * a[0] / 180, x = 50 + Math.cos(r) * 50, y = 50 + Math.sin(r) * 50, out = a[1] ? 1 : -1;
+        return '<i class="ut-shot' + (a[1] ? " bounce" : "") + '" style="left:' + x.toFixed(1) + "%;top:" + y.toFixed(1) + "%;rotate:" + (a[0] + (a[1] ? 35 : 0)).toFixed(0) + 'deg"></i>' +
+          '<i class="ut-hit" style="left:' + x.toFixed(1) + "%;top:" + y.toFixed(1) + '%"></i>'; }).join("");
+      return '<div class="ut-arena"></div><div class="ut-ff"><svg class="ut-hex" viewBox="0 0 100 100"><defs><pattern id="' + id + '" width="7" height="12.124" patternUnits="userSpaceOnUse">' +
+        '<path d="M3.5 0 L7 2.021 L7 6.062 L3.5 8.083 L0 6.062 L0 2.021 Z M3.5 8.083 L3.5 12.124" fill="none" stroke="#7ff6ff" stroke-width=".35"/></pattern></defs>' +
+        '<circle cx="50" cy="50" r="49.5" fill="url(#' + id + ')"/></svg><i class="ut-rip r1"></i><i class="ut-rip r2"></i><i class="ut-rip r3"></i>' + shots + "</div>"; }
+  };
+  var INSTITLE = {
+    untouchable: function () { return '<div class="it it-untouchable"><b>UNTOUCHABLE</b></div>'; }
+  };
   function frontHTML(c) {
     var t = c.s, d = t.d, type = t.type, ins = c.ins, h = "";
     var bgimg = type === "map" ? img(mapImg(d.mapId), "bgimg") : "";
@@ -1947,7 +1993,7 @@ window.BADGE_ICONS = {"flawless":{"icon":"<path d=\"M12 24 21 11h22l9 13-20 30z\
       }
       if (big >= 1) { sfx(big >= 3 ? "fanfare" : "chime"); vibrate(big >= 3 ? [40, 60, 80] : 25); }
       var bt = c.of === 1 ? ["ONE OF ONE", parInfo(c.par).name] : c.hit === "patchauto" ? ["PATCH AUTO!", "Certified autograph + patch"] : c.hit === "dualauto" ? ["DUAL AUTO!", "Both signatures"] : c.hit === "auto" ? ["AUTOGRAPH!", "Certified"] :
-        c.hit === "prime" ? ["PRIME PATCH", "Multi-color patch"] : c.hit === "relic" ? ["RELIC HIT", "Match-worn material"] : c.ins === "laser" ? ["LASER SHOW", "Case hit"] : c.ser ? ["NUMBERED " + c.ser + "/" + c.of, parInfo(c.par).name] : c.ins ? [INS[c.ins].name, "Insert"] :
+        c.hit === "prime" ? ["PRIME PATCH", "Multi-color patch"] : c.hit === "relic" ? ["RELIC HIT", "Match-worn material"] : c.ins && INS[c.ins] && INS[c.ins].cs ? [INS[c.ins].name.toUpperCase(), "Case hit"] : c.ser ? ["NUMBERED " + c.ser + "/" + c.of, parInfo(c.par).name] : c.ins ? [INS[c.ins].name, "Insert"] :
         c.s.rarity === "mythic" ? ["MYTHIC", RL.mythic] : c.s.rarity === "legendary" ? ["LEGENDARY", ""] : null;
       cur.flipOk = performance.now() + 400;
       if (bt) { stage.insertAdjacentHTML("beforeend", (reduce ? "" : '<div class="lightrays" style="--bc:' + color + '"></div>') + '<div class="banner" style="--bc:' + color + '">' + esc(bt[0]) + "<small>" + esc(bt[1]) + "</small></div>"); }
@@ -2240,7 +2286,7 @@ window.BADGE_ICONS = {"flawless":{"icon":"<path d=\"M12 24 21 11h22l9 13-20 30z\
       '<tr><td>Insert</td><td>×' + ECO.insertMult + "</td></tr><tr><td>Rookie (RC)</td><td>×" + ECO.rcMult + '</td></tr></table><table class="odds" style="margin-top:14px"><tr><th>Grade</th><th>Chance</th><th>Value</th></tr>' +
       ECO.grades.map(function (g) { var tw = ECO.grades.reduce(function (s, x) { return s + x.w; }, 0); return "<tr><td>" + g.label + " " + g.g + "</td><td>" + Math.round(100 * g.w / tw) + "%</td><td>×" + g.mult + "</td></tr>"; }).join("") + "</table></div>" +
       '<div><h3>Base value</h3><table class="odds"><tr><th>Rarity</th><th>Crowns</th></tr>' + RAR.map(function (r) { return "<tr><td>" + RL[r] + "</td><td>" + ECO.rarityValue[r] + "+</td></tr>"; }).join("") + "</table>" +
-      (Object.keys(INS).length ? '<h3 style="margin-top:16px">Inserts</h3><table class="odds">' : '<h3 style="margin-top:16px">Inserts</h3><p class="muted">None right now.</p><table class="odds">') + Object.keys(INS).map(function (k) { return "<tr><td>" + esc(INS[k].name) + "</td><td>" + INS[k].code + "</td><td>×" + insMult(k) + " value</td><td>" + ECO.tiers.map(function (t) { return esc(t.name) + " " + pct(MODELS[t.price].pInsPack); }).join(" · ") + " per pack · great performances only (A or S grade)" + "</td></tr>"; }).join("") + "</table></div></div>";
+      (Object.keys(INS).length ? '<h3 style="margin-top:16px">Inserts</h3><table class="odds">' : '<h3 style="margin-top:16px">Inserts</h3><p class="muted">None right now.</p><table class="odds">') + Object.keys(INS).map(function (k) { return "<tr><td>" + esc(INS[k].name) + "</td><td>" + INS[k].code + "</td><td>×" + insMult(k) + " value</td><td>" + ECO.tiers.map(function (t) { return esc(t.name) + " " + pct(MODELS[t.price].pInsPack); }).join(" · ") + " per pack" + (INS[k].cs ? " · case hit" : "") + " · " + esc(INS[k].rule || "") + "</td></tr>"; }).join("") + "</table></div></div>";
     v.innerHTML = h;
   }
 
@@ -2465,7 +2511,7 @@ window.BADGE_ICONS = {"flawless":{"icon":"<path d=\"M12 24 21 11h22l9 13-20 30z\
     var h0 = location.hash.slice(1); if (["shop", "packs", "binder", "sets", "equip", "activity", "odds", "gallery"].indexOf(h0) >= 0) tab = h0;
     fetch("pool.json?t=" + Date.now(), { cache: "no-store" }).then(function (r) { return r.json(); }).then(function (p) {
       POOL = p; ECO = p.economy; REPO = detectRepo(); indexPool();
-      if (/[?&]local=1/.test(location.search)) { MODE = "local"; ME = ME || "Tester"; window.__bp = { MODELS: MODELS, roll: roll, valueOf: valueOf, finalize: finalize, POOL: POOL, ECO: ECO, startRip: startRip, zoom: zoom, cardById: cardById, get LED() { return LED; }, cardHTML: cardHTML }; }
+      if (/[?&]local=1/.test(location.search)) { MODE = "local"; ME = ME || "Tester"; window.__bp = { INS: INS, MODELS: MODELS, roll: roll, valueOf: valueOf, finalize: finalize, POOL: POOL, ECO: ECO, startRip: startRip, zoom: zoom, cardById: cardById, get LED() { return LED; }, cardHTML: cardHTML }; }
       else if (TOKEN && REPO) MODE = "gh";
       return Promise.all([loadLedger(), loadEarn()]).catch(function (e) {
         if (MODE === "gh") { toast("Couldn't reach GitHub with the saved key, so you're in view mode.", true); MODE = "view"; return Promise.all([loadLedger(), loadEarn()]); }

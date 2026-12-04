@@ -523,6 +523,34 @@ def crowns_from_wins(games, ledger, since):
     return len(wins), round(total, 2), cur, recent[-25:]
 
 
+def apply_name_overrides(doc, games, overrides):
+    """Show a tracked player under a chosen name everywhere (config nameOverrides: {tag: name}).
+    Replaces every in-game name that tag has used, including inside sentences like "X's 15-game record"."""
+    if not overrides:
+        return doc
+    olds = {}
+    for g in games:
+        for side in ("ours", "theirs", "enemies"):
+            for p in g.get(side, []) or []:
+                t, n = p.get("tag"), p.get("name")
+                if t in overrides and n and n != overrides[t]:
+                    olds[n] = overrides[t]
+    if not olds:
+        return doc
+    pat = re.compile("|".join(re.escape(o) for o in sorted(olds, key=len, reverse=True)), re.I)
+    lower = {o.lower(): v for o, v in olds.items()}
+
+    def fix(v):
+        if isinstance(v, str):
+            return pat.sub(lambda m: lower[m.group(0).lower()], v)
+        if isinstance(v, list):
+            return [fix(x) for x in v]
+        if isinstance(v, dict):
+            return {k: fix(x) for k, x in v.items()}
+        return v
+    return fix(doc)
+
+
 def main():
     cfg = load_json(CONFIG, {})
     state = load_json(STATE, {})
@@ -559,6 +587,10 @@ def main():
         "cards": {k: {"n": t["n"], "type": t["type"], "rarity": t["rarity"], "close": round(t["close"], 3),
                       "side": t["side"], "rc": t["rc"], "d": t["d"]} for k, t in pool.items()},
     }
+    pool_doc = apply_name_overrides(pool_doc, games, cfg.get("nameOverrides"))
+    for p in pool_doc["players"]:
+        if p["tag"] in (cfg.get("nameOverrides") or {}):
+            p["name"] = cfg["nameOverrides"][p["tag"]]
     old_pool = load_json(POOL_OUT, {})
     old_earn = load_json(EARN_OUT, {})
     earn_doc = {"updated": now, "wins": n_wins, "crowns": crowns, "multiplier": mult, "recent": recent,

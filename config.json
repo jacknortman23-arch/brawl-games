@@ -577,7 +577,7 @@
         "price": 1,
         "id": "value",
         "name": "Value",
-        "tag": "1 card \u00b7 base heavy",
+        "tag": "1 card · base heavy",
         "rarity": {
           "common": 80,
           "rare": 17,
@@ -619,7 +619,7 @@
         "price": 2,
         "id": "retail",
         "name": "Retail",
-        "tag": "1 card \u00b7 more color",
+        "tag": "1 card · more color",
         "rarity": {
           "common": 55,
           "rare": 35,
@@ -662,7 +662,7 @@
         "price": 5,
         "id": "blaster",
         "name": "Blaster",
-        "tag": "1 card \u00b7 inserts up",
+        "tag": "1 card · inserts up",
         "rarity": {
           "common": 25,
           "rare": 50,
@@ -705,7 +705,7 @@
         "price": 10,
         "id": "hobby",
         "name": "Hobby",
-        "tag": "1 card \u00b7 real hit odds",
+        "tag": "1 card · real hit odds",
         "rarity": {
           "common": 10,
           "rare": 45,
@@ -749,7 +749,7 @@
         "price": 20,
         "id": "jumbo",
         "name": "Jumbo",
-        "tag": "1 card \u00b7 no commons",
+        "tag": "1 card · no commons",
         "rarity": {
           "rare": 30,
           "epic": 45,
@@ -792,7 +792,7 @@
         "price": 50,
         "id": "platinum",
         "name": "Platinum",
-        "tag": "1 card \u00b7 epic or better",
+        "tag": "1 card · epic or better",
         "rarity": {
           "epic": 45,
           "legendary": 45,
@@ -1047,5 +1047,8 @@
     "randomWeight": 0.2,
     "duoPlayerWeight": 12,
     "_whoHelp": "randomWeight: how likely a card about a random teammate or opponent is, compared with a card about the duo (1 = equal). duoPlayerWeight: extra pull for the two duo player cards."
+  },
+  "nameOverrides": {
+    "#2QL9URJRV": "cozzlo"
   }
 }

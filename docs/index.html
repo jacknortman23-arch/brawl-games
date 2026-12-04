@@ -8,7 +8,7 @@
 <title>Brawl Chrome · Packs</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Anton&family=Bangers&family=Barlow+Condensed:ital,wght@0,500;0,600;0,700;0,800;1,700&family=Lilita+One&family=Mrs+Saint+Delafield&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Bangers&family=Barlow+Condensed:ital,wght@0,500;0,600;0,700;0,800;1,700&family=Lilita+One&family=Mrs+Saint+Delafield&family=Special+Elite&family=Black+Ops+One&display=swap" rel="stylesheet">
 <style>
 /* =====================================================================
    PAGE UI: tokens, header, tabs, buttons, shop, packs, grid, overlays, sets
@@ -674,6 +674,35 @@ img.broken { display: none; }
 @keyframes zg-drift { 0% { transform: translate(0, 0) rotate(0deg); } 100% { transform: translate(1.6cqw, -2.4cqw) rotate(24deg); } }
 @media (prefers-reduced-motion: reduce) { .zg-it { animation: none; } }
 
+/* ---------- robbed: ROBBED - rainy night street, police lights, evidence tape ---------- */
+.cd.ins-robbed { --bg: linear-gradient(180deg, #1a2030, #0d111b 55%, #05070b); --bg-tex-show: none; --bg-dots-show: none; --rays-show: none; --halo-op: 0; --map-op: 0;
+  --frame: linear-gradient(135deg, #ff9aa6, #8a0f1f 22%, #e9edf4 44%, #18307a 64%, #a8c2ff 82%, #0d1d4f); --nb: linear-gradient(90deg, #07090f, #1c2230 60%, #0b0e15);
+  --accent: #ff5468; --ia-edge: #ff5468;
+  --it-font: "Special Elite", ui-monospace, monospace; --it-size: 10.5cqw; --it-ls: .12em; --it-rot: rotate(-3deg); --it-b-display: block; --it-b-ink: #121212; --it-b-pad: 1.2cqw 0 .8cqw;
+  --it-fill: repeating-linear-gradient(-45deg, #111 0 1.4cqw, transparent 1.4cqw 2.8cqw) 0 0/100% 1.1cqw no-repeat, repeating-linear-gradient(-45deg, #111 0 1.4cqw, transparent 1.4cqw 2.8cqw) 0 100%/100% 1.1cqw no-repeat, #f2cf1d;
+  --it-filter: drop-shadow(0 .8cqw 1cqw rgba(0,0,0,.6)); }
+.it-robbed { left: -4%; right: -4%; }
+.it-robbed b span { display: inline-block; }
+.cd.ins-robbed.has-relic:not(.wide) .it-robbed { left: -4%; right: 22%; }          /* relic window sits top-right */
+.cd.wide.ins-robbed { --it-top: 2.6%; --it-size: 4.6cqw; }                          /* safety only: team cards can't get it */
+.cd.wide.ins-robbed .trio { top: 23%; }
+/* insert accent plate: dark, readable, in the left column clear of the face */
+.ia { position: absolute; left: 3.6cqw; top: 73cqw; z-index: var(--z-info); pointer-events: none; padding: 1.1cqw 1.8cqw .9cqw; border-radius: 1cqw;
+  font: 3.6cqw/1 var(--anton); letter-spacing: .1em; color: #fff; background: rgba(6,7,12,.86); box-shadow: inset 0 0 0 .3cqw var(--ia-edge, rgba(255,255,255,.5)), 0 .6cqw 1.4cqw rgba(0,0,0,.5); }
+.cd.wide .ia { display: none; }
+.ia-robbed { color: #ff8090; border: .35cqw solid #ff5468; rotate: -8deg; letter-spacing: .12em; font-family: "Black Ops One", var(--anton); }
+.rb-glow { position: absolute; top: 10%; width: 70%; height: 70%; z-index: 1; border-radius: 50%; pointer-events: none; filter: blur(3cqw); opacity: .55; }
+.rb-glow.l { left: -34%; background: radial-gradient(closest-side, #ff2a3d, transparent); }
+.rb-glow.r { right: -34%; background: radial-gradient(closest-side, #2a5bff, transparent); }
+.rb-street { position: absolute; left: 0; right: 0; bottom: 0; height: 40%; z-index: 1; pointer-events: none;
+  background: linear-gradient(180deg, transparent, rgba(255,60,80,.08) 30%, rgba(60,100,255,.1) 60%, rgba(0,0,0,.4)); }
+.rb-rain { position: absolute; inset: 0; z-index: 1; pointer-events: none; opacity: .4;
+  background: repeating-linear-gradient(105deg, transparent 0 2.6cqw, rgba(200,215,255,.5) 2.6cqw 2.75cqw, transparent 2.75cqw 5.1cqw),
+    repeating-linear-gradient(100deg, transparent 0 4.1cqw, rgba(200,215,255,.35) 4.1cqw 4.2cqw, transparent 4.2cqw 7.3cqw); }
+.rb-file { position: absolute; right: -5%; bottom: 22%; width: 34%; height: 18%; z-index: 1; pointer-events: none; rotate: -12deg;
+  background: linear-gradient(180deg, #c9a467, #a9824a); clip-path: polygon(0 12%, 30% 12%, 36% 0, 100% 0, 100% 100%, 4% 100%, 0 80%, 3% 60%, 0 40%); opacity: .75; }
+.rb-file i { position: absolute; left: 14%; top: 34%; font: 2.6cqw/1 "Special Elite", monospace; font-style: normal; color: rgba(60,30,0,.75); letter-spacing: .1em; }
+
 /* ---------- 6. card types ---------- */
 .cd.t-badge { --bg: radial-gradient(70% 55% at 50% 42%, hsl(var(--H) 60% 38%), hsl(var(--H) 70% 16%) 60%, #05050a); }
 .cd.t-nemesis {
@@ -1233,9 +1262,11 @@ window.BADGE_ICONS = {"flawless":{"icon":"<path d=\"M12 24 21 11h22l9 13-20 30z\
     supernova: { name: "Supernova", code: "SN", w: 1, cs: 1, rule: "S-grade games", how: "Any game graded S",
       el: function (t) { return t.type === "perf" && !!t.d && t.d.grade === "S"; } },
     zerog: { name: "Zero G", code: "ZG", w: 1, rule: "0 deaths, grade A or S", how: "0 deaths with a grade of A or S",
-      el: function (t) { return t.type === "perf" && !!t.d && t.d.deaths === 0 && (t.d.grade === "A" || t.d.grade === "S"); } }
+      el: function (t) { return t.type === "perf" && !!t.d && t.d.deaths === 0 && (t.d.grade === "A" || t.d.grade === "S"); } },
+    robbed: { name: "Robbed", code: "RB", w: 1, rule: "losses graded A or S", how: "A loss with a grade of A or S",
+      el: function (t) { return t.type === "perf" && !!t.d && t.d.result === "defeat" && (t.d.grade === "A" || t.d.grade === "S"); } }
   };
-  var TITLED = { untouchable: 1, supernova: 1, zerog: 1 };
+  var TITLED = { untouchable: 1, supernova: 1, zerog: 1, robbed: 1 };
   var CDN = "https://cdn.brawlify.com/";
   var LS_TOKEN = "bp.token", LS_NAME = "bp.name", LS_MUTE = "bp.mute", LS_LOCAL = "bp.localLedger";
   var EMPTY = { v: 1, spent: 0, sold: 0, bonus: 0, cards: [], serials: {}, equip: [], daily: {}, log: [], sets: {} };
@@ -1565,6 +1596,8 @@ window.BADGE_ICONS = {"flawless":{"icon":"<path d=\"M12 24 21 11h22l9 13-20 30z\
     }
   }
   var INSDECO = {
+    // Robbed: rainy night street, police-light glow from both sides, a torn case-file folder in a corner
+    robbed: function () { return '<div class="rb-glow l"></div><div class="rb-glow r"></div><div class="rb-street"></div><div class="rb-rain"></div><div class="rb-file"><i>CASE FILE</i></div>'; },
     // Zero G: space-station window, Earth's curve below, tools / bolts / bubbles drifting around the brawler
     zerog: function () {
       var WR = '<svg viewBox="0 0 40 12"><path d="M4 2a4 4 0 1 0 0 8l2-2h28l2 2a4 4 0 1 0 0-8l-2 2H6z" fill="#b8c2cc" stroke="#3a4550" stroke-width="1"/></svg>';
@@ -1587,7 +1620,10 @@ window.BADGE_ICONS = {"flawless":{"icon":"<path d=\"M12 24 21 11h22l9 13-20 30z\
         '<path d="M3.5 0 L7 2.021 L7 6.062 L3.5 8.083 L0 6.062 L0 2.021 Z M3.5 8.083 L3.5 12.124" fill="none" stroke="#7ff6ff" stroke-width=".35"/></pattern></defs>' +
         '<circle cx="50" cy="50" r="49.5" fill="url(#' + id + ')"/></svg><i class="ut-rip r1"></i><i class="ut-rip r2"></i><i class="ut-rip r3"></i>' + shots + "</div>"; }
   };
+  // crooked typewriter letters: each letter nudged a little (same every time for the same word)
+  function crook(txt) { return txt.split("").map(function (ch, i) { var r = ((i * 37) % 9 - 4) * .9, y = ((i * 53) % 5 - 2) * .025; return '<span style="rotate:' + r.toFixed(1) + "deg;translate:0 " + y.toFixed(3) + 'em">' + (ch === " " ? "&nbsp;" : esc(ch)) + "</span>"; }).join(""); }
   var INSTITLE = {
+    robbed: function () { return '<div class="it it-robbed"><b>' + crook("ROBBED") + '</b></div><div class="ia ia-robbed">NOT YOUR FAULT</div>'; },
     zerog: function () { return '<div class="it it-zerog"><b>ZERO G</b><i>MICROGRAVITY · MISSION LOG</i></div>'; },
     supernova: function () { return '<div class="it it-supernova"><b>SUPERNOVA</b></div>'; },
     untouchable: function () { return '<div class="it it-untouchable"><b>UNTOUCHABLE</b></div>'; }

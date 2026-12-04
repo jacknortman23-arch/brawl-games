@@ -581,6 +581,59 @@ img.broken { display: none; }
 .cd.t-rival[class*=" ins-"]:not(.wide) .rcs { top: 48cqw; }
 .cd[class*=" ins-"] .nem { display: none; }
 
+/* ---------- Gear 5: original cartoon "awakening" power-up ----------
+   light lavender sky, sun-burst halo behind the head, cloud-steam billowing up behind the brawler,
+   puffy steam rings, wobbly squash-and-stretch speed lines, sparkles; white-and-purple rim light.
+   All of it lives in the background layer (behind the brawler and every plate). */
+.cd.ins-gear5 {
+  --bg: radial-gradient(120% 90% at 50% 32%, #ffffff 0 28%, #f3eeff 52%, #ddd0ff 78%, #bba6f2);
+  --bg-tex-show: none; --bg-dots-show: none; --rays-show: none; --halo-op: 0;
+  --frame: linear-gradient(135deg, #ffffff, #c9b6ff 22%, #f7f3ff 42%, #8a66d6 62%, #efe7ff 80%, #a588ec);
+  --accent: #a47cff; --rim: #ffffff;
+  --art-filter: drop-shadow(0 0 .3cqw #fff) drop-shadow(0 0 1cqw #fff) drop-shadow(0 0 2.2cqw #b48cff) drop-shadow(0 0 4.4cqw rgba(164,124,255,.65)) drop-shadow(0 2cqw 2cqw rgba(60,20,120,.35));
+  --nb: linear-gradient(90deg, #26104f, #47238f 60%, #2e1561);
+  --it-font: var(--lil); --it-size: 12.5cqw; --it-ls: .03em; --it-rot: rotate(-5deg); --it-paint: stroke fill;
+  --it-stroke: 1.1cqw #24104a; --it-filter: drop-shadow(0 .5cqw 0 #24104a) drop-shadow(0 0 1.6cqw #c4a6ff) drop-shadow(0 0 3.2cqw rgba(170,130,255,.7)); }
+/* the sky wins over card-type backgrounds (duo split, mode spotlight) */
+.cd.ins-gear5[class] { --bg: radial-gradient(120% 90% at 50% 32%, #ffffff 0 28%, #f3eeff 52%, #ddd0ff 78%, #bba6f2); --rays: none; }
+/* relic window sits top-right: slide the title left so the window never covers it */
+.cd.ins-gear5.has-relic:not(.wide) { --it-pad: 0 24cqw 0 2cqw; --it-size: 11cqw; }
+.g5-t em, .g5-t span { display: inline-block; font-style: normal; -webkit-background-clip: text; background-clip: text; color: transparent; }
+.g5-t em { background-image: linear-gradient(180deg, #ffffff 0 42%, #e6dbff 58%, #b99cff); }
+.g5-t span { margin-left: .14em; font-size: 1.3em; rotate: 9deg; translate: 0 -.06em; background-image: linear-gradient(180deg, #ffe0fa, #c79bff 55%, #8a5cf0); }
+/* sun-burst halo behind the head */
+.g5-halo { position: absolute; left: 50%; top: 33%; width: 128cqw; aspect-ratio: 1; translate: -50% -50%; z-index: 1; border-radius: 50%; pointer-events: none;
+  background: radial-gradient(circle, #ffffff 0 16%, rgba(255,255,255,.85) 22%, rgba(214,196,255,.55) 34%, transparent 58%),
+    repeating-conic-gradient(from 0deg, rgba(255,255,255,.95) 0 5deg, rgba(196,170,255,.35) 5deg 9deg, transparent 9deg 15deg);
+  -webkit-mask: radial-gradient(circle, #000 30%, transparent 62%); mask: radial-gradient(circle, #000 30%, transparent 62%); animation: g5spin 40s linear infinite; }
+/* cloud-steam billowing up from behind the brawler */
+.g5-cloud { position: absolute; z-index: 1; pointer-events: none; aspect-ratio: 1.6;
+  background: radial-gradient(circle at 18% 70%, #fff 0 17%, transparent 17.6%), radial-gradient(circle at 38% 52%, #fff 0 22%, transparent 22.6%),
+    radial-gradient(circle at 62% 46%, #fff 0 24%, transparent 24.6%), radial-gradient(circle at 82% 66%, #fff 0 18%, transparent 18.6%),
+    radial-gradient(ellipse 48% 28% at 50% 82%, #fff 0 99%, transparent 100%);
+  filter: drop-shadow(0 -.5cqw 0 #ffffff) drop-shadow(0 1.3cqw 0 #cbb8ff) drop-shadow(0 .4cqw 1.6cqw rgba(120,80,220,.35)); }
+.g5-cloud.c1 { left: -22%; bottom: 14%; width: 82%; animation: g5drift 7s ease-in-out infinite alternate; }
+.g5-cloud.c2 { right: -24%; bottom: 20%; width: 86%; animation: g5drift 8.5s ease-in-out -2s infinite alternate-reverse; }
+.g5-cloud.c3 { left: 8%; bottom: 2%; width: 92%; animation: g5drift 9.5s ease-in-out -4s infinite alternate; }
+/* puffy steam rings bursting outward from the halo */
+.g5-ring { position: absolute; left: 50%; top: 33%; width: 70cqw; aspect-ratio: 1; translate: -50% -50%; z-index: 1; border-radius: 50%; pointer-events: none; opacity: 0;
+  background: radial-gradient(closest-side, transparent 66%, rgba(255,255,255,.95) 74%, #e3d8ff 82%, transparent 92%); animation: g5ring 3.6s ease-out infinite; }
+.g5-ring.r2 { animation-delay: -1.2s; } .g5-ring.r3 { animation-delay: -2.4s; }
+/* wobbly squash-and-stretch speed lines */
+.g5-lines { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 1; pointer-events: none; transform-origin: 50% 29%; animation: g5wobble .7s ease-in-out infinite alternate; }
+.g5-lines .l0 { stroke: #7b52e0; opacity: .55; } .g5-lines .l1 { stroke: #ffffff; } .g5-lines .l2 { stroke: #b896ff; opacity: .8; }
+/* cartoon sparkles */
+.g5-spark { position: absolute; z-index: 1; width: 6cqw; aspect-ratio: 1; pointer-events: none; background: #fff;
+  clip-path: polygon(50% 0, 60% 40%, 100% 50%, 60% 60%, 50% 100%, 40% 60%, 0 50%, 40% 40%); filter: drop-shadow(0 0 .8cqw #b48cff); animation: g5twinkle 1.8s ease-in-out infinite alternate; }
+.g5-spark.s1 { left: 10%; top: 26%; } .g5-spark.s2 { right: 9%; top: 22%; width: 4.4cqw; animation-delay: -.6s; } .g5-spark.s3 { left: 14%; top: 58%; width: 3.6cqw; animation-delay: -1.1s; }
+.g5-spark.s4 { right: 12%; top: 52%; width: 5cqw; animation-delay: -.3s; } .g5-spark.s5 { left: 46%; top: 9%; width: 3.4cqw; animation-delay: -1.4s; }
+.cd.wide .g5-halo { top: 30%; width: 70cqw; } .cd.wide .g5-ring { width: 36cqw; top: 30%; } .cd.wide .g5-spark { width: 3cqw; }
+@keyframes g5spin { to { rotate: 360deg; } }
+@keyframes g5drift { 0% { transform: translate(0, 0) scale(1); } 100% { transform: translate(3%, -6%) scale(1.06); } }
+@keyframes g5ring { 0% { transform: scale(.35); opacity: .95; } 80% { opacity: .25; } 100% { transform: scale(1.5); opacity: 0; } }
+@keyframes g5wobble { 0% { transform: scale(1, 1); } 100% { transform: scale(1.04, .95); } }
+@keyframes g5twinkle { 0% { opacity: .35; transform: scale(.7) rotate(0deg); } 100% { opacity: 1; transform: scale(1.1) rotate(20deg); } }
+
 /* ---------- 6. card types ---------- */
 .cd.t-badge { --bg: radial-gradient(70% 55% at 50% 42%, hsl(var(--H) 60% 38%), hsl(var(--H) 70% 16%) 60%, #05050a); }
 .cd.t-nemesis {
@@ -1029,6 +1082,11 @@ img.broken { display: none; }
 .cd.wide .bk.cover .em b { font-size: 7cqw; }
 .cd.wide .bk.cover .em .crown { width: 11cqw; height: 9cqw; }
 
+/* Gear 5 on wide team cards (after section 13 so it beats .cd.wide's background) */
+.cd.wide.ins-gear5 .trio { top: 23%; }
+.cd.wide.ins-gear5[class] { --it-top: 2.6%; --it-size: 4.6cqw; --it-stroke: .5cqw #24104a; --map-op: .1;
+  --bg: radial-gradient(70% 90% at 50% 30%, #ffffff 0 24%, #f3eeff 50%, #ddd0ff 76%, #bba6f2); }
+
 /* ---------- 14. motion ---------- */
 @keyframes foilsweep { 0% { transform: translateX(0); } 60%, 100% { transform: translateX(350%); } }
 @keyframes sfspin { to { transform: translate(-50%, -50%) rotate(360deg); } }
@@ -1059,6 +1117,8 @@ img.broken { display: none; }
   .cd.sc-4 .frm::after, .cd.sc-5 .frm::after, .cd.sc-6 .frm::after, .cd.r-mythic .frm::after { display: none; }
   .cd .fl { transform: none; transition: none; }
   .cd .sub, .cd .bgl, .cd .bgimg, .cd .wm, .cd .medal, .cd .modeart { translate: none; }
+  .g5-halo, .g5-cloud, .g5-ring, .g5-lines, .g5-spark { animation: none; }
+  .g5-ring.r1 { opacity: .5; transform: scale(.9); }
 }
 
 </style>
@@ -1127,8 +1187,11 @@ window.BADGE_ICONS = {"flawless":{"icon":"<path d=\"M12 24 21 11h22l9 13-20 30z\
   var TYPE_W = { perf: 26, team: 10, brawler: 14, map: 9, badge: 9, player: 12, rival: 10, nemesis: 7, duo: 7, record: 6, mode: 4 };
   var MODES = { bounty: "Bounty", brawlBall: "Brawl Ball", gemGrab: "Gem Grab", heist: "Heist", hotZone: "Hot Zone", knockout: "Knockout" };
   // Inserts: none right now. Add entries as  id: { name, code, w, el(t, good) }  and give each a style block in the card CSS.
-  var INS = {};
-  var TITLED = {};
+  var INS = {
+    // Gear 5: an original cartoon "awakening" power-up. Lands on any card.
+    gear5: { name: "Gear 5", code: "G5", w: 1, el: function () { return true; } }
+  };
+  var TITLED = { gear5: 1 };
   var CDN = "https://cdn.brawlify.com/";
   var LS_TOKEN = "bp.token", LS_NAME = "bp.name", LS_MUTE = "bp.mute", LS_LOCAL = "bp.localLedger";
   var EMPTY = { v: 1, spent: 0, sold: 0, bonus: 0, cards: [], serials: {}, equip: [], daily: {}, log: [], sets: {} };
@@ -1445,8 +1508,21 @@ window.BADGE_ICONS = {"flawless":{"icon":"<path d=\"M12 24 21 11h22l9 13-20 30z\
       case "mode": return d.top;
     }
   }
-  var INSDECO = {};
-  var INSTITLE = {};
+  var INSDECO = {
+    gear5: function () {
+      return '<div class="g5-halo"></div><div class="g5-cloud c1"></div><div class="g5-cloud c2"></div><div class="g5-cloud c3"></div>' +
+        '<div class="g5-ring r1"></div><div class="g5-ring r2"></div><div class="g5-ring r3"></div>' +
+        '<svg class="g5-lines" viewBox="0 0 100 140" preserveAspectRatio="none"><g fill="none" stroke-linecap="round">' +
+        [[-60, 9], [-35, 7], [-12, 10], [14, 8], [38, 10], [62, 7], [200, 9], [225, 8], [250, 10], [278, 7], [300, 9], [160, 8], [125, 10]].map(function (a, i) {
+          var r = Math.PI * a[0] / 180, x1 = 50 + Math.cos(r) * 30, y1 = 40 + Math.sin(r) * 30, x2 = 50 + Math.cos(r) * (60 + a[1] * 3), y2 = 40 + Math.sin(r) * (60 + a[1] * 3),
+            mx = (x1 + x2) / 2 + Math.sin(r) * (i % 2 ? 4 : -4), my = (y1 + y2) / 2 - Math.cos(r) * (i % 2 ? 4 : -4);
+          return '<path class="l' + (i % 3) + '" d="M' + x1.toFixed(1) + " " + y1.toFixed(1) + "Q" + mx.toFixed(1) + " " + my.toFixed(1) + " " + x2.toFixed(1) + " " + y2.toFixed(1) + '" stroke-width="' + (a[1] / 5).toFixed(1) + '"/>'; }).join("") +
+        '</g></svg><div class="g5-spark s1"></div><div class="g5-spark s2"></div><div class="g5-spark s3"></div><div class="g5-spark s4"></div><div class="g5-spark s5"></div>';
+    }
+  };
+  var INSTITLE = {
+    gear5: function () { return '<div class="it g5-t"><b><em>GEAR</em><span>5</span></b></div>'; }
+  };
   function frontHTML(c) {
     var t = c.s, d = t.d, type = t.type, ins = c.ins, h = "";
     var bgimg = type === "map" ? img(mapImg(d.mapId), "bgimg") : "";
@@ -1634,7 +1710,7 @@ window.BADGE_ICONS = {"flawless":{"icon":"<path d=\"M12 24 21 11h22l9 13-20 30z\
   }
   function teamHTML(c) {
     var d = c.s.d, h = "", ins = c.ins;
-    h += '<div class="clip"><div class="bgl"></div>' + img(mapImg(d.mapId), "bgimg") + '<div class="rays"></div>' + wmHTML(c) + '<i class="pan"></i><i class="rf"></i><i class="glare"></i></div><div class="frm"></div><div class="frm2"></div>';
+    h += '<div class="clip"><div class="bgl"></div>' + img(mapImg(d.mapId), "bgimg") + '<div class="rays"></div>' + wmHTML(c) + (INSDECO[ins] ? INSDECO[ins](c) : "") + '<i class="pan"></i><i class="rf"></i><i class="glare"></i></div><div class="frm"></div><div class="frm2"></div>' + (INSTITLE[ins] ? INSTITLE[ins](c) : "");
     h += '<div class="trio">' + d.players.map(function (p) {
       return "<div>" + img(bImg(p.brawler)) + '<span class="gr g-' + p.grade + '">' + p.grade + "</span>" + (p.star ? '<span class="stp">★</span>' : "") + "</div>";
     }).join("") + "</div>";
@@ -2231,7 +2307,7 @@ window.BADGE_ICONS = {"flawless":{"icon":"<path d=\"M12 24 21 11h22l9 13-20 30z\
       '<tr><td>Insert</td><td>×' + ECO.insertMult + "</td></tr><tr><td>Rookie (RC)</td><td>×" + ECO.rcMult + '</td></tr></table><table class="odds" style="margin-top:14px"><tr><th>Grade</th><th>Chance</th><th>Value</th></tr>' +
       ECO.grades.map(function (g) { var tw = ECO.grades.reduce(function (s, x) { return s + x.w; }, 0); return "<tr><td>" + g.label + " " + g.g + "</td><td>" + Math.round(100 * g.w / tw) + "%</td><td>×" + g.mult + "</td></tr>"; }).join("") + "</table></div>" +
       '<div><h3>Base value</h3><table class="odds"><tr><th>Rarity</th><th>Crowns</th></tr>' + RAR.map(function (r) { return "<tr><td>" + RL[r] + "</td><td>" + ECO.rarityValue[r] + "+</td></tr>"; }).join("") + "</table>" +
-      (Object.keys(INS).length ? '<h3 style="margin-top:16px">Inserts</h3><table class="odds">' : '<h3 style="margin-top:16px">Inserts</h3><p class="muted">None right now.</p><table class="odds">') + Object.keys(INS).map(function (k) { return "<tr><td>" + esc(INS[k].name) + "</td><td>" + INS[k].code + "</td></tr>"; }).join("") + "</table></div></div>";
+      (Object.keys(INS).length ? '<h3 style="margin-top:16px">Inserts</h3><table class="odds">' : '<h3 style="margin-top:16px">Inserts</h3><p class="muted">None right now.</p><table class="odds">') + Object.keys(INS).map(function (k) { return "<tr><td>" + esc(INS[k].name) + "</td><td>" + INS[k].code + "</td><td>×" + insMult(k) + " value</td><td>" + ECO.tiers.map(function (t) { return esc(t.name) + " " + pct(MODELS[t.price].pIns); }).join(" · ") + "</td></tr>"; }).join("") + "</table></div></div>";
     v.innerHTML = h;
   }
 
@@ -2274,11 +2350,13 @@ window.BADGE_ICONS = {"flawless":{"icon":"<path d=\"M12 24 21 11h22l9 13-20 30z\
       [mk(br)].concat(activePars().map(function (p) { return mk(br, { par: p.id, ser: p.of ? Math.max(1, Math.ceil(p.of / 3)) : null, of: p.of }); }))]);
     S.push(["Parallels on other cards", "", [mk(perfMe, { par: "gold", ser: 12, of: 50 }), mk(plMe, { par: "black", ser: 2, of: 10 }), mk(mp, { par: "ice", ser: 9, of: 35 }), mk(bd, { par: "pink-pulsar", ser: 11, of: 75 }),
       mk(rival, { par: "aqua-wave", ser: 61, of: 125 }), mk(nemesis, { par: "red", ser: 4, of: 5 }), mk(duoK, { par: "mojo" }), mk(rec, { par: "plate-m", ser: 1, of: 1 }), mk(team, { par: "superfractor", ser: 1, of: 1 })]]);
-    var insCards = Object.keys(INS).map(function (k) {
-      var key = null; for (var i = 0; i < keys.length && !key; i++) { var t = P[keys[i]]; if (INS[k].el(t, t.side !== "bad") && (t.type !== "badge" || k === "burst" || k === "kaleidoscope" || k === "glasswork")) key = keys[i]; }
-      return mk(key, { ins: k });
-    });
-    S.push(["Inserts", Object.keys(INS).length ? Object.keys(INS).length + " insert designs." : "No inserts yet. New designs show up here as they're added.", insCards]);
+    // one gallery section per insert, shown on every card shape plus parallels, hits and a slab
+    var insKey = Object.keys(INS)[0];
+    var insCards = insKey ? [mk(br, { ins: insKey }), mk(perfMe, { ins: insKey }), mk(perfPa, { ins: insKey }), mk(plMe, { ins: insKey }), mk(plRa, { ins: insKey }), mk(mp, { ins: insKey }),
+      mk(modeK, { ins: insKey }), mk(bd, { ins: insKey }), mk(rival, { ins: insKey }), mk(duoK, { ins: insKey }), mk(rec, { ins: insKey }), mk(team, { ins: insKey }),
+      mk(br, { ins: insKey, par: "gold", ser: 17, of: 50 }), mk(perfMe, { ins: insKey, par: "superfractor", ser: 1, of: 1 }), mk(plPa, { ins: insKey, hit: "relic" }),
+      mk(perfMe, { ins: insKey, hit: "auto" }), mk(plMe, { ins: insKey, par: "purple", ser: 40, of: 250, hit: "patchauto" }), mk(perfPa, { ins: insKey, gr: 10 })] : [];
+    S.push([insKey ? INS[insKey].name : "Inserts", insKey ? "The Gear 5 insert on every kind of card, with parallels, hits and a slab." : "No inserts yet.", insCards]);
     S.push(["Hits", "Relic, autograph, prime patch, dual autograph and patch autograph.", ECO.hits.map(function (x, i) { return mk([plPa, perfMe, br, duoK, plMe][i % 5], { hit: x.id }); }).concat([mk(team, { hit: "dualauto" })])]);
     S.push(["Graded (Crown Grading)", "Red label for a 10, blue for everything else.", [10, 9, 8, 7, 6].map(function (g) { return mk(perfPa, { gr: g }); }).concat([mk(team, { gr: 10 })])]);
     S.push(["Rookies (RC)", "", [mk(brRc), mk(brRc, { par: "gold", ser: 3, of: 50 }), mk(brRc, { ins: "rising", hit: "auto" })]]);

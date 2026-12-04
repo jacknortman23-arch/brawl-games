@@ -1323,7 +1323,8 @@ window.BADGE_ICONS = {"flawless":{"icon":"<path d=\"M12 24 21 11h22l9 13-20 30z\
     function EV(s, t) { var pi = PI(s); return ((1 - t) * (Eb + pi * Ebx) + t * (El + pi * Elx)) * M(s); }
     function bis(lo, hi) { for (var i = 0; i < 60; i++) { var mid = (lo + hi) / 2; if (EV(mid, 0) > target) hi = mid; else lo = mid; } return (lo + hi) / 2; }
     function bisT(sv) { var pi = PI(sv), B = Eb + pi * Ebx, L = El + pi * Elx; return Math.max(0, Math.min(1, (B - target / M(sv)) / Math.max(1e-9, B - L))); }
-    if (EV(1, 0) >= target) {
+    if (ECO.autoBalance === false) { s = 1; t = 0; }   // use the listed odds as-is, no rebalancing
+    else if (EV(1, 0) >= target) {
       // too rich: first lean the rarity mix toward the pack's own floor, keep hit odds as listed
       // too rich: lean the rarity mix up to halfway toward the pack's floor, then trim bonus odds for the rest
       t = Math.min(.5, bisT(1));

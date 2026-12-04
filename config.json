@@ -9,6 +9,8 @@
   "economy": {
     "_help": "Every win pays 1 Crown x the equipped card's boost. Each pack costs Crowns and holds ONE card. The site tunes each pack's odds so the average card is worth `targetReturn` Crowns per Crown spent (1.1 = packs pay back 10% more than they cost on average).",
     "targetReturn": 1.1,
+    "autoBalance": false,
+    "_autoBalanceHelp": "false = packs use the listed odds exactly; true = odds are scaled so each pack averages targetReturn Crowns per Crown",
     "rarityValue": {
       "common": 0.3,
       "rare": 1,

@@ -2413,6 +2413,7 @@ window.BADGE_ICONS = {"flawless":{"icon":"<path d=\"M12 24 21 11h22l9 13-20 30z\
       case "deal": return who + "claimed <b>" + esc(l.deal) + "</b> (" + l.n + " packs)";
       case "equip": return who + "equipped <b>" + esc(l.name) + "</b> (×" + l.b + ")";
       case "unequip": return who + "unequipped the boost card";
+      case "reset": return who + "reset the collection: all cards cleared and Crowns back to zero";
       case "set": return who + "completed <b>" + esc(l.name) + "</b> → +" + CR(l.v);
       case "grade": return who + "sent <b>" + esc(l.name) + "</b> to grading: <b>" + l.gr + "</b> → " + CR(l.was) + " to " + CR(l.v);
     }

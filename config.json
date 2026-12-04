@@ -7,8 +7,8 @@
   "disabledCardTypes": [
     "map"
   ],
-  "packsFrom": null,
-  "bonusCrowns": 57.13,
+  "packsFrom": "2026-12-04T04:49:10Z",
+  "bonusCrowns": 0,
   "_bonusCrownsHelp": "Extra Crowns added on top of win earnings (one-off top-ups)",
   "_packsFromHelp": "ISO time like \"2026-12-03T00:00:00Z\". Wins before this earn no Crowns. null = every tracked win counts.",
   "economy": {

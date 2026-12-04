@@ -1188,8 +1188,8 @@ window.BADGE_ICONS = {"flawless":{"icon":"<path d=\"M12 24 21 11h22l9 13-20 30z\
   var MODES = { bounty: "Bounty", brawlBall: "Brawl Ball", gemGrab: "Gem Grab", heist: "Heist", hotZone: "Hot Zone", knockout: "Knockout" };
   // Inserts: none right now. Add entries as  id: { name, code, w, el(t, good) }  and give each a style block in the card CSS.
   var INS = {
-    // Gear 5: an original cartoon "awakening" power-up. Lands on any card.
-    gear5: { name: "Gear 5", code: "G5", w: 1, el: function () { return true; } }
+    // Gear 5: an original cartoon "awakening" power-up. Only on great single-game performances (A or S grade).
+    gear5: { name: "Gear 5", code: "G5", w: 1, el: function (t) { return t.type === "perf" && t.d && (t.d.grade === "S" || t.d.grade === "A"); } }
   };
   var TITLED = { gear5: 1 };
   var CDN = "https://cdn.brawlify.com/";
@@ -1308,18 +1308,21 @@ window.BADGE_ICONS = {"flawless":{"icon":"<path d=\"M12 24 21 11h22l9 13-20 30z\
     return 1;
   }
   function baseVal(t) { return ECO.rarityValue[t.rarity] * (1 + ECO.closeBonus * (t.close || 0)) * (t.rc ? ECO.rcMult : 1); }
-  var AVG_INS = 1.8;
+  var AVG_INS = 1.8, AVGX = {}, ELIG = {};
   function insMult(ins) { return (ECO.insertSpecial && ECO.insertSpecial[ins]) || ECO.insertMult; }
   function indexPool() {
-    BYRT = {}; AVG = {};
+    BYRT = {}; AVG = {}; AVGX = {}; ELIG = {};
     if (ECO.typeWeights) Object.keys(ECO.typeWeights).forEach(function (k) { if (k[0] !== "_") TYPE_W[k] = ECO.typeWeights[k]; });
     var sw = 0, sm = 0; Object.keys(POOL.cards).forEach(function (k) { var t = POOL.cards[k], w = (TYPE_W[t.type] || 1) * keyW(t); sw += w; sm += w * insExp(t); });
     AVG_INS = Object.keys(INS).length && sw ? sm / sw : 1;
     Object.keys(POOL.cards).forEach(function (k) { var t = POOL.cards[k]; ((BYRT[t.rarity] = BYRT[t.rarity] || {})[t.type] = BYRT[t.rarity][t.type] || []).push(k); });
     RAR.forEach(function (r) {
-      var tw = 0, s = 0, types = BYRT[r] || {};
-      Object.keys(types).forEach(function (ty) { var ks = types[ty], a = 0, ww = 0; ks.forEach(function (k) { var w = keyW(POOL.cards[k]); a += w * baseVal(POOL.cards[k]); ww += w; }); a /= ww; s += TYPE_W[ty] * a; tw += TYPE_W[ty]; });
-      if (tw) AVG[r] = s / tw;
+      var tw = 0, s = 0, sx = 0, se = 0, types = BYRT[r] || {};
+      Object.keys(types).forEach(function (ty) {
+        var ks = types[ty], a = 0, ax = 0, ae = 0, ww = 0;
+        ks.forEach(function (k) { var t = POOL.cards[k], w = keyW(t), e = insExp(t); a += w * baseVal(t); ax += w * baseVal(t) * (e - 1); if (Object.keys(insEligible(t)).length) ae += w; ww += w; });
+        s += TYPE_W[ty] * a / ww; sx += TYPE_W[ty] * ax / ww; se += TYPE_W[ty] * ae / ww; tw += TYPE_W[ty]; });
+      if (tw) { AVG[r] = s / tw; AVGX[r] = sx / tw; ELIG[r] = se / tw; }
     });
     MODELS = {};
     ECO.tiers.forEach(function (t) { MODELS[t.price] = model(t); });
@@ -1338,15 +1341,17 @@ window.BADGE_ICONS = {"flawless":{"icon":"<path d=\"M12 24 21 11h22l9 13-20 30z\
     var rw = {}, tot = 0, r;
     for (r in tier.rarity) { var rr = resolveR(r); if (rr) { rw[rr] = (rw[rr] || 0) + tier.rarity[r]; tot += tier.rarity[r]; } }
     for (r in rw) rw[r] /= tot;
-    var Eb = 0; for (r in rw) Eb += rw[r] * AVG[r];
+    var Eb = 0, Ebx = 0; for (r in rw) { Eb += rw[r] * AVG[r]; Ebx += rw[r] * AVGX[r]; }
     var lowest = RAR.filter(function (x) { return tier.rarity[x] > 0; })[0] || "common";
-    var low = resolveR(lowest), El = AVG[low];
-    function M(s) { var pi = Math.min(.95, tier.insert * s), pg = Math.min(.95, tier.graded * s);
-      return (1 + pi * (AVG_INS - 1)) * expMult(scaled(tier.par, s), ECO.parallels) * expMult(scaled(tier.hit, s), ECO.hits) * (1 + pg * (GRADE_E - 1)); }
+    var low = resolveR(lowest), El = AVG[low], Elx = AVGX[low];
+    function PI(s) { return Math.min(.95, tier.insert * s); }
+    // inserts only land on eligible cards, so they add value per rarity (Ebx/Elx), not as one flat multiplier
+    function M(s) { var pg = Math.min(.95, tier.graded * s);
+      return expMult(scaled(tier.par, s), ECO.parallels) * expMult(scaled(tier.hit, s), ECO.hits) * (1 + pg * (GRADE_E - 1)); }
     var target = tier.price * ECO.targetReturn, s = 1, t = 0;
-    function EV(s, t) { return ((1 - t) * Eb + t * El) * M(s); }
+    function EV(s, t) { var pi = PI(s); return ((1 - t) * (Eb + pi * Ebx) + t * (El + pi * Elx)) * M(s); }
     function bis(lo, hi) { for (var i = 0; i < 60; i++) { var mid = (lo + hi) / 2; if (EV(mid, 0) > target) hi = mid; else lo = mid; } return (lo + hi) / 2; }
-    function bisT(sv) { return Math.max(0, Math.min(1, (Eb - target / M(sv)) / Math.max(1e-9, Eb - El))); }
+    function bisT(sv) { var pi = PI(sv), B = Eb + pi * Ebx, L = El + pi * Elx; return Math.max(0, Math.min(1, (B - target / M(sv)) / Math.max(1e-9, B - L))); }
     if (EV(1, 0) >= target) {
       // too rich: first lean the rarity mix toward the pack's own floor, keep hit odds as listed
       // too rich: lean the rarity mix up to halfway toward the pack's floor, then trim bonus odds for the rest
@@ -1356,7 +1361,8 @@ window.BADGE_ICONS = {"flawless":{"icon":"<path d=\"M12 24 21 11h22l9 13-20 30z\
       else { var lo = .1, hi = 1; for (var i = 0; i < 60; i++) { var mid = (lo + hi) / 2; if (EV(mid, t) > target) hi = mid; else lo = mid; } s = (lo + hi) / 2; }
     } else { s = EV(80, 0) < target ? 80 : bis(1, 80); }
     var w = {}; for (r in rw) w[r] = rw[r] * (1 - t); w[low] = (w[low] || 0) + t;
-    return { tier: tier, rw: w, s: s, t: t, ev: EV(s, t), target: target, pIns: Math.min(.95, tier.insert * s), par: scaled(tier.par, s), hit: scaled(tier.hit, s), pGrade: Math.min(.95, tier.graded * s) };
+    var pe = 0; for (r in w) pe += w[r] * (ELIG[r] || 0);
+    return { tier: tier, rw: w, s: s, t: t, ev: EV(s, t), target: target, pIns: Math.min(.95, tier.insert * s), pInsPack: Math.min(.95, tier.insert * s) * pe, par: scaled(tier.par, s), hit: scaled(tier.hit, s), pGrade: Math.min(.95, tier.graded * s) };
   }
   function cat(probs) { var x = rnd(), k; for (k in probs) { x -= probs[k]; if (x < 0) return k; } return null; }
   function insEligible(t) { var g = t.side !== "bad", out = {}; for (var k in INS) if (INS[k].el(t, g)) out[k] = INS[k].w; return out; }
@@ -1436,6 +1442,8 @@ window.BADGE_ICONS = {"flawless":{"icon":"<path d=\"M12 24 21 11h22l9 13-20 30z\
       } else { c.ser = null; c.of = null; }
     } else if (pi && pi.of && c.of !== pi.of) { c.of = pi.of; if (c.ser > pi.of) c.ser = pi.of; }
     if (c.ins && !INS[c.ins]) c.ins = insertFor(c.s) || null;
+    // inserts only stay on cards they're allowed on (Gear 5 = great performances only)
+    if (c.ins && INS[c.ins] && !INS[c.ins].el(c.s, c.s.side !== "bad")) c.ins = null;
     if (c.hit && !hitInfo(c.hit)) c.hit = "relic";
     if (c.gr && !gradeInfo(c.gr)) c.gr = null;
     c.v = valueOf(c); c.b = boostOf(c.v);
@@ -2003,6 +2011,7 @@ window.BADGE_ICONS = {"flawless":{"icon":"<path d=\"M12 24 21 11h22l9 13-20 30z\
     function later(fn, ms) { timers.push(setTimeout(fn, ms)); }
     function burst() {
       if (ended) return; ended = true;
+      if (!cur || cur.card !== c) { timers.forEach(clearTimeout); stage.removeEventListener("pointerdown", skip, true); return; } // overlay closed mid-reveal
       timers.forEach(clearTimeout); stage.removeEventListener("pointerdown", skip, true);
       rz.classList.remove("charge");
       (card.getAnimations ? card.getAnimations() : []).forEach(function (a) { a.cancel(); });
@@ -2298,7 +2307,7 @@ window.BADGE_ICONS = {"flawless":{"icon":"<path d=\"M12 24 21 11h22l9 13-20 30z\
       ECO.tiers.map(function (t) {
         var m = MODELS[t.price];
         return "<tr><td>" + esc(t.name) + "</td><td>" + t.price + "</td>" + RAR.map(function (r) { return "<td>" + pct(m.rw[r] || 0) + "</td>"; }).join("") +
-          "<td>" + pct(m.pIns) + "</td><td>" + pct(sumP(m.par)) + "</td><td>" + pct(numberedP(m)) + "</td><td>" + pct(sumP(m.hit)) + "</td><td>" + pct(m.pGrade) + "</td><td>" + cr(m.ev) + "</td></tr>";
+          "<td>" + pct(m.pInsPack) + "</td><td>" + pct(sumP(m.par)) + "</td><td>" + pct(numberedP(m)) + "</td><td>" + pct(sumP(m.hit)) + "</td><td>" + pct(m.pGrade) + "</td><td>" + cr(m.ev) + "</td></tr>";
       }).join("") + "</table></div>";
     var top = MODELS[ECO.tiers[ECO.tiers.length - 1].price];
     h += '<div class="row" style="align-items:flex-start;gap:30px;margin-top:26px"><div><h3>Parallels</h3><table class="odds"><tr><th>Parallel</th><th>Print run</th><th>Value</th><th>' + esc(ECO.tiers[ECO.tiers.length - 1].name) + "</th></tr>" +
@@ -2307,7 +2316,7 @@ window.BADGE_ICONS = {"flawless":{"icon":"<path d=\"M12 24 21 11h22l9 13-20 30z\
       '<tr><td>Insert</td><td>×' + ECO.insertMult + "</td></tr><tr><td>Rookie (RC)</td><td>×" + ECO.rcMult + '</td></tr></table><table class="odds" style="margin-top:14px"><tr><th>Grade</th><th>Chance</th><th>Value</th></tr>' +
       ECO.grades.map(function (g) { var tw = ECO.grades.reduce(function (s, x) { return s + x.w; }, 0); return "<tr><td>" + g.label + " " + g.g + "</td><td>" + Math.round(100 * g.w / tw) + "%</td><td>×" + g.mult + "</td></tr>"; }).join("") + "</table></div>" +
       '<div><h3>Base value</h3><table class="odds"><tr><th>Rarity</th><th>Crowns</th></tr>' + RAR.map(function (r) { return "<tr><td>" + RL[r] + "</td><td>" + ECO.rarityValue[r] + "+</td></tr>"; }).join("") + "</table>" +
-      (Object.keys(INS).length ? '<h3 style="margin-top:16px">Inserts</h3><table class="odds">' : '<h3 style="margin-top:16px">Inserts</h3><p class="muted">None right now.</p><table class="odds">') + Object.keys(INS).map(function (k) { return "<tr><td>" + esc(INS[k].name) + "</td><td>" + INS[k].code + "</td><td>×" + insMult(k) + " value</td><td>" + ECO.tiers.map(function (t) { return esc(t.name) + " " + pct(MODELS[t.price].pIns); }).join(" · ") + "</td></tr>"; }).join("") + "</table></div></div>";
+      (Object.keys(INS).length ? '<h3 style="margin-top:16px">Inserts</h3><table class="odds">' : '<h3 style="margin-top:16px">Inserts</h3><p class="muted">None right now.</p><table class="odds">') + Object.keys(INS).map(function (k) { return "<tr><td>" + esc(INS[k].name) + "</td><td>" + INS[k].code + "</td><td>×" + insMult(k) + " value</td><td>" + ECO.tiers.map(function (t) { return esc(t.name) + " " + pct(MODELS[t.price].pInsPack); }).join(" · ") + " per pack · great performances only (A or S grade)" + "</td></tr>"; }).join("") + "</table></div></div>";
     v.innerHTML = h;
   }
 
@@ -2350,13 +2359,14 @@ window.BADGE_ICONS = {"flawless":{"icon":"<path d=\"M12 24 21 11h22l9 13-20 30z\
       [mk(br)].concat(activePars().map(function (p) { return mk(br, { par: p.id, ser: p.of ? Math.max(1, Math.ceil(p.of / 3)) : null, of: p.of }); }))]);
     S.push(["Parallels on other cards", "", [mk(perfMe, { par: "gold", ser: 12, of: 50 }), mk(plMe, { par: "black", ser: 2, of: 10 }), mk(mp, { par: "ice", ser: 9, of: 35 }), mk(bd, { par: "pink-pulsar", ser: 11, of: 75 }),
       mk(rival, { par: "aqua-wave", ser: 61, of: 125 }), mk(nemesis, { par: "red", ser: 4, of: 5 }), mk(duoK, { par: "mojo" }), mk(rec, { par: "plate-m", ser: 1, of: 1 }), mk(team, { par: "superfractor", ser: 1, of: 1 })]]);
-    // one gallery section per insert, shown on every card shape plus parallels, hits and a slab
-    var insKey = Object.keys(INS)[0];
-    var insCards = insKey ? [mk(br, { ins: insKey }), mk(perfMe, { ins: insKey }), mk(perfPa, { ins: insKey }), mk(plMe, { ins: insKey }), mk(plRa, { ins: insKey }), mk(mp, { ins: insKey }),
-      mk(modeK, { ins: insKey }), mk(bd, { ins: insKey }), mk(rival, { ins: insKey }), mk(duoK, { ins: insKey }), mk(rec, { ins: insKey }), mk(team, { ins: insKey }),
-      mk(br, { ins: insKey, par: "gold", ser: 17, of: 50 }), mk(perfMe, { ins: insKey, par: "superfractor", ser: 1, of: 1 }), mk(plPa, { ins: insKey, hit: "relic" }),
-      mk(perfMe, { ins: insKey, hit: "auto" }), mk(plMe, { ins: insKey, par: "purple", ser: 40, of: 250, hit: "patchauto" }), mk(perfPa, { ins: insKey, gr: 10 })] : [];
-    S.push([insKey ? INS[insKey].name : "Inserts", insKey ? "The Gear 5 insert on every kind of card, with parallels, hits and a slab." : "No inserts yet.", insCards]);
+    // one gallery section per insert: only cards it can land on (Gear 5 = great performances), plus parallels, hits and a slab
+    var insKey = Object.keys(INS)[0], insOK = [], seenBr = {};
+    if (insKey) keys.forEach(function (k) { var t = P[k], b = t.d && t.d.brawler && t.d.brawler.id; if (insOK.length < 8 && INS[insKey].el(t, t.side !== "bad") && !seenBr[b + t.d.grade + t.d.kind]) { seenBr[b + t.d.grade + t.d.kind] = 1; insOK.push(k); } });
+    var g0 = insOK[0], g1 = insOK[1] || g0, g2 = insOK[2] || g0;
+    var insCards = insKey && g0 ? insOK.map(function (k) { return mk(k, { ins: insKey }); }).concat([
+      mk(g0, { ins: insKey, par: "gold", ser: 17, of: 50 }), mk(g1, { ins: insKey, par: "superfractor", ser: 1, of: 1 }), mk(g2, { ins: insKey, hit: "relic" }),
+      mk(g0, { ins: insKey, hit: "auto" }), mk(g1, { ins: insKey, par: "purple", ser: 40, of: 250, hit: "patchauto" }), mk(g2, { ins: insKey, gr: 10 })]) : [];
+    S.push([insKey ? INS[insKey].name : "Inserts", insKey ? "Gear 5 only lands on great single-game performances (A or S grade), shown here with parallels, hits and a slab." : "No inserts yet.", insCards]);
     S.push(["Hits", "Relic, autograph, prime patch, dual autograph and patch autograph.", ECO.hits.map(function (x, i) { return mk([plPa, perfMe, br, duoK, plMe][i % 5], { hit: x.id }); }).concat([mk(team, { hit: "dualauto" })])]);
     S.push(["Graded (Crown Grading)", "Red label for a 10, blue for everything else.", [10, 9, 8, 7, 6].map(function (g) { return mk(perfPa, { gr: g }); }).concat([mk(team, { gr: 10 })])]);
     S.push(["Rookies (RC)", "", [mk(brRc), mk(brRc, { par: "gold", ser: 3, of: 50 }), mk(brRc, { ins: "rising", hit: "auto" })]]);

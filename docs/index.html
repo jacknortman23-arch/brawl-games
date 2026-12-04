@@ -2175,7 +2175,7 @@ window.BADGE_ICONS = {"flawless":{"icon":"<path d=\"M12 24 21 11h22l9 13-20 30z\
     $("#res").innerHTML = "<h3>" + esc(cardName(c)) + '</h3><div class="muted">' + esc(cardSub(c)) + '</div><div class="desc">' + tagsHTML(c) + '<span class="tag">' + RL[c.s.rarity] + "</span>" + (c.par ? "" : '<span class="tag">Base</span>') + "</div>" +
       '<div class="vv"><span class="crown"></span>' + cr(c.v) + '</div><div class="vs">' + (up ? "Profit! " : "") + tier.name + " pack cost " + tier.price + " · boost if equipped ×" + c.b + "</div>" +
       '<div class="row"><button class="btn blue" data-act="keep">Keep</button><button class="btn red" data-act="sell"><span class="crown"></span> Sell ' + cr(c.v) + "</button>" +
-      (c.b > (eq ? eq.b : 1) ? '<button class="btn" data-act="keepequip">Keep + equip ×' + c.b + "</button>" : "") + "</div>" + nextBtns();
+      (c.b > (eq ? eq.b : 1) ? '<button class="btn" data-act="keepequip">Keep + equip ×' + c.b + "</button>" : "") + "</div>" + (MODE !== "view" ? gradeBtn(c) : "") + nextBtns();
   }
   function nextBtns() {
     var sealed = LED.cards.filter(function (x) { return x.sealed && (!cur || x.id !== cur.card.id); });
@@ -2364,7 +2364,8 @@ window.BADGE_ICONS = {"flawless":{"icon":"<path d=\"M12 24 21 11h22l9 13-20 30z\
       (c.gr ? "<dt>Grade</dt><dd>Crown Grading " + gradeInfo(c.gr).label + " " + c.gr + "</dd>" : "") +
       "<dt>Set #</dt><dd>" + esc(setNo(c)) + (c.s.rc ? " · Rookie" : "") + "</dd><dt>Win boost</dt><dd>×" + c.b + "</dd><dt>Pulled</dt><dd>" + esc(tierOf(c.tier).name) + " · " + esc(c.by) + " · " + day(c.at) + "</dd></dl>" +
       '<div class="row"><button class="btn ghost" data-act="flip">Flip card</button>' + (MODE !== "view" && !galleryCard ? (isEq ? '<button class="btn ghost" data-act="unequip">Unequip</button>' : '<button class="btn" data-act="equip" data-id="' + c.id + '">Equip ×' + c.b + "</button>") +
-      '<button class="btn red" data-act="sellz" data-id="' + c.id + '"><span class="crown"></span> Sell ' + cr(c.v) + "</button>" : "") + "</div></div></div>");
+      '<button class="btn red" data-act="sellz" data-id="' + c.id + '"><span class="crown"></span> Sell ' + cr(c.v) + "</button>" : "") + "</div>" +
+      (MODE !== "view" && !galleryCard ? gradeBtn(c) : "") + "</div></div>");
     cur = null;
   }
   function equipCard(id) {
@@ -2413,6 +2414,7 @@ window.BADGE_ICONS = {"flawless":{"icon":"<path d=\"M12 24 21 11h22l9 13-20 30z\
       case "equip": return who + "equipped <b>" + esc(l.name) + "</b> (×" + l.b + ")";
       case "unequip": return who + "unequipped the boost card";
       case "set": return who + "completed <b>" + esc(l.name) + "</b> → +" + CR(l.v);
+      case "grade": return who + "sent <b>" + esc(l.name) + "</b> to grading: <b>" + l.gr + "</b> → " + CR(l.was) + " to " + CR(l.v);
     }
     return who + esc(l.a);
   }
@@ -2532,6 +2534,49 @@ window.BADGE_ICONS = {"flawless":{"icon":"<path d=\"M12 24 21 11h22l9 13-20 30z\
   }
 
   // ================================================================ confirm
+  // ================================================================ send a card to Crown Grading
+  // Any ungraded card can be sent in for economy.gradeCost Crowns. It comes back with a random grade
+  // (same odds as graded pulls, economy.grades), and its value goes up or down by that grade's multiplier.
+  function gradeCost() { return ECO.gradeCost == null ? 20 : ECO.gradeCost; }
+  function gradeBtn(c) {
+    if (c.gr) return '<div class="muted" style="margin-top:8px">Already graded by Crown Grading.</div>';
+    var ok = balance() >= gradeCost();
+    return '<div class="row" style="margin-top:8px"><button class="btn" data-act="sendgrade" data-id="' + c.id + '"' + (ok ? "" : " disabled") + '><span class="crown"></span> Send to grading · ' + gradeCost() + "</button>" +
+      (ok ? "" : '<span class="muted">Need ' + gradeCost() + " Crowns</span>") + "</div>";
+  }
+  function rollGrade() { var w = {}; ECO.grades.forEach(function (g) { w[g.g] = g.w; }); return +weighted(w); }
+  function sendToGrading(id) {
+    var c0 = cardById(id); if (!c0) return;
+    var odds = ECO.grades.map(function (g) { return g.g + ": ×" + g.mult; }).join(" · ");
+    confirmBox("Send " + cardName(c0) + " to grading?", "Costs " + gradeCost() + " Crowns. It comes back with a random grade, and its value changes with the grade (" + odds + "). Worth " + cr(c0.v) + " now. Can't be undone.",
+      "Grade for " + gradeCost(), function () {
+        var g = rollGrade(), was = c0.v;
+        commit(function (L) {
+          var c = cardById(id, L); if (!c) throw new Error("Card is gone");
+          if (c.gr) throw new Error("Already graded");
+          if (balance(L) < gradeCost()) throw new Error("Not enough Crowns");
+          L.spent = Math.round((L.spent + gradeCost()) * 100) / 100;
+          was = c.v; c.gr = g; c.sealed = false; c.v = valueOf(c); c.b = boostOf(c.v);
+          logIt(L, { a: "grade", id: c.id, name: cardName(c), gr: g, was: was, v: c.v });
+          return c;
+        }, "Grade " + id).then(function (c) { if (cur && cur.card && cur.card.id === id) cur.card = c; showGraded(c, was); }, function (e) { if (e.message !== "connect") toast(e.message, true); });
+      });
+  }
+  function showGraded(c, was) {
+    openOv('<div class="zoom"><div class="gzone"><div class="grading">Sending to Crown Grading</div></div></div>');
+    sfx("slide");
+    setTimeout(function () {
+      var up = c.v >= was, pct = was ? Math.round((c.v / was - 1) * 100) : 0;
+      $(".gzone").innerHTML = cardHTML(c);
+      var sl = $(".gzone .slab"); if (sl) sl.classList.add("slabin");
+      sfx(c.gr === 10 ? "fanfare" : up ? "chime" : "flip");
+      if (c.gr === 10) { particles(50, "#ff3b4e"); stage.insertAdjacentHTML("beforeend", '<div class="banner" style="--bc:#ff3b4e">GEM MINT 10<small>Crown Grading</small></div>'); }
+      $(".zoom").insertAdjacentHTML("beforeend", '<div class="zinfo"><h3>Graded ' + c.gr + " · " + esc(gradeInfo(c.gr).label || "") + '</h3><div class="muted">' + esc(cardName(c)) + "</div>" +
+        '<div class="vv" style="color:' + (up ? "var(--good)" : "var(--bad)") + '"><span class="crown"></span>' + cr(c.v) + "</div>" +
+        '<div class="muted">Was ' + cr(was) + " · " + (up ? "+" : "") + pct + "% · grading cost " + gradeCost() + "</div>" +
+        '<div class="row" style="margin-top:12px"><button class="btn" data-act="closeov">Done</button></div></div>');
+    }, 1500);
+  }
   function confirmBox(t, body, okLabel, fn) {
     openOv('<div class="modal"><h2>' + esc(t) + '</h2><p class="muted">' + esc(body) + '</p><div class="row"><button class="btn red" id="cf-ok"><span class="crown"></span> ' + esc(okLabel) + '</button><button class="btn ghost" data-act="closeov">Cancel</button></div></div>');
     $("#cf-ok").onclick = function () { closeOv(); fn(); };
@@ -2620,6 +2665,7 @@ window.BADGE_ICONS = {"flawless":{"icon":"<path d=\"M12 24 21 11h22l9 13-20 30z\
       if (act === "bulksell") return bulkSell();
       if (act === "flip") { var z = $(".zoom .cd"); if (z) flipTo(z, !z.classList.contains("flipped")); sfx("flip"); return; }
       if (act === "equip") return equipCard(a.dataset.id);
+      if (act === "sendgrade") { if (a.disabled) return; return sendToGrading(a.dataset.id || (cur && cur.card.id)); }
       if (act === "unequip") return unequip();
       if (act === "sellz") { var cc = cardById(a.dataset.id); return confirmBox("Sell " + cardName(cc) + "?", "It goes back to the house for its value. This can't be undone.", "Sell for " + cr(cc.v), function () { sellCard(cc.id).then(renderTab, function (er) { toast(er.message, true); }); }); }
       if (act === "mute") { muted = !muted; try { localStorage.setItem(LS_MUTE, muted ? "1" : ""); } catch (x) {} a.textContent = muted ? "🔇" : "🔊"; return; }

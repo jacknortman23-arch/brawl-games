@@ -572,6 +572,8 @@
         "mult": 0.7
       }
     ],
+    "gradeCost": 20,
+    "_gradeCostHelp": "Crowns it costs to send any ungraded card to Crown Grading (random grade from 'grades')",
     "boost": {
       "_help": "Equipped card boost = 1 + perDoubling x log2(value), between 1 and max.",
       "perDoubling": 0.12,

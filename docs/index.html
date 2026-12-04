@@ -1388,7 +1388,8 @@ window.BADGE_ICONS = {"flawless":{"icon":"<path d=\"M12 24 21 11h22l9 13-20 30z\
   var AVG_INS = 1.8, AVGX = {}, ELIG = {};
   function insMult(ins) { return (ECO.insertSpecial && ECO.insertSpecial[ins]) || ECO.insertMult; }
   function indexPool() {
-    BYRT = {}; AVG = {}; AVGX = {}; ELIG = {};
+    BYRT = {}; AVG = {}; DUOIX = {};
+    Object.keys(POOL.cards).forEach(function (k) { var t = POOL.cards[k], w = duoKind(t); if (!w) return; var r = ((DUOIX[w] = DUOIX[w] || {})[t.rarity] = DUOIX[w][t.rarity] || { _: [] }); (r[t.type] = r[t.type] || []).push(k); r._.push(k); }); AVGX = {}; ELIG = {};
     if (ECO.typeWeights) Object.keys(ECO.typeWeights).forEach(function (k) { if (k[0] !== "_") TYPE_W[k] = ECO.typeWeights[k]; });
     var sw = 0, sm = 0; Object.keys(POOL.cards).forEach(function (k) { var t = POOL.cards[k], w = (TYPE_W[t.type] || 1) * keyW(t); sw += w; sm += w * insExp(t); });
     AVG_INS = Object.keys(INS).length && sw ? sm / sw : 1;
@@ -1451,6 +1452,15 @@ window.BADGE_ICONS = {"flawless":{"icon":"<path d=\"M12 24 21 11h22l9 13-20 30z\
   // Elsewhere a relic / prime patch becomes no hit, and a patch auto keeps just the autograph.
   var PATCH_HITS = { relic: 1, prime: 1, patchauto: 1 }, PATCH_TYPES = { player: 1, brawler: 1, team: 1 };
   function fixHit(hit, t, ins) { if (!hit || !PATCH_HITS[hit] || PATCH_TYPES[t.type] || ins) return hit; return hit === "patchauto" ? "auto" : null; }
+  function duoKind(t) { var kd = t.d && t.d.kind; return kd === "me" || kd === "partner" ? kd : null; }
+  var DUOIX = {};   // DUOIX[kind][rarity][type] = keys, plus DUOIX[kind][rarity]._ = all keys of that rarity
+  function duoSwap(t, to) {
+    var ix = DUOIX[to] || {}, ri = RAR.indexOf(t.rarity), byR = ix[t.rarity];
+    for (var d = 1; !byR && d < RAR.length; d++) byR = ix[RAR[ri - d]] || ix[RAR[ri + d]];   // nearest rarity they have
+    if (!byR) return null;
+    var ks = byR[t.type] && byR[t.type].length ? byR[t.type] : byR._; if (!ks || !ks.length) return null;
+    var kw = {}; ks.forEach(function (x) { kw[x] = keyW(POOL.cards[x]); }); return weighted(kw);
+  }
   function insertFor(t) { var best = null; for (var k in insEligible(t)) if (!best || insMult(k) > insMult(best)) best = k; return best; }
   function roll(price) {
     var m = MODELS[price], r = weighted(m.rw), types = {}, ty;
@@ -1458,6 +1468,10 @@ window.BADGE_ICONS = {"flawless":{"icon":"<path d=\"M12 24 21 11h22l9 13-20 30z\
     ty = weighted(types);
     var kw = {}; BYRT[r][ty].forEach(function (x) { kw[x] = keyW(POOL.cards[x]); });
     var k = weighted(kw), t = POOL.cards[k];
+    // YAWOOZEE and cozzlo always have the same chance: a card about one of them goes to either with a coin flip,
+    // swapped for a card of the same rarity (and the same card type when there is one)
+    var who = duoKind(t);
+    if (who) { var to = rnd() < .5 ? "me" : "partner"; if (to !== who) { var sw = duoSwap(t, to); if (sw) { k = sw; t = POOL.cards[k]; } } }
     var g = null;
     if (rnd() < m.pGrade) { var gw = {}; ECO.grades.forEach(function (x) { gw[x.g] = x.w; }); g = +weighted(gw); }
     var ins = insertFor(t);

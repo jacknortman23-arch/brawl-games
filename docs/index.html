@@ -1485,7 +1485,13 @@ window.BADGE_ICONS = {"flawless":{"icon":"<path d=\"M12 24 21 11h22l9 13-20 30z\
     var v = baseVal(c.s) * (c.ins ? insMult(c.ins) : 1) * (c.par ? parInfo(c.par).mult : 1) * (c.hit ? hitInfo(c.hit).mult : 1) * (c.gr ? gradeInfo(c.gr).mult : 1);
     return Math.round(v * 100) / 100;
   }
-  function boostOf(v) { var b = ECO.boost, u = b.valueUnit || 1, x = v / u; return x <= 1 ? 1 : Math.round(Math.min(b.max, 1 + b.perDoubling * Math.log2(x)) * 100) / 100; }
+  // win boost: grows with the card's value; a graded card's boost is then multiplied by its grade's boost
+  // (economy.grades[].boost: good grades push it up, bad grades pull it down, even below ×1)
+  function boostOf(v, gr) {
+    var b = ECO.boost, u = b.valueUnit || 1, x = v / u, base = x <= 1 ? 1 : Math.min(b.max, 1 + b.perDoubling * Math.log2(x));
+    var gi = gr ? gradeInfo(gr) : null, f = gi && gi.boost ? gi.boost : 1;
+    return Math.round(Math.max(.5, Math.min(b.max * 1.5, base * f)) * 100) / 100;
+  }
   function finalize(L, dr, src) {
     var t = POOL.cards[dr.k], par = dr.par, ser = null, of = null;
     while (par) {
@@ -1500,7 +1506,7 @@ window.BADGE_ICONS = {"flawless":{"icon":"<path d=\"M12 24 21 11h22l9 13-20 30z\
     }
     var c = { id: "c" + Date.now().toString(36) + Math.floor(rnd() * 1e6).toString(36), k: dr.k, s: { n: t.n, type: t.type, rarity: t.rarity, close: t.close, side: t.side, rc: t.rc, d: t.d },
       ins: dr.ins, par: par, ser: ser, of: of, hit: dr.hit, gr: dr.gr, tier: dr.tier, at: new Date().toISOString(), by: ME || "someone", sealed: true, src: src || "shop" };
-    c.v = valueOf(c); c.b = boostOf(c.v);
+    c.v = valueOf(c); c.b = boostOf(c.v, c.gr);
     L.cards.push(c);
     return c;
   }
@@ -1547,7 +1553,7 @@ window.BADGE_ICONS = {"flawless":{"icon":"<path d=\"M12 24 21 11h22l9 13-20 30z\
     // pack prices were cut 5x (Dec 2026): cards pulled at an old price point at the matching new tier
     if (c.tier != null && !ECO.tiers.some(function (t) { return t.price === c.tier; })) { var np = Math.round(c.tier / 5 * 10000) / 10000; if (ECO.tiers.some(function (t) { return t.price === np; })) c.tier = np; }
     if (c.gr && !gradeInfo(c.gr)) c.gr = null;
-    c.v = valueOf(c); c.b = boostOf(c.v);
+    c.v = valueOf(c); c.b = boostOf(c.v, c.gr);
     return JSON.stringify([c.k, c.s, c.par, c.ser, c.of, c.ins, c.hit, c.gr, c.v, c.b]) !== before;
   }
   function migrateAll(L) { var n = 0; L.cards.forEach(function (c) { if (migrateCard(L, c)) n++; }); return n; }
@@ -2418,7 +2424,7 @@ window.BADGE_ICONS = {"flawless":{"icon":"<path d=\"M12 24 21 11h22l9 13-20 30z\
       case "unequip": return who + "unequipped the boost card";
       case "reset": return who + "reset the collection: all cards cleared and Crowns back to zero";
       case "set": return who + "completed <b>" + esc(l.name) + "</b> → +" + CR(l.v);
-      case "grade": return who + "sent <b>" + esc(l.name) + "</b> to grading: <b>" + l.gr + "</b> → " + CR(l.was) + " to " + CR(l.v);
+      case "grade": return who + "sent <b>" + esc(l.name) + "</b> to grading: <b>" + l.gr + "</b> → " + CR(l.was) + " to " + CR(l.v) + (l.b ? " · boost ×" + l.wb + " → ×" + l.b : "");
     }
     return who + esc(l.a);
   }
@@ -2456,7 +2462,7 @@ window.BADGE_ICONS = {"flawless":{"icon":"<path d=\"M12 24 21 11h22l9 13-20 30z\
       if (c.ins && !INS[c.ins]) c.ins = null;
       if (o && o.rarity) c.s.rarity = o.rarity;
       c.hit = fixHit(c.hit, c.s, c.ins);
-      c.v = valueOf(c); c.b = boostOf(c.v); GAL[c.id] = c; return c;
+      c.v = valueOf(c); c.b = boostOf(c.v, c.gr); GAL[c.id] = c; return c;
     }
     var perfMe = find(function (t) { return t.type === "perf" && t.d.kind === "me" && t.side === "good" && t.d.grade === "S"; }) || find(function (t) { return t.type === "perf" && t.d.kind === "me"; });
     var perfPa = find(function (t) { return t.type === "perf" && t.d.kind === "partner" && t.side === "good"; });
@@ -2551,22 +2557,25 @@ window.BADGE_ICONS = {"flawless":{"icon":"<path d=\"M12 24 21 11h22l9 13-20 30z\
   function rollGrade() { var w = {}; ECO.grades.forEach(function (g) { w[g.g] = g.w; }); return +weighted(w); }
   function sendToGrading(id) {
     var c0 = cardById(id); if (!c0) return;
-    var odds = ECO.grades.map(function (g) { return g.g + ": ×" + g.mult; }).join(" · ");
-    confirmBox("Send " + cardName(c0) + " to grading?", "Costs " + gradeCost() + " Crowns. It comes back with a random grade, and its value changes with the grade (" + odds + "). Worth " + cr(c0.v) + " now. Can't be undone.",
+    var odds = ECO.grades.map(function (g) { return g.g + ": value ×" + g.mult + ", boost ×" + (g.boost || 1); }).join(" · ");
+    confirmBox("Send " + cardName(c0) + " to grading?", "Costs " + gradeCost() + " Crowns. It comes back with a random grade that changes its value and its win boost (" + odds + "). Worth " + cr(c0.v) + ", boost ×" + c0.b + " now. Can't be undone.",
       "Grade for " + gradeCost(), function () {
-        var g = rollGrade(), was = c0.v;
+        var g = rollGrade(), was = c0.v, wasB = c0.b;
         commit(function (L) {
           var c = cardById(id, L); if (!c) throw new Error("Card is gone");
           if (c.gr) throw new Error("Already graded");
           if (balance(L) < gradeCost()) throw new Error("Not enough Crowns");
           L.spent = Math.round((L.spent + gradeCost()) * 100) / 100;
-          was = c.v; c.gr = g; c.sealed = false; c.v = valueOf(c); c.b = boostOf(c.v);
-          logIt(L, { a: "grade", id: c.id, name: cardName(c), gr: g, was: was, v: c.v });
+          var eq = equipped(L); wasB = c.b;
+          was = c.v; c.gr = g; c.sealed = false; c.v = valueOf(c); c.b = boostOf(c.v, c.gr);
+          // the equipped card's boost is what wins pay out: record its new boost right away
+          if (eq && eq.id === c.id) L.equip.push({ time: new Date().toISOString(), uid: c.id, boost: c.b, by: ME });
+          logIt(L, { a: "grade", id: c.id, name: cardName(c), gr: g, was: was, v: c.v, wb: wasB, b: c.b });
           return c;
-        }, "Grade " + id).then(function (c) { if (cur && cur.card && cur.card.id === id) cur.card = c; showGraded(c, was); }, function (e) { if (e.message !== "connect") toast(e.message, true); });
+        }, "Grade " + id).then(function (c) { if (cur && cur.card && cur.card.id === id) cur.card = c; showGraded(c, was, wasB); }, function (e) { if (e.message !== "connect") toast(e.message, true); });
       });
   }
-  function showGraded(c, was) {
+  function showGraded(c, was, wasB) {
     openOv('<div class="zoom"><div class="gzone"><div class="grading">Sending to Crown Grading</div></div></div>');
     sfx("slide");
     setTimeout(function () {
@@ -2578,6 +2587,7 @@ window.BADGE_ICONS = {"flawless":{"icon":"<path d=\"M12 24 21 11h22l9 13-20 30z\
       $(".zoom").insertAdjacentHTML("beforeend", '<div class="zinfo"><h3>Graded ' + c.gr + " · " + esc(gradeInfo(c.gr).label || "") + '</h3><div class="muted">' + esc(cardName(c)) + "</div>" +
         '<div class="vv" style="color:' + (up ? "var(--good)" : "var(--bad)") + '"><span class="crown"></span>' + cr(c.v) + "</div>" +
         '<div class="muted">Was ' + cr(was) + " · " + (up ? "+" : "") + pct + "% · grading cost " + gradeCost() + "</div>" +
+        '<div class="muted" style="margin-top:4px">Win boost ×' + wasB + " → <b style=\"color:" + (c.b >= wasB ? "var(--good)" : "var(--bad)") + '">×' + c.b + "</b></div>" +
         '<div class="row" style="margin-top:12px"><button class="btn" data-act="closeov">Done</button></div></div>');
     }, 1500);
   }

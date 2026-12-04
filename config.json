@@ -546,31 +546,36 @@
         "g": 10,
         "label": "GEM MT",
         "w": 8,
-        "mult": 3
+        "mult": 3,
+        "boost": 1.5
       },
       {
         "g": 9,
         "label": "MINT",
         "w": 32,
-        "mult": 1.6
+        "mult": 1.6,
+        "boost": 1.2
       },
       {
         "g": 8,
         "label": "NM-MT",
         "w": 30,
-        "mult": 1.1
+        "mult": 1.1,
+        "boost": 1.05
       },
       {
         "g": 7,
         "label": "NM",
         "w": 18,
-        "mult": 0.85
+        "mult": 0.85,
+        "boost": 0.85
       },
       {
         "g": 6,
         "label": "EX-MT",
         "w": 12,
-        "mult": 0.7
+        "mult": 0.7,
+        "boost": 0.7
       }
     ],
     "gradeCost": 4,

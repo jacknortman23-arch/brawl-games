@@ -1117,52 +1117,46 @@ img.broken { display: none; }
 .cd.sc-6 .glare { opacity: .55; inset: -30%; animation: holodrift 7s ease-in-out infinite alternate; }
 
 /* ---------- 10. hits ---------- */
-/* autograph: white foil-edged sticker with a holo seal, or signed straight on the card */
-.sig { position: absolute; left: 8cqw; right: 8cqw; bottom: 39cqw; height: 15.5cqw; z-index: var(--z-info); }
+/* autograph: the name is auto-sized in JS (fitInk) to its signing line; slight upward slant, centered */
+.sig { position: absolute; left: 8cqw; right: 8cqw; bottom: 39cqw; height: 15.5cqw; z-index: var(--z-info); display: grid; grid-template-rows: 1fr auto; padding: 1.2cqw 7.5cqw 1.1cqw; }
 .sig.sticker {
   border-radius: 1.6cqw; border: .45cqw solid transparent;
   background: linear-gradient(115deg, rgba(255,255,255,0) 35%, rgba(255,255,255,.7) 45%, rgba(255,255,255,0) 55%) padding-box,
-    repeating-linear-gradient(0deg, transparent 0 3.3cqw, rgba(20,40,90,.06) 3.3cqw 3.45cqw) padding-box,
     linear-gradient(180deg, #ffffff, #f1f0ea) padding-box, linear-gradient(135deg, #f6f8fb, #9aa4b1 30%, #ffffff 55%, #6f7a88 80%, #e6eaf0) border-box;
   box-shadow: 0 .8cqw 1.8cqw rgba(0,0,0,.45); }
 .sig.sticker::before {
-  content: ""; position: absolute; right: 1.8cqw; top: 1.4cqw; width: 6.6cqw; height: 6.6cqw; border-radius: 50%;
+  content: ""; position: absolute; right: 1.2cqw; top: 1.2cqw; width: 5cqw; height: 5cqw; border-radius: 50%;
   background: radial-gradient(circle, rgba(255,255,255,.9) 0 18%, transparent 20%), conic-gradient(#ff9ad5, #9ae7ff, #b9ff9a, #ffe79a, #c9a2ff, #ff9ad5);
   box-shadow: inset 0 0 0 .3cqw rgba(255,255,255,.7), 0 .2cqw .5cqw rgba(0,0,0,.25); }
-.sig.sticker::after { content: ""; position: absolute; left: 4cqw; right: 10cqw; bottom: 4.4cqw; height: .25cqw; background: rgba(20,30,60,.22); }
-.sig .ink {
-  position: absolute; left: 4cqw; right: 6cqw; top: 50%; transform: translateY(-58%) rotate(-7deg); font: 14cqw/1 var(--sig); color: #13247a; white-space: nowrap;
-  overflow: visible; text-align: center; letter-spacing: -.02em; }
+.sig .line { position: relative; display: flex; align-items: center; justify-content: center; min-height: 0; }
+.sig .line::after { content: ""; position: absolute; left: 4%; right: 4%; top: 72%; height: .25cqw; background: rgba(20,30,60,.22); border-radius: 1cqw; }
+.sig.oncard .line::after { background: rgba(255,255,255,.45); }
+.sig .ink { position: relative; z-index: 1; display: block; font: 10cqw/1 var(--sig); color: #13247a; white-space: nowrap; letter-spacing: -.01em; rotate: -5deg; translate: 0 -4%; }
+.sig .ink.two { color: #7a1020; }
+.sig.oncard { padding: 0 5cqw 0; }
 .sig.oncard .ink { color: #0a1250; text-shadow: 0 0 .5cqw #fff, 0 0 .9cqw #fff, 0 0 1.8cqw rgba(255,255,255,.9), 0 0 3cqw rgba(255,255,255,.6); }
-.sig .ca { position: absolute; left: 0; right: 0; bottom: 1cqw; text-align: center; font: 800 2.5cqw/1 var(--cond); letter-spacing: .3em; color: #3c4354; }
-.sig.oncard .ca { color: #fff; text-shadow: 0 .3cqw .6cqw #000; bottom: -2.4cqw; }
-.sig.dual { height: 20cqw; bottom: 39cqw; }
-.sig.dual .ink { top: 30%; font-size: 12cqw; }
-.sig.dual .ink.two { top: 66%; left: 18cqw; color: #7a1020; }
-/* relic / patch: a die-cut window in a chrome bezel, real fabric inside */
+.sig .ca { text-align: center; font: 800 2.4cqw/1 var(--cond); letter-spacing: .28em; padding-left: .28em; color: #3c4354; white-space: nowrap; }
+.sig.oncard .ca { color: #fff; text-shadow: 0 .3cqw .6cqw #000; }
+.sig.dual { height: 20cqw; grid-template-rows: 1fr 1fr auto; }
+.sig.dual .line::after { top: 76%; }
+/* relic / patch: a die-cut window in an embossed bevel; the fabric is cut from the brawler's outfit (JS fabricSVG) */
+.cd { --sw-bezel: linear-gradient(135deg, #ffffff, #9aa4b1 28%, #f6f8fb 52%, #6f7a88 78%, #e9edf2); }
+.cd.par { --sw-bezel: var(--frame); }
 .sw {
-  position: absolute; right: 6.5cqw; top: 22cqw; z-index: var(--z-info); width: 25cqw; height: 31cqw; border-radius: 3cqw; padding: 1.3cqw;
-  background: linear-gradient(135deg, #fff, #9aa4b1 30%, #f6f8fb 55%, #6f7a88 80%, #fff); box-shadow: inset 0 0 0 .3cqw rgba(0,0,0,.25), 0 1cqw 2.4cqw rgba(0,0,0,.55); }
+  position: absolute; right: 6.5cqw; top: 22cqw; z-index: var(--z-info); width: 25cqw; height: 31cqw; padding: 1.4cqw; border-radius: 3cqw;
+  background: var(--sw-bezel);
+  box-shadow: inset 0 .35cqw 0 rgba(255,255,255,.7), inset 0 -.35cqw 0 rgba(0,0,0,.35), inset 0 0 0 .25cqw rgba(0,0,0,.25), 0 1cqw 2.4cqw rgba(0,0,0,.55); }
+.sw.two { width: 36cqw; right: 4.5cqw; }
 .has-sn.has-relic .sw, .has-sn.has-auto .sw { top: 32cqw; }
-.sw i {
-  display: block; width: 100%; height: 100%; border-radius: 2cqw;
-  box-shadow: inset 0 0 0 .3cqw rgba(0,0,0,.45), inset 0 .8cqw 1.6cqw rgba(0,0,0,.65), inset 0 -.4cqw .8cqw rgba(255,255,255,.15);
-  background:
-    repeating-linear-gradient(0deg, rgba(255,255,255,.14) 0 .28cqw, rgba(0,0,0,0) .28cqw .56cqw),
-    repeating-linear-gradient(90deg, rgba(0,0,0,.22) 0 .28cqw, rgba(0,0,0,0) .28cqw .56cqw),
-    radial-gradient(circle, rgba(0,0,0,.35) 28%, transparent 31%) 0 0/1.7cqw 1.7cqw,
-    hsl(var(--H) var(--S) 40%); }
-.sw.patch i {
-  background: repeating-linear-gradient(0deg, rgba(255,255,255,.12) 0 .25cqw, rgba(0,0,0,0) .25cqw .5cqw),
-    repeating-linear-gradient(0deg, hsl(var(--H) 85% 45%) 0 22%, #fff 22% 30%, hsl(calc(var(--H) + 180) 80% 45%) 30% 52%, #111 52% 58%, hsl(var(--H) 85% 55%) 58% 80%, #ffd34d 80% 100%);
-  outline: .45cqw dashed rgba(255,255,255,.7); outline-offset: -1.8cqw; }
-.sw.prime i {
-  background: repeating-linear-gradient(90deg, rgba(0,0,0,.14) 0 .25cqw, rgba(0,0,0,0) .25cqw .5cqw), linear-gradient(90deg, transparent 46%, #fff 46% 54%, transparent 54%),
-    linear-gradient(0deg, hsl(var(--H) 90% 48%) 0 30%, #111 30% 36%, #ffd34d 36% 64%, #111 64% 70%, hsl(calc(var(--H) + 150) 85% 45%) 70%);
-  outline: .45cqw dashed rgba(255,255,255,.75); outline-offset: -1.6cqw; }
+.sw .wins { display: flex; gap: 1.1cqw; height: 100%; }
+.sw .win { position: relative; flex: 1; border-radius: 2cqw; overflow: hidden; background: #111;
+  box-shadow: 0 0 0 .3cqw rgba(0,0,0,.55), 0 .25cqw 0 .3cqw rgba(255,255,255,.35); }
+.sw .win::after { content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none;
+  box-shadow: inset 0 .9cqw 1.6cqw rgba(0,0,0,.7), inset 0 -.3cqw .6cqw rgba(255,255,255,.2), inset 0 0 0 .2cqw rgba(0,0,0,.5); }
+.sw .fab { display: block; width: 100%; height: 100%; }
 .sw b {
-  position: absolute; left: 50%; bottom: -3.6cqw; translate: -50% 0; white-space: nowrap; padding: .7cqw 1.6cqw; border-radius: 1cqw; background: rgba(6,8,14,.85);
-  box-shadow: inset 0 0 0 .2cqw rgba(255,255,255,.35); font: 800 2.5cqw/1 var(--cond); letter-spacing: .2em; color: #fff; }
+  position: absolute; left: 50%; bottom: -3.6cqw; translate: -50% 0; white-space: nowrap; padding: .7cqw 1.6cqw; border-radius: 1cqw; background: rgba(6,8,14,.88);
+  box-shadow: inset 0 0 0 .2cqw color-mix(in srgb, var(--accent) 55%, rgba(255,255,255,.35)); font: 800 2.5cqw/1 var(--cond); letter-spacing: .2em; color: #fff; }
 
 /* ---------- 11. grading slab ---------- */
 .slab {
@@ -1329,9 +1323,10 @@ img.broken { display: none; }
 .cd.wide .logo b { font-size: 2.6cqw; }
 .cd.wide .logo b i { font-size: 1.9cqw; }
 .cd.wide .sn { right: 15%; top: 6%; font-size: 3.6cqw; }
-.cd.wide .sig { left: 30%; right: 30%; bottom: 26%; height: 11cqw; }
-.cd.wide .sig .ink { font-size: 8cqw; }
-.cd.wide .sig.dual { bottom: 30%; height: 14cqw; } .cd.wide .sig.dual .ink { font-size: 6.6cqw; } .cd.wide .sig.dual .ink.two { left: 30%; }
+.cd.wide .sig { left: 30%; right: 30%; bottom: 26%; height: 11cqw; padding: .7cqw 5cqw .6cqw 2.4cqw; }
+.cd.wide .sig.dual { bottom: 30%; height: 14cqw; }
+.cd.wide .sig.sticker::before { width: 3.4cqw; height: 3.4cqw; right: 1cqw; top: .8cqw; }
+.cd.wide .sig .ca { font-size: 1.4cqw; }
 .cd.wide .sw { width: 12cqw; height: 15cqw; top: 22%; right: 4%; }
 .cd.wide .dyn { top: 5.5%; }
 .cd.wide[class*=" ins-"] .trio { top: 19%; }
@@ -1902,11 +1897,106 @@ window.BADGE_ICONS = {"flawless":{"icon":"<path d=\"M12 24 21 11h22l9 13-20 30z\
   function shortPar(n) { return n.length <= 12 ? n : n.replace(/^Printing Plate /, "Plate ").replace(/ Refractor$/, " Ref."); }
   function footHTML(c) { return '<div class="ft"><span class="ft-l">' + esc(shortPar(parLabel(c))) + '</span><span class="ft-r"><i class="gem"></i>' + RL[c.s.rarity] + '</span><span class="ft-n">' + esc(setNo(c)) + "</span></div>"; }
   function serTxt(c) { return c.of === 1 ? "1/1" : (c.of >= 100 ? ("00" + c.ser).slice(-3) : ("0" + c.ser).slice(-2)) + "/" + c.of; }
+  // ================================================================ relics: real fabric from each brawler's outfit
+  var FITS = {"SHELLY":{"c":["#6b3fa0","#2f5d9e","#d8b25a"],"m":"denim"},"COLT":{"c":["#c8323a","#2e4f8a","#f0d39a"],"m":"denim"},"BULL":{"c":["#2b2b2e","#8a5a3a","#c0c4cc"],"m":"leather"},"BROCK":{"c":["#e8702a","#2a2a30","#f5f5f5"],"m":"cotton"},"RICO":{"c":["#3aa0e8","#e9eef4","#f2c230"],"m":"rubber"},"SPIKE":{"c":["#4fae4a","#2f7a33","#ff6fa8"],"m":"knit"},"JESSIE":{"c":["#e0582a","#2f8f8a","#f2c14e"],"m":"canvas"},"NITA":{"c":["#7a4b2a","#3a9a8a","#e8c48a"],"m":"fur"},"DYNAMIKE":{"c":["#d98a2b","#6b4a2e","#3a5a8a"],"m":"canvas"},"EL PRIMO":{"c":["#2f6ad8","#e0383e","#f6d03a"],"m":"latex"},"BO":{"c":["#b46a3a","#e8d6a8","#3a7a4a"],"m":"leather"},"POCO":{"c":["#1f1f26","#d9a63a","#e04a7a"],"m":"silk"},"8-BIT":{"c":["#6a52d8","#2a2f4a","#ff5aa8"],"m":"armor"},"EMZ":{"c":["#7a3aa8","#2a2a3a","#5fd07a"],"m":"knit"},"MAX":{"c":["#f2c21e","#2b6fe0","#f2f2f2"],"m":"jersey"},"MR. P":{"c":["#1d1d24","#f2f2f2","#d33a3a"],"m":"silk"},"SPROUT":{"c":["#4fbf5a","#e8eef2","#c8783a"],"m":"rubber"},"GALE":{"c":["#3a8ad8","#f2d03a","#e9eef4"],"m":"knit"},"SURGE":{"c":["#e0384a","#f2c21e","#7ac8f0"],"m":"armor"},"COLETTE":{"c":["#ff6fb2","#6a3aa8","#ffd0e6"],"m":"knit"},"LOU":{"c":["#ffe08a","#ff8fb2","#6fc8f0"],"m":"latex"},"BELLE":{"c":["#3f6a3a","#7a4a2a","#f2b84a"],"m":"leather"},"BUZZ":{"c":["#e0383a","#f6d23a","#1f8fd8"],"m":"rubber"},"ASH":{"c":["#7a7f87","#e07a2a","#3a3f47"],"m":"armor"},"FANG":{"c":["#f07a1e","#1f1f26","#e9e2d0"],"m":"silk"},"EVE":{"c":["#6a7af0","#3a2a8a","#7ae0c0"],"m":"silk"},"GRIFF":{"c":["#2f7a4a","#d9a63a","#e8e0c8"],"m":"knit"},"GROM":{"c":["#3a5ad8","#f2a23a","#e9e9ee"],"m":"canvas"},"BONNIE":{"c":["#ff7a2a","#2a2a30","#f2d03a"],"m":"canvas"},"OTIS":{"c":["#8a4ad8","#2fb8b0","#ff8fb2"],"m":"latex"},"GUS":{"c":["#7ab0f0","#3a3a8a","#f2f2ff"],"m":"knit"},"CHESTER":{"c":["#7a3ad8","#f2c21e","#e0383e"],"m":"silk"},"GRAY":{"c":["#2a2a30","#f2f2f2","#8a8a94"],"m":"silk"},"MANDY":{"c":["#ff5aa8","#e0383e","#fff0f6"],"m":"sequins"},"R-T":{"c":["#f2c21e","#1f1f26","#e9eef4"],"m":"armor"},"WILLOW":{"c":["#3f8a5a","#6a3aa8","#c8e07a"],"m":"canvas"},"MAISIE":{"c":["#e07a2a","#4a7a3a","#d9d9de"],"m":"canvas"},"HANK":{"c":["#2f8ad8","#f07a2a","#e9eef4"],"m":"rubber"},"CORDELIUS":{"c":["#6a3aa8","#4fbf5a","#f2e6c8"],"m":"silk"},"DOUG":{"c":["#e0503a","#f2c21e","#d98a4a"],"m":"jersey"},"PEARL":{"c":["#2fb8b0","#ff8fb2","#f2f2f2"],"m":"cotton"},"CHUCK":{"c":["#2a2a3a","#c8323a","#d9a63a"],"m":"canvas"},"MICO":{"c":["#a06ad8","#f2c21e","#6a4a2a"],"m":"fur"},"KIT":{"c":["#f2b23a","#ffffff","#5a9ad8"],"m":"fur"},"MELODIE":{"c":["#a64ad8","#ff7ab8","#7ae0f0"],"m":"sequins"},"ANGELO":{"c":["#4fbf6a","#f2d03a","#2a2a30"],"m":"silk"},"DRACO":{"c":["#c8323a","#1f1f26","#f2a23a"],"m":"leather"},"LILY":{"c":["#3a3a8a","#8a4ad8","#7ae0c0"],"m":"silk"},"BERRY":{"c":["#ff8fd0","#7ad0f0","#fff6fb"],"m":"latex"},"CLANCY":{"c":["#e0503a","#f2a23a","#ffffff"],"m":"armor"},"MOE":{"c":["#7a5a3a","#f2c21e","#3a5a8a"],"m":"canvas"},"KENJI":{"c":["#d33a3a","#f2f2f2","#1f1f26"],"m":"silk"},"SHADE":{"c":["#5a3a8a","#2a2a3a","#7ae0f0"],"m":"knit"},"MEEPLE":{"c":["#f07a2a","#3a6ad8","#f2d03a"],"m":"knit"},"LUMI":{"c":["#ff4fa8","#1f1f26","#7ae0f0"],"m":"leather"},"PIPER":{"c":["#ff8fb2","#f2f2f2","#6a3aa8"],"m":"silk"},"PENNY":{"c":["#e07a2a","#2f8a8a","#f2d03a"],"m":"canvas"},"CARL":{"c":["#e08a2a","#3a6ad8","#7a7f87"],"m":"armor"},"JACKY":{"c":["#f07a2a","#f2c21e","#3a3f47"],"m":"canvas"},"STU":{"c":["#f2a23a","#ffffff","#2f6ad8"],"m":"rubber"},"TARA":{"c":["#6a3aa8","#d9a63a","#2a2a3a"],"m":"silk"},"DARRYL":{"c":["#8a5a3a","#3a6ad8","#d9d9de"],"m":"armor"},"MORTIS":{"c":["#4a2a6a","#1f1f26","#c8323a"],"m":"silk"},"CROW":{"c":["#1f1f26","#4fbf5a","#7a7f87"],"m":"leather"},"LEON":{"c":["#4fae4a","#f07a2a","#f2f2f2"],"m":"cotton"},"SANDY":{"c":["#7a5ad8","#f2d03a","#e9e2d0"],"m":"knit"},"AMBER":{"c":["#e0383a","#f2a23a","#1f1f26"],"m":"leather"},"BEA":{"c":["#f2c21e","#1f1f26","#ffffff"],"m":"knit"},"NANI":{"c":["#e9eef4","#2fb8b0","#ff8fb2"],"m":"armor"},"BYRON":{"c":["#5a3a8a","#4fbf5a","#d9a63a"],"m":"silk"},"EDGAR":{"c":["#1f1f26","#c8323a","#7a7f87"],"m":"knit"},"RUFFS":{"c":["#3f6a3a","#d9a63a","#8a5a3a"],"m":"canvas"},"SQUEAK":{"c":["#5ac8f0","#3a6ad8","#ffffff"],"m":"latex"},"MEG":{"c":["#3a6ad8","#f07a2a","#e9eef4"],"m":"armor"},"TICK":{"c":["#3a3f47","#e0383a","#f2c21e"],"m":"armor"},"FRANK":{"c":["#4f8a4a","#4a2a6a","#7a7f87"],"m":"canvas"},"BIBI":{"c":["#ff7ab8","#2a2a30","#f2f2f2"],"m":"jersey"},"NORI":{"c":["#2f8a8a","#f2f2f2","#d33a3a"],"m":"silk"},"TRUNK":{"c":["#8a8fa0","#e07a2a","#3a3f47"],"m":"armor","guess":1},"NAJIA":{"c":["#2fb8a0","#d9a63a","#7a3a8a"],"m":"silk","guess":1},"GIGI":{"c":["#ff7ab8","#2a2a30","#f2f2f2"],"m":"sequins","guess":1},"GLOWY":{"c":["#7af0c0","#3a3a8a","#f2f2ff"],"m":"latex","guess":1},"COSMO":{"c":["#3a3a8a","#7ab0f0","#f2c21e"],"m":"latex","guess":1},"DAMIAN":{"c":["#2a2a30","#c8323a","#d9d9de"],"m":"leather","guess":1},"SIRIUS":{"c":["#2a2a5a","#7ab0f0","#e0e6f0"],"m":"silk","guess":1},"STARR NOVA":{"c":["#ff5aa8","#7a3ad8","#f2d03a"],"m":"sequins","guess":1},"PIERCE":{"c":["#3a4a6a","#d9a63a","#e9e2d0"],"m":"canvas","guess":1},"MINA":{"c":["#2fb8b0","#ff8fb2","#f2f2f2"],"m":"jersey","guess":1},"VINCE":{"c":["#3a6ad8","#f2f2f2","#e0383a"],"m":"jersey","guess":1}};
+  var FIT_CACHE = {}; try { FIT_CACHE = JSON.parse(localStorage.getItem("bp.fits") || "{}"); } catch (e) {}
+  // outfit for a brawler: the map; for brawlers not in it (or best guesses) colors sampled from the art when the CDN allows it
+  function fitOf(b, c) {
+    var nm = String((b && b.name) || "").toUpperCase(), f = FITS[nm], sampled = FIT_CACHE[nm];
+    if (sampled && (!f || f.guess)) return { c: sampled, m: (f && f.m) || "jersey" };
+    if (f) return f;
+    var H = hueOf(c)[0];
+    if (b && b.id) sampleFit(b);
+    return { c: ["hsl(" + H + " 70% 45%)", "hsl(" + (H + 180) % 360 + " 70% 45%)", "#f2f2f2"], m: "jersey" };
+  }
+  var sampling = {};
+  function sampleFit(b) {
+    var nm = String(b.name || "").toUpperCase(); if (sampling[nm]) return; sampling[nm] = 1;
+    var im = new Image(); im.crossOrigin = "anonymous";
+    im.onload = function () {
+      try {
+        var cv = document.createElement("canvas"), W = 48, Hh = 48; cv.width = W; cv.height = Hh;
+        var x = cv.getContext("2d"); x.drawImage(im, 0, 0, W, Hh);
+        var px = x.getImageData(0, Hh * .3 | 0, W, Hh * .55 | 0).data, bins = {};
+        for (var i = 0; i < px.length; i += 4) {
+          if (px[i + 3] < 200) continue;
+          var r = px[i], g = px[i + 1], bl = px[i + 2], mx = Math.max(r, g, bl), mn = Math.min(r, g, bl);
+          if (mx < 40 || (mx - mn < 18 && mx > 225)) continue;
+          var k = (r >> 5) + "," + (g >> 5) + "," + (bl >> 5); bins[k] = (bins[k] || 0) + 1;
+        }
+        var top = Object.keys(bins).sort(function (a, q) { return bins[q] - bins[a]; }).slice(0, 3).map(function (k) {
+          var p = k.split(",").map(function (v) { return (+v << 5) + 16; }); return "rgb(" + p.join(",") + ")"; });
+        if (top.length) { while (top.length < 3) top.push("#f2f2f2"); FIT_CACHE[nm] = top; try { localStorage.setItem("bp.fits", JSON.stringify(FIT_CACHE)); } catch (e) {} }
+      } catch (e) { /* CORS-tainted canvas: keep the map / default */ }
+    };
+    im.src = bImg(b);
+  }
+  // seeded random so every card's cloth is stable but different
+  function srand(seed) { var s = hash(String(seed)) || 1; return function () { s = (s * 16807) % 2147483647; return (s - 1) / 2147483646; }; }
+  // material texture as SVG pattern(s) over the outfit color; returns {defs, over}
+  function material(m, id, col, R) {
+    var d = "", o = "";
+    function pat(w, h, body, extra) { d += '<pattern id="' + id + '" width="' + w + '" height="' + h + '" patternUnits="userSpaceOnUse"' + (extra || "") + ">" + body + "</pattern>"; o += '<rect width="100" height="124" fill="url(#' + id + ')"/>'; }
+    if (m === "denim") { pat(3, 3, '<path d="M0 3L3 0" stroke="rgba(255,255,255,.22)" stroke-width=".7"/><path d="M-1 1L1 -1M2 4L4 2" stroke="rgba(0,0,0,.25)" stroke-width=".6"/>');
+      for (var i = 0; i < 40; i++) o += '<rect x="' + (R() * 100).toFixed(1) + '" y="' + (R() * 124).toFixed(1) + '" width="' + (2 + R() * 6).toFixed(1) + '" height=".5" fill="rgba(255,255,255,' + (.08 + R() * .12).toFixed(2) + ')"/>'; }
+    else if (m === "leather") { pat(5, 5, '<circle cx="1.5" cy="1.5" r="1.3" fill="rgba(0,0,0,.22)"/><circle cx="1.2" cy="1.1" r=".6" fill="rgba(255,255,255,.14)"/><circle cx="4" cy="3.8" r="1" fill="rgba(0,0,0,.18)"/><circle cx="3.8" cy="3.5" r=".4" fill="rgba(255,255,255,.1)"/>');
+      d += '<radialGradient id="' + id + 'sh" cx=".3" cy=".25" r=".7"><stop offset="0" stop-color="#fff" stop-opacity=".32"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>';
+      o += '<rect width="100" height="124" fill="url(#' + id + 'sh)"/>'; }
+    else if (m === "jersey" || m === "mesh") { pat(m === "mesh" ? 4 : 3, m === "mesh" ? 4 : 3, '<circle cx="1.5" cy="1.5" r="' + (m === "mesh" ? 1.2 : .8) + '" fill="rgba(0,0,0,.35)"/><circle cx="1.3" cy="1.2" r=".35" fill="rgba(255,255,255,.15)"/>'); }
+    else if (m === "cotton") { pat(2, 2, '<path d="M0 1H2" stroke="rgba(255,255,255,.12)" stroke-width=".6"/><path d="M1 0V2" stroke="rgba(0,0,0,.12)" stroke-width=".5"/>'); }
+    else if (m === "knit") { pat(4, 4, '<path d="M0 0L2 3L4 0" fill="none" stroke="rgba(0,0,0,.28)" stroke-width=".8"/><path d="M0 .8L2 3.6L4 .8" fill="none" stroke="rgba(255,255,255,.18)" stroke-width=".5"/>'); }
+    else if (m === "canvas") { pat(3, 3, '<rect width="3" height="1.4" fill="rgba(255,255,255,.12)"/><rect y="1.5" width="1.4" height="1.5" fill="rgba(0,0,0,.14)"/><rect x="1.5" y="1.5" width="1.5" height="1.5" fill="rgba(255,255,255,.06)"/>'); }
+    else if (m === "armor") { pat(100, 1.2, '<rect width="100" height=".4" fill="rgba(255,255,255,.18)"/><rect y=".6" width="100" height=".3" fill="rgba(0,0,0,.18)"/>');
+      o += '<path d="M0 62H100" stroke="rgba(0,0,0,.45)" stroke-width="1.6"/><path d="M0 63.4H100" stroke="rgba(255,255,255,.3)" stroke-width=".8"/>';
+      [[10, 10], [90, 10], [10, 52], [90, 52], [10, 74], [90, 74], [10, 114], [90, 114]].forEach(function (p) { o += '<circle cx="' + p[0] + '" cy="' + p[1] + '" r="2.6" fill="rgba(0,0,0,.35)"/><circle cx="' + p[0] + '" cy="' + p[1] + '" r="2.1" fill="#d9dee5"/><circle cx="' + (p[0] - .6) + '" cy="' + (p[1] - .7) + '" r=".8" fill="#fff"/>'; }); }
+    else if (m === "fur") {   // dense soft tufts that all lean the same way, darker roots + lighter tips
+      d += '<filter id="' + id + 'b"><feGaussianBlur stdDeviation=".35"/></filter>';
+      var fz = '<g filter="url(#' + id + 'b)">';
+      for (var j = 0; j < 700; j++) { var x = R() * 104 - 2, y = R() * 128 - 2, a = 1.15 + (R() - .5) * .5, L = 1.6 + R() * 2.4, lt = R() > .45;
+        fz += '<path d="M' + x.toFixed(1) + " " + y.toFixed(1) + "l" + (Math.cos(a) * L).toFixed(1) + " " + (Math.sin(a) * L).toFixed(1) + '" stroke="rgba(' + (lt ? "255,255,255," + (.1 + R() * .14).toFixed(2) : "0,0,0," + (.12 + R() * .16).toFixed(2)) + ')" stroke-width="' + (.5 + R() * .5).toFixed(2) + '" stroke-linecap="round"/>'; }
+      o += fz + "</g>"; }
+    else if (m === "sequins") { d += '<radialGradient id="' + id + 'q" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#fff" stop-opacity=".85"/><stop offset=".4" stop-color="#fff" stop-opacity=".15"/><stop offset="1" stop-color="#000" stop-opacity=".3"/></radialGradient>';
+      pat(6, 5.2, '<circle cx="3" cy="2.6" r="2.7" fill="url(#' + id + 'q)" stroke="rgba(0,0,0,.25)" stroke-width=".3"/><circle cx="0" cy="0" r="2.7" fill="url(#' + id + 'q)" stroke="rgba(0,0,0,.25)" stroke-width=".3"/><circle cx="6" cy="0" r="2.7" fill="url(#' + id + 'q)"/><circle cx="0" cy="5.2" r="2.7" fill="url(#' + id + 'q)"/><circle cx="6" cy="5.2" r="2.7" fill="url(#' + id + 'q)"/>'); }
+    else if (m === "latex" || m === "rubber") { o += '<path d="M-10 40C20 20 60 70 110 30L110 46C60 86 20 36 -10 56Z" fill="rgba(255,255,255,' + (m === "latex" ? .38 : .2) + ')"/><path d="M-10 92C30 80 70 110 110 90" stroke="rgba(255,255,255,.18)" stroke-width="3" fill="none"/>'; }
+    else if (m === "silk") { o += '<path d="M-10 20C30 40 60 0 110 25L110 40C60 15 30 55 -10 35Z" fill="rgba(255,255,255,.22)"/><path d="M-10 80C30 100 60 60 110 85L110 95C60 70 30 110 -10 90Z" fill="rgba(255,255,255,.14)"/>'; }
+    return { defs: d, over: o };
+  }
+  // one swatch: kind relic = single outfit color; prime/patch = 2-3 outfit colors meeting at stitched seams + a number fragment
+  function fabricSVG(fit, kind, seed) {
+    var R = srand(seed), id = "f" + hash(String(seed)).toString(36), c = fit.c, m = fit.m, h = "", stitch = m === "denim" ? "#e8a23a" : "rgba(255,255,255,.75)";
+    var mt = material(m, id + "m", c, R);
+    h += '<svg class="fab" viewBox="0 0 100 124" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg"><defs>' + mt.defs +
+      '<linearGradient id="' + id + 'fold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".22"/><stop offset=".45" stop-color="#fff" stop-opacity="0"/><stop offset=".7" stop-color="#000" stop-opacity=".12"/><stop offset="1" stop-color="#000" stop-opacity=".35"/></linearGradient></defs>';
+    if (kind === "relic") {
+      h += '<rect width="100" height="124" fill="' + c[0] + '"/>';
+    } else {
+      var a = 30 + R() * 25, b = a + 30 + R() * 20;
+      h += '<rect width="100" height="124" fill="' + c[0] + '"/><path d="M0 ' + a + ' L100 ' + (a - 18) + ' L100 ' + (b - 18) + ' L0 ' + b + 'Z" fill="' + c[1] + '"/><path d="M0 ' + (b + 8) + ' L100 ' + (b - 10) + ' L100 124 L0 124Z" fill="' + c[2] + '"/>' +
+        '<text x="' + (55 + R() * 20).toFixed(0) + '" y="' + (112 + R() * 30).toFixed(0) + '" font-family="Anton, Impact, sans-serif" font-size="78" fill="none" stroke="' + (c[2] === "#ffffff" || c[2] === "#f2f2f2" ? c[0] : "#fff") + '" stroke-width="5" opacity=".9">' + (1 + Math.floor(R() * 98)) + "</text>";
+      [[a, a - 18], [b, b - 18], [b + 8, b - 10]].forEach(function (s) { h += '<path d="M0 ' + (s[0] - 2.2) + " L100 " + (s[1] - 2.2) + '" stroke="' + stitch + '" stroke-width=".9" stroke-dasharray="3 2"/><path d="M0 ' + (s[0] + 2.2) + " L100 " + (s[1] + 2.2) + '" stroke="' + stitch + '" stroke-width=".9" stroke-dasharray="3 2"/><path d="M0 ' + s[0] + " L100 " + s[1] + '" stroke="rgba(0,0,0,.35)" stroke-width="1"/>'; });
+    }
+    h += mt.over;
+    if (m === "denim") h += '<path d="M4 4H96V120H4Z" fill="none" stroke="#e8a23a" stroke-width=".9" stroke-dasharray="3 2"/>';
+    h += '<rect width="100" height="124" fill="url(#' + id + 'fold)"/></svg>';
+    return h;
+  }
+  // brawlers whose outfit the swatch comes from (duo cards get one window per brawler)
+  function relicBrawlers(c) {
+    var d = c.s.d;
+    if (c.s.type === "duo") return [d.b1, d.b2];
+    if (c.s.type === "team") return [(d.players && d.players[0] || {}).brawler];
+    return [subjectOf(c)];
+  }
   function hitsHTML(c) {
     var h = "", hit = c.hit; if (!hit) return "";
-    if (hit === "relic" || hit === "patchauto" || hit === "prime") h += '<div class="sw' + (hit === "relic" ? "" : hit === "prime" ? " prime" : " patch") + '"><i></i><b>' + (hit === "relic" ? "MATCH-WORN" : hit === "prime" ? "PRIME PATCH" : "PATCH") + "</b></div>";
-    if (hit === "auto" || hit === "patchauto") h += '<div class="sig ' + (hit === "auto" ? "sticker" : "oncard") + '"><div class="ink">' + esc(sigName(c)) + '</div><div class="ca">CERTIFIED AUTOGRAPH</div></div>';
-    if (hit === "dualauto") { var p = POOL.players || []; h += '<div class="sig sticker dual"><div class="ink">' + esc((p[0] || {}).name || "") + '</div><div class="ink two">' + esc((p[1] || {}).name || "") + '</div><div class="ca">DUAL CERTIFIED AUTOGRAPHS</div></div>'; }
+    if (hit === "relic" || hit === "patchauto" || hit === "prime") {
+      var kind = hit === "relic" ? "relic" : "prime", bs = relicBrawlers(c);
+      h += '<div class="sw k-' + (hit === "patchauto" ? "patch" : kind) + (bs.length > 1 ? " two" : "") + '"><div class="wins">' + bs.map(function (b, i) {
+        return '<div class="win">' + fabricSVG(fitOf(b, c), kind, c.id + ":" + i + ":" + (b && b.name)) + "</div>"; }).join("") + "</div><b>" +
+        (hit === "relic" ? "MATCH-WORN" : hit === "prime" ? "PRIME PATCH" : "PATCH") + "</b></div>";
+    }
+    if (hit === "auto" || hit === "patchauto") h += '<div class="sig ' + (hit === "auto" ? "sticker" : "oncard") + '"><div class="line"><span class="ink">' + esc(sigName(c)) + '</span></div><div class="ca">CERTIFIED AUTOGRAPH</div></div>';
+    if (hit === "dualauto") { var p = POOL.players || []; h += '<div class="sig sticker dual"><div class="line"><span class="ink">' + esc((p[0] || {}).name || "") + '</span></div><div class="line"><span class="ink two">' + esc((p[1] || {}).name || "") + '</span></div><div class="ca">DUAL CERTIFIED AUTOGRAPHS</div></div>'; }
     return h;
   }
   function recVal(d) { var v = d.value; if (v == null) return "–"; if (/fast/.test(d.record)) return v + "s"; if (v >= 1000) return kf(Math.round(v)); return String(Math.round(v * 10) / 10); }
@@ -2653,7 +2743,21 @@ window.BADGE_ICONS = {"flawless":{"icon":"<path d=\"M12 24 21 11h22l9 13-20 30z\
   // ================================================================ events
   // animations (foil sweeps, holo, flames…) only run on cards that are on screen
   var visIO = "IntersectionObserver" in window ? new IntersectionObserver(function (es) { es.forEach(function (en) { en.target.classList.toggle("vis", en.isIntersecting); }); }, { rootMargin: "120px" }) : null;
-  function watchCards(root) { (root || document).querySelectorAll(".cd:not([data-io])").forEach(function (el) { el.setAttribute("data-io", ""); if (visIO) visIO.observe(el); else el.classList.add("vis"); }); }
+  var inkCv = null;
+  // signature sizing: width of the name in the script font at 100px -> font-size (in cqw) that fills the signing line with even padding
+  function fitInk(el) {
+    var sig = el.closest(".sig"), cd = el.closest(".cd"); if (!sig || !cd) return;
+    inkCv = inkCv || document.createElement("canvas"); var x = inkCv.getContext("2d");
+    x.font = '100px "Mrs Saint Delafield", "Brush Script MT", cursive';
+    var w = Math.max(.6, x.measureText(el.textContent || " ").width / 100);   // name width in em
+    var wide = cd.classList.contains("wide"), dual = sig.classList.contains("dual"), on = sig.classList.contains("oncard");
+    // signing-line box in cqw (matches the .sig/.line layout in CSS), minus even padding
+    var av = wide ? (dual ? [29, 4.2] : [29, 5.6]) : on ? [66, 11] : dual ? [58, 6.8] : [58, 9.2];
+    el.style.fontSize = Math.min(av[1], av[0] / w).toFixed(2) + "cqw";
+  }
+  function fitInks(root) { (root || document).querySelectorAll(".sig .ink").forEach(fitInk); }
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { fitInks(); });
+  function watchCards(root) { (root || document).querySelectorAll(".cd:not([data-io])").forEach(function (el) { el.setAttribute("data-io", ""); if (visIO) visIO.observe(el); else el.classList.add("vis"); fitInks(el); }); }
   if ("MutationObserver" in window) new MutationObserver(function () { watchCards(); }).observe(document.documentElement, { childList: true, subtree: true });
   document.addEventListener("pointermove", function (e) {
     var el = e.target.closest && e.target.closest(".cd, .slab");

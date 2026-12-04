@@ -2219,6 +2219,7 @@ window.BADGE_ICONS = {"flawless":{"icon":"<path d=\"M12 24 21 11h22l9 13-20 30z\
       var bt = c.of === 1 ? ["ONE OF ONE", parInfo(c.par).name] : c.hit === "patchauto" ? ["PATCH AUTO!", "Certified autograph + patch"] : c.hit === "dualauto" ? ["DUAL AUTO!", "Both signatures"] : c.hit === "auto" ? ["AUTOGRAPH!", "Certified"] :
         c.hit === "prime" ? ["PRIME PATCH", "Multi-color patch"] : c.hit === "relic" ? ["RELIC HIT", "Match-worn material"] : c.ins === "laser" ? ["LASER SHOW", "Case hit"] : c.ser ? ["NUMBERED " + c.ser + "/" + c.of, parInfo(c.par).name] : c.ins ? [INS[c.ins].name, "Insert"] :
         c.s.rarity === "mythic" ? ["MYTHIC", RL.mythic] : c.s.rarity === "legendary" ? ["LEGENDARY", ""] : null;
+      cur.flipOk = performance.now() + 400;
       if (bt) { stage.insertAdjacentHTML("beforeend", (reduce ? "" : '<div class="lightrays" style="--bc:' + color + '"></div>') + '<div class="banner" style="--bc:' + color + '">' + esc(bt[0]) + "<small>" + esc(bt[1]) + "</small></div>"); }
       if (c.gr) gradeIt(c); else showResult(c);
     }
@@ -2681,6 +2682,14 @@ window.BADGE_ICONS = {"flawless":{"icon":"<path d=\"M12 24 21 11h22l9 13-20 30z\
       if (act === "unequip") return unequip();
       if (act === "sellz") { var cc = cardById(a.dataset.id); return confirmBox("Sell " + cardName(cc) + "?", "It goes back to the house for its value. This can't be undone.", "Sell for " + cr(cc.v), function () { sellCard(cc.id).then(renderTab, function (er) { toast(er.message, true); }); }); }
       if (act === "mute") { muted = !muted; try { localStorage.setItem(LS_MUTE, muted ? "1" : ""); } catch (x) {} a.textContent = muted ? "🔇" : "🔊"; return; }
+      return;
+    }
+    // tap a card in the zoom view, or a revealed card in the rip screen, to flip it
+    var fz = t.closest(".zoom .cd, .zoom .slab, .ripzone .inside .cd, .ripzone .inside .slab");
+    if (fz) {
+      var fc = fz.classList.contains("slab") ? $(".cd", fz) : fz;
+      var inRip = !!fz.closest(".ripzone");
+      if (fc && (!inRip || (cur && cur.revealed && cur.flipOk && performance.now() > cur.flipOk))) { flipTo(fc, !fc.classList.contains("flipped")); sfx("flip"); }
       return;
     }
     if (!ov.hidden && ov.contains(t)) { if (t === ov) closeOv(); return; }

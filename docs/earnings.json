@@ -1,39 +1,9 @@
 {
- "updated": "2026-12-03T23:13:07Z",
- "wins": 82,
- "crowns": 82.0,
+ "updated": "2026-12-04T01:18:05Z",
+ "wins": 87,
+ "crowns": 87.0,
  "multiplier": 1.0,
  "recent": [
-  {
-   "time": "2026-12-01T00:20:44Z",
-   "map": "Hideout",
-   "mode": "bounty",
-   "crowns": 1.0
-  },
-  {
-   "time": "2026-12-01T00:34:41Z",
-   "map": "Layer Cake",
-   "mode": "bounty",
-   "crowns": 1.0
-  },
-  {
-   "time": "2026-12-01T20:26:56Z",
-   "map": "Shooting Star",
-   "mode": "bounty",
-   "crowns": 1.0
-  },
-  {
-   "time": "2026-12-01T20:32:45Z",
-   "map": "Gem Fort",
-   "mode": "gemGrab",
-   "crowns": 1.0
-  },
-  {
-   "time": "2026-12-01T20:36:18Z",
-   "map": "Parallel Plays",
-   "mode": "hotZone",
-   "crowns": 1.0
-  },
   {
    "time": "2026-12-01T20:39:59Z",
    "map": "Hideout",
@@ -153,7 +123,37 @@
    "map": "Shooting Star",
    "mode": "bounty",
    "crowns": 1.0
+  },
+  {
+   "time": "2026-12-04T00:10:50Z",
+   "map": "New Horizons",
+   "mode": "knockout",
+   "crowns": 1.0
+  },
+  {
+   "time": "2026-12-04T00:13:17Z",
+   "map": "Kaboom Canyon",
+   "mode": "heist",
+   "crowns": 1.0
+  },
+  {
+   "time": "2026-12-04T00:16:28Z",
+   "map": "Pinball Dreams",
+   "mode": "brawlBall",
+   "crowns": 1.0
+  },
+  {
+   "time": "2026-12-04T00:28:38Z",
+   "map": "Parallel Plays",
+   "mode": "hotZone",
+   "crowns": 1.0
+  },
+  {
+   "time": "2026-12-04T00:31:41Z",
+   "map": "Parallel Plays",
+   "mode": "hotZone",
+   "crowns": 1.0
   }
  ],
- "games": 195
+ "games": 203
 }

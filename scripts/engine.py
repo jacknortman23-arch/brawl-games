@@ -568,6 +568,8 @@ def main():
 
     games = battles.get("games", [])
     pool = build_pool(games, stats)
+    for k in [k for k, t in pool.items() if t["type"] in (cfg.get("disabledCardTypes") or [])]:
+        del pool[k]   # card types switched off in config.json (e.g. map cards)
     add_rookies(pool, stats)
     number_cards(pool, state)
 

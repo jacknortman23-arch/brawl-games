@@ -4,6 +4,9 @@
     "battles": "https://raw.githubusercontent.com/yawoozee/brawl-ranked2/main/docs/battles.json",
     "stats": "https://raw.githubusercontent.com/yawoozee/brawl-ranked2/main/docs/stats.json"
   },
+  "disabledCardTypes": [
+    "map"
+  ],
   "packsFrom": null,
   "_packsFromHelp": "ISO time like \"2026-12-03T00:00:00Z\". Wins before this earn no Crowns. null = every tracked win counts.",
   "economy": {
@@ -935,7 +938,6 @@
       "perf": 26,
       "team": 10,
       "brawler": 14,
-      "map": 9,
       "badge": 9,
       "player": 12,
       "rival": 10,

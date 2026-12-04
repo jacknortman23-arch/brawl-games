@@ -1251,7 +1251,7 @@ window.BADGE_ICONS = {"flawless":{"icon":"<path d=\"M12 24 21 11h22l9 13-20 30z\
   // ================================================================ basics
   var RAR = ["common", "rare", "epic", "legendary", "mythic"];
   var RL = { common: "Common", rare: "Rare", epic: "Epic", legendary: "Legendary", mythic: "Mythic" };
-  var TYPES = { perf: "Performance", team: "Team", brawler: "Brawler", map: "Map", badge: "Badge", player: "Player", rival: "Rival", nemesis: "Nemesis", duo: "Duo Combo", record: "Record Book", mode: "Mode" };
+  var TYPES = { perf: "Performance", team: "Team", brawler: "Brawler", badge: "Badge", player: "Player", rival: "Rival", nemesis: "Nemesis", duo: "Duo Combo", record: "Record Book", mode: "Mode" };
   var TYPE_W = { perf: 26, team: 10, brawler: 14, map: 9, badge: 9, player: 12, rival: 10, nemesis: 7, duo: 7, record: 6, mode: 4 };
   var MODES = { bounty: "Bounty", brawlBall: "Brawl Ball", gemGrab: "Gem Grab", heist: "Heist", hotZone: "Hot Zone", knockout: "Knockout" };
   // Inserts: none right now. Add entries as  id: { name, code, w, el(t, good) }  and give each a style block in the card CSS.
@@ -2287,7 +2287,7 @@ window.BADGE_ICONS = {"flawless":{"icon":"<path d=\"M12 24 21 11h22l9 13-20 30z\
       var bk = ofType("brawler", function (t, k) { return k.indexOf("brawler:" + p.tag + ":") === 0; });
       if (bk.length) out.push({ id: "br-" + p.tag, name: p.name + "'s Brawlers", desc: "A card of every brawler " + p.name + " has played ranked.", members: bk.map(km), match: function (c, m) { return c.k === m.id; } });
     });
-    out.push({ id: "maps", name: "Map Atlas", desc: "Every map the duo has played.", members: ofType("map").map(km), match: function (c, m) { return c.k === m.id; } });
+    // (map cards are switched off: no Map Atlas set)
     out.push({ id: "modes", name: "Game Modes", desc: "One card for each mode.", members: ofType("mode").map(km), match: function (c, m) { return c.k === m.id; } });
     out.push({ id: "duos", name: "Duo Combos", desc: "Every brawler pair the duo has run.", members: ofType("duo").map(km), match: function (c, m) { return c.k === m.id; } });
     out.push({ id: "records", name: "The Record Book", desc: "Top 3 of every single-game record.", members: ofType("record").map(km), match: function (c, m) { return c.k === m.id; } });

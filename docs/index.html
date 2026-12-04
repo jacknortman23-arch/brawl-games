@@ -611,6 +611,37 @@ img.broken { display: none; }
 .ut-hit { position: absolute; width: 5cqw; aspect-ratio: 1; translate: -50% -50%; border-radius: 50%; background: radial-gradient(circle, #fff 0 12%, rgba(140,245,255,.8) 24%, transparent 60%); }
 @media (prefers-reduced-motion: reduce) { .ut-rip { animation: none; } .ut-rip.r1 { opacity: .35; transform: scale(.75); } }
 
+/* ---------- supernova: SUPERNOVA (case hit) - a star exploding behind the brawler ----------
+   Everything sits in the background layer, behind the brawler and every info plate. */
+.cd.ins-supernova { --bg: radial-gradient(90% 70% at 50% 38%, #1a1238, #0c0a22 50%, #04030d 85%, #020108); --bg-tex-show: none; --bg-dots-show: none; --rays-show: none; --halo-op: 0; --map-op: 0;
+  --frame: linear-gradient(135deg, #fff6d6, #8a6a2a 18%, #ffe7a0 36%, #2a1e52 54%, #c9b6ff 72%, #6a52b0 88%, #fff6d6); --nb: linear-gradient(90deg, #0c0824, #2a1a5a 60%, #140c36);
+  --accent: #ffd86a; --rim: #fff2c8;
+  --art-filter: drop-shadow(0 0 .3cqw #fff8e0) drop-shadow(0 0 1.6cqw rgba(255,220,140,.55)) drop-shadow(0 2cqw 2cqw rgba(0,0,0,.6));
+  --it-font: var(--anton); --it-size: 12cqw; --it-ls: .1em; --it-b-ink: #ffffff;
+  --it-shadow: 0 0 .5cqw #fff, 0 0 1.6cqw rgba(255,214,110,.95), 0 0 3.6cqw rgba(255,190,60,.7), 0 .4cqw .6cqw rgba(0,0,0,.6); }
+.cd.ins-supernova.has-relic:not(.wide) { --it-pad: 0 24cqw 0 2cqw; --it-size: 9.4cqw; }   /* relic window sits top-right */
+.cd.wide.ins-supernova { --it-top: 2.6%; --it-size: 4.6cqw; --it-pad: 0; }                    /* safety only: team cards can't get it */
+.cd.wide.ins-supernova .trio { top: 23%; }
+.sn-stars { position: absolute; inset: 0; z-index: 1; pointer-events: none;
+  background: radial-gradient(circle, #fff 0 .14cqw, transparent .3cqw) 0 0/6.1cqw 7.3cqw, radial-gradient(circle, rgba(200,210,255,.85) 0 .1cqw, transparent .24cqw) 2.3cqw 3.1cqw/4.3cqw 5.9cqw,
+    radial-gradient(circle, rgba(255,230,180,.8) 0 .18cqw, transparent .34cqw) 4cqw 1cqw/11.7cqw 9.1cqw; }
+.sn-nebula { position: absolute; inset: -10%; z-index: 1; pointer-events: none; opacity: .7;
+  background: radial-gradient(40% 30% at 22% 30%, rgba(140,70,255,.45), transparent), radial-gradient(45% 32% at 80% 58%, rgba(60,110,255,.4), transparent),
+    radial-gradient(35% 26% at 30% 78%, rgba(200,80,220,.3), transparent); }
+/* the blast sits low behind the brawler's shoulders, never over the face */
+.sn-core { position: absolute; left: 50%; top: 52%; width: 70cqw; aspect-ratio: 1; translate: -50% -50%; z-index: 1; border-radius: 50%; pointer-events: none;
+  background: radial-gradient(circle, #ffffff 0 9%, #fff4cc 16%, rgba(255,214,110,.85) 26%, rgba(255,170,60,.35) 42%, transparent 64%); }
+.sn-rays { position: absolute; left: 50%; top: 52%; width: 130cqw; aspect-ratio: 1; translate: -50% -50%; z-index: 1; pointer-events: none; opacity: .55;
+  background: repeating-conic-gradient(from 4deg, rgba(255,236,180,.55) 0 1.2deg, transparent 1.2deg 11deg);
+  -webkit-mask: radial-gradient(circle, #000 6%, transparent 55%); mask: radial-gradient(circle, #000 6%, transparent 55%); }
+.sn-wave { position: absolute; left: 50%; top: 52%; width: 120cqw; aspect-ratio: 1; translate: -50% -50%; z-index: 1; border-radius: 50%; pointer-events: none; opacity: 0;
+  animation: sn-expand 6s ease-out infinite; }
+.sn-wave.w1 { background: radial-gradient(circle, transparent 0 60%, rgba(170,110,255,.7) 66%, transparent 72%); }
+.sn-wave.w2 { background: radial-gradient(circle, transparent 0 60%, rgba(90,150,255,.65) 66%, transparent 72%); animation-delay: -2s; }
+.sn-wave.w3 { background: radial-gradient(circle, transparent 0 62%, rgba(255,220,150,.5) 66%, transparent 70%); animation-delay: -4s; }
+@keyframes sn-expand { 0% { transform: scale(.15); opacity: .95; } 80% { opacity: .2; } 100% { transform: scale(1); opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .sn-wave { animation: none; } .sn-wave.w1 { opacity: .5; transform: scale(.55); } .sn-wave.w2 { opacity: .35; transform: scale(.8); } }
+
 /* ---------- 6. card types ---------- */
 .cd.t-badge { --bg: radial-gradient(70% 55% at 50% 42%, hsl(var(--H) 60% 38%), hsl(var(--H) 70% 16%) 60%, #05050a); }
 .cd.t-nemesis {
@@ -1160,9 +1191,11 @@ window.BADGE_ICONS = {"flawless":{"icon":"<path d=\"M12 24 21 11h22l9 13-20 30z\
   // Inserts: el() = which cards it can land on; cs = case hit (rarer, worth more); rule = shown in the Odds tab.
   var INS = {
     untouchable: { name: "Untouchable", code: "UT", w: 1, cs: 1, rule: "wins with 0 deaths and 4+ kills",
-      el: function (t) { return t.type === "perf" && !!t.d && t.d.result === "victory" && t.d.deaths === 0 && (t.d.kills || 0) >= 4; } }
+      el: function (t) { return t.type === "perf" && !!t.d && t.d.result === "victory" && t.d.deaths === 0 && (t.d.kills || 0) >= 4; } },
+    supernova: { name: "Supernova", code: "SN", w: 1, cs: 1, rule: "S-grade games",
+      el: function (t) { return t.type === "perf" && !!t.d && t.d.grade === "S"; } }
   };
-  var TITLED = { untouchable: 1 };
+  var TITLED = { untouchable: 1, supernova: 1 };
   var CDN = "https://cdn.brawlify.com/";
   var LS_TOKEN = "bp.token", LS_NAME = "bp.name", LS_MUTE = "bp.mute", LS_LOCAL = "bp.localLedger";
   var EMPTY = { v: 1, spent: 0, sold: 0, bonus: 0, cards: [], serials: {}, equip: [], daily: {}, log: [], sets: {} };
@@ -1489,6 +1522,10 @@ window.BADGE_ICONS = {"flawless":{"icon":"<path d=\"M12 24 21 11h22l9 13-20 30z\
     }
   }
   var INSDECO = {
+    // Supernova: a star blowing up behind the brawler, purple/blue shockwave rings, scattered tiny stars
+    supernova: function () {
+      return '<div class="sn-stars"></div><div class="sn-nebula"></div><div class="sn-wave w1"></div><div class="sn-wave w2"></div><div class="sn-wave w3"></div>' +
+        '<div class="sn-core"></div><div class="sn-rays"></div>'; },
     // Untouchable: hexagon force-field bubble behind the brawler, frozen shots bouncing off it, ripples running across
     untouchable: function (c) {
       var id = "uth" + String(c.id).replace(/[^a-z0-9]/gi, ""), shots = [[200, 1], [228, 0], [252, 1], [292, 0], [318, 1], [338, 0], [160, 0], [20, 1], [-8, 0], [130, 1]].map(function (a, i) {
@@ -1500,6 +1537,7 @@ window.BADGE_ICONS = {"flawless":{"icon":"<path d=\"M12 24 21 11h22l9 13-20 30z\
         '<circle cx="50" cy="50" r="49.5" fill="url(#' + id + ')"/></svg><i class="ut-rip r1"></i><i class="ut-rip r2"></i><i class="ut-rip r3"></i>' + shots + "</div>"; }
   };
   var INSTITLE = {
+    supernova: function () { return '<div class="it it-supernova"><b>SUPERNOVA</b></div>'; },
     untouchable: function () { return '<div class="it it-untouchable"><b>UNTOUCHABLE</b></div>'; }
   };
   function frontHTML(c) {

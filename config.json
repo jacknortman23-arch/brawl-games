@@ -8,6 +8,8 @@
     "map"
   ],
   "packsFrom": null,
+  "bonusCrowns": 57.13,
+  "_bonusCrownsHelp": "Extra Crowns added on top of win earnings (one-off top-ups)",
   "_packsFromHelp": "ISO time like \"2026-12-03T00:00:00Z\". Wins before this earn no Crowns. null = every tracked win counts.",
   "economy": {
     "_help": "Every win pays 1 Crown x the equipped card's boost. Each pack costs Crowns and holds ONE card. The site tunes each pack's odds so the average card is worth `targetReturn` Crowns per Crown spent (1.1 = packs pay back 10% more than they cost on average).",

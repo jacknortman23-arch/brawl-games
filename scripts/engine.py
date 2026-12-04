@@ -581,6 +581,7 @@ def main():
                 names[p["tag"]] = p.get("name")
 
     n_wins, crowns, mult, recent = crowns_from_wins(games, ledger, cfg.get("packsFrom"))
+    crowns = round(crowns + float(cfg.get("bonusCrowns") or 0), 2)   # one-off top-ups (config.json bonusCrowns)
     pool_doc = {
         "updated": now,
         "repo": os.environ.get("GITHUB_REPOSITORY") or cfg.get("repo"),

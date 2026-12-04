@@ -583,7 +583,7 @@
           "rare": 17,
           "epic": 3
         },
-        "insert": 0.05,
+        "insert": 0,
         "graded": 0.01,
         "par": {
           "refractor": 0.035,
@@ -626,7 +626,7 @@
           "epic": 9,
           "legendary": 1
         },
-        "insert": 0.07,
+        "insert": 0,
         "graded": 0.015,
         "par": {
           "refractor": 0.05,
@@ -669,7 +669,7 @@
           "epic": 20,
           "legendary": 5
         },
-        "insert": 0.12,
+        "insert": 0,
         "graded": 0.03,
         "par": {
           "refractor": 0.075,
@@ -713,7 +713,7 @@
           "legendary": 9,
           "mythic": 1
         },
-        "insert": 0.18,
+        "insert": 0,
         "graded": 0.06,
         "par": {
           "refractor": 0.1,
@@ -756,7 +756,7 @@
           "legendary": 21,
           "mythic": 4
         },
-        "insert": 0.25,
+        "insert": 0,
         "graded": 0.1,
         "par": {
           "refractor": 0.13,
@@ -798,7 +798,7 @@
           "legendary": 45,
           "mythic": 10
         },
-        "insert": 0.35,
+        "insert": 0,
         "graded": 0.18,
         "par": {
           "refractor": 0.16,
@@ -922,21 +922,7 @@
       ]
     },
     "insertSpecial": {
-      "_help": "Value multiplier per insert (others use insertMult). Case hits are worth more and rarer.",
-      "laser": 5,
-      "crowned": 4,
-      "glasswork": 3,
-      "kaleidoscope": 3,
-      "burst": 2.6,
-      "inferno": 2.4,
-      "thunder": 2.4,
-      "freeze": 2.4,
-      "clutch": 2.2,
-      "headliner": 2.2,
-      "manga": 2,
-      "noir": 2,
-      "blueprint": 2,
-      "atlas": 2
+      "_help": "Value multiplier per insert (others use insertMult). Case hits are worth more and rarer."
     },
     "laserChance": 0.1,
     "typeWeights": {

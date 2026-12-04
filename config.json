@@ -7,21 +7,20 @@
   "disabledCardTypes": [
     "map"
   ],
-  "packsFrom": "2026-12-04T04:49:10Z",
   "bonusCrowns": 0,
   "_bonusCrownsHelp": "Extra Crowns added on top of win earnings (one-off top-ups)",
   "_packsFromHelp": "ISO time like \"2026-12-03T00:00:00Z\". Wins before this earn no Crowns. null = every tracked win counts.",
   "economy": {
     "_help": "Every win pays 1 Crown x the equipped card's boost. Each pack costs Crowns and holds ONE card. The site tunes each pack's odds so the average card is worth `targetReturn` Crowns per Crown spent (1.1 = packs pay back 10% more than they cost on average).",
     "targetReturn": 1.1,
-    "autoBalance": false,
+    "autoBalance": true,
     "_autoBalanceHelp": "false = packs use the listed odds exactly; true = odds are scaled so each pack averages targetReturn Crowns per Crown",
     "rarityValue": {
-      "common": 0.3,
-      "rare": 1,
-      "epic": 3,
-      "legendary": 9,
-      "mythic": 30
+      "common": 0.06,
+      "rare": 0.2,
+      "epic": 0.6,
+      "legendary": 1.8,
+      "mythic": 6.0
     },
     "closeBonus": 0.8,
     "rcMult": 1.3,
@@ -574,16 +573,17 @@
         "mult": 0.7
       }
     ],
-    "gradeCost": 20,
+    "gradeCost": 4,
     "_gradeCostHelp": "Crowns it costs to send any ungraded card to Crown Grading (random grade from 'grades')",
     "boost": {
-      "_help": "Equipped card boost = 1 + perDoubling x log2(value), between 1 and max.",
+      "_help": "Equipped card boost = 1 + perDoubling x log2(value / valueUnit), between 1 and max.",
       "perDoubling": 0.12,
-      "max": 3
+      "max": 3,
+      "valueUnit": 0.2
     },
     "tiers": [
       {
-        "price": 1,
+        "price": 0.2,
         "id": "value",
         "name": "Value",
         "tag": "1 card · base heavy",
@@ -625,7 +625,7 @@
         }
       },
       {
-        "price": 2,
+        "price": 0.4,
         "id": "retail",
         "name": "Retail",
         "tag": "1 card · more color",
@@ -668,7 +668,7 @@
         }
       },
       {
-        "price": 5,
+        "price": 1.0,
         "id": "blaster",
         "name": "Blaster",
         "tag": "1 card · inserts up",
@@ -711,7 +711,7 @@
         }
       },
       {
-        "price": 10,
+        "price": 2.0,
         "id": "hobby",
         "name": "Hobby",
         "tag": "1 card · real hit odds",
@@ -755,7 +755,7 @@
         }
       },
       {
-        "price": 20,
+        "price": 4.0,
         "id": "jumbo",
         "name": "Jumbo",
         "tag": "1 card · no commons",
@@ -798,7 +798,7 @@
         }
       },
       {
-        "price": 50,
+        "price": 10.0,
         "id": "platinum",
         "name": "Platinum",
         "tag": "1 card · epic or better",
@@ -846,7 +846,7 @@
         "id": "free",
         "name": "Daily Drop",
         "packs": [
-          1
+          0.2
         ],
         "price": 0
       },
@@ -856,77 +856,77 @@
           "id": "value10",
           "name": "Value Bundle",
           "packs": [
-            1,
-            1,
-            1,
-            1,
-            1,
-            1,
-            1,
-            1,
-            1,
-            1
+            0.2,
+            0.2,
+            0.2,
+            0.2,
+            0.2,
+            0.2,
+            0.2,
+            0.2,
+            0.2,
+            0.2
           ],
-          "price": 8
+          "price": 1.6
         },
         {
           "id": "retail5",
           "name": "Retail Stack",
           "packs": [
-            2,
-            2,
-            2,
-            2,
-            2
+            0.4,
+            0.4,
+            0.4,
+            0.4,
+            0.4
           ],
-          "price": 9
+          "price": 1.8
         },
         {
           "id": "blaster3",
           "name": "Blaster Box",
           "packs": [
-            5,
-            5,
-            5
+            1.0,
+            1.0,
+            1.0
           ],
-          "price": 13
+          "price": 2.6
         },
         {
           "id": "mixer",
           "name": "The Mixer",
           "packs": [
-            1,
-            2,
-            5,
-            10
+            0.2,
+            0.4,
+            1.0,
+            2.0
           ],
-          "price": 16
+          "price": 3.2
         },
         {
           "id": "hobby2",
           "name": "Hobby Double",
           "packs": [
-            10,
-            10
+            2.0,
+            2.0
           ],
-          "price": 18
+          "price": 3.6
         },
         {
           "id": "jumbohob",
           "name": "Jumbo + Hobby",
           "packs": [
-            20,
-            10
+            4.0,
+            2.0
           ],
-          "price": 27
+          "price": 5.4
         },
         {
           "id": "plat",
           "name": "Platinum Night",
           "packs": [
-            50
+            10.0
           ],
-          "price": 45
+          "price": 9.0
         }
       ]
     },

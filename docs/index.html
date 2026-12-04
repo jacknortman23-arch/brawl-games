@@ -1485,7 +1485,7 @@ window.BADGE_ICONS = {"flawless":{"icon":"<path d=\"M12 24 21 11h22l9 13-20 30z\
     var v = baseVal(c.s) * (c.ins ? insMult(c.ins) : 1) * (c.par ? parInfo(c.par).mult : 1) * (c.hit ? hitInfo(c.hit).mult : 1) * (c.gr ? gradeInfo(c.gr).mult : 1);
     return Math.round(v * 100) / 100;
   }
-  function boostOf(v) { var b = ECO.boost; return v <= 1 ? 1 : Math.round(Math.min(b.max, 1 + b.perDoubling * Math.log2(v)) * 100) / 100; }
+  function boostOf(v) { var b = ECO.boost, u = b.valueUnit || 1, x = v / u; return x <= 1 ? 1 : Math.round(Math.min(b.max, 1 + b.perDoubling * Math.log2(x)) * 100) / 100; }
   function finalize(L, dr, src) {
     var t = POOL.cards[dr.k], par = dr.par, ser = null, of = null;
     while (par) {
@@ -1544,6 +1544,8 @@ window.BADGE_ICONS = {"flawless":{"icon":"<path d=\"M12 24 21 11h22l9 13-20 30z\
     c.ins = insertFor(c.s) || null;
     if (c.hit && !hitInfo(c.hit)) c.hit = "relic";
     c.hit = fixHit(c.hit, c.s, c.ins);
+    // pack prices were cut 5x (Dec 2026): cards pulled at an old price point at the matching new tier
+    if (c.tier != null && !ECO.tiers.some(function (t) { return t.price === c.tier; })) { var np = Math.round(c.tier / 5 * 10000) / 10000; if (ECO.tiers.some(function (t) { return t.price === np; })) c.tier = np; }
     if (c.gr && !gradeInfo(c.gr)) c.gr = null;
     c.v = valueOf(c); c.b = boostOf(c.v);
     return JSON.stringify([c.k, c.s, c.par, c.ser, c.of, c.ins, c.hit, c.gr, c.v, c.b]) !== before;
@@ -2319,7 +2321,8 @@ window.BADGE_ICONS = {"flawless":{"icon":"<path d=\"M12 24 21 11h22l9 13-20 30z\
     out.push({ id: "grades", name: "Grading Room", desc: "A slab of every grade from 6 to GEM MT 10.", members: ECO.grades.map(function (g) { return { id: g.g, label: g.label + " " + g.g }; }), match: function (c, m) { return c.gr === m.id; } });
     var rk = ofType("rival");
     if (rk.length) out.push({ id: "rivals", name: "Rivals", desc: "Every enemy brawler the duo has faced 3+ times.", members: rk.map(km), match: function (c, m) { return c.k === m.id; } });
-    out.forEach(function (s) { s.reward = Math.max(5, Math.round(s.members.length * 0.8)); });
+    var ru = (ECO.boost && ECO.boost.valueUnit) || 1;   // rewards scale with the economy (valueUnit 0.2 = everything 5x smaller)
+    out.forEach(function (s) { s.reward = Math.round(Math.max(5, s.members.length * 0.8) * ru * 100) / 100; });
     return out.filter(function (s) { return s.members.length; });
   }
   function parSwatch(id) { var p = parInfo(id); if (!p || !p.col || !ECO.colors[p.col]) return ""; var c = ECO.colors[p.col]; return "background:linear-gradient(135deg," + c[0] + "," + c[1] + " 55%," + c[2] + ")"; }

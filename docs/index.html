@@ -1447,6 +1447,10 @@ window.BADGE_ICONS = {"flawless":{"icon":"<path d=\"M12 24 21 11h22l9 13-20 30z\
   function insExp(t) { var b = insertFor(t); return b ? insMult(b) : 1; }
   function insExpOld(t) { var e = insEligible(t), s = 0, m = 0; for (var k in e) { s += e[k]; m += e[k] * insMult(k); } return s ? m / s : 1; }
   // every card that meets an insert's rule gets it; if it meets several, it gets the most valuable one
+  // patch hits (relic window) only on player, brawler and team cards, or any card with an insert.
+  // Elsewhere a relic / prime patch becomes no hit, and a patch auto keeps just the autograph.
+  var PATCH_HITS = { relic: 1, prime: 1, patchauto: 1 }, PATCH_TYPES = { player: 1, brawler: 1, team: 1 };
+  function fixHit(hit, t, ins) { if (!hit || !PATCH_HITS[hit] || PATCH_TYPES[t.type] || ins) return hit; return hit === "patchauto" ? "auto" : null; }
   function insertFor(t) { var best = null; for (var k in insEligible(t)) if (!best || insMult(k) > insMult(best)) best = k; return best; }
   function roll(price) {
     var m = MODELS[price], r = weighted(m.rw), types = {}, ty;
@@ -1456,7 +1460,8 @@ window.BADGE_ICONS = {"flawless":{"icon":"<path d=\"M12 24 21 11h22l9 13-20 30z\
     var k = weighted(kw), t = POOL.cards[k];
     var g = null;
     if (rnd() < m.pGrade) { var gw = {}; ECO.grades.forEach(function (x) { gw[x.g] = x.w; }); g = +weighted(gw); }
-    return { k: k, ins: insertFor(t), par: cat(m.par), hit: cat(m.hit), gr: g, tier: price };
+    var ins = insertFor(t);
+    return { k: k, ins: ins, par: cat(m.par), hit: fixHit(cat(m.hit), t, ins), gr: g, tier: price };
   }
   function activePars() { return ECO.parallels.filter(function (p) { return !p.retired; }); }
   function parInfo(id) { for (var i = 0; i < ECO.parallels.length; i++) if (ECO.parallels[i].id === id) return ECO.parallels[i]; return null; }
@@ -1524,6 +1529,7 @@ window.BADGE_ICONS = {"flawless":{"icon":"<path d=\"M12 24 21 11h22l9 13-20 30z\
     // inserts follow the rules exactly: every qualifying card has one (the most valuable if several apply), nothing else does
     c.ins = insertFor(c.s) || null;
     if (c.hit && !hitInfo(c.hit)) c.hit = "relic";
+    c.hit = fixHit(c.hit, c.s, c.ins);
     if (c.gr && !gradeInfo(c.gr)) c.gr = null;
     c.v = valueOf(c); c.b = boostOf(c.v);
     return JSON.stringify([c.k, c.s, c.par, c.ser, c.of, c.ins, c.hit, c.gr, c.v, c.b]) !== before;
@@ -2429,6 +2435,7 @@ window.BADGE_ICONS = {"flawless":{"icon":"<path d=\"M12 24 21 11h22l9 13-20 30z\
         ins: null, par: null, ser: null, of: null, hit: null, gr: null, tier: 10, at: new Date().toISOString(), by: "Gallery", sealed: false }, o || {});
       if (c.ins && !INS[c.ins]) c.ins = null;
       if (o && o.rarity) c.s.rarity = o.rarity;
+      c.hit = fixHit(c.hit, c.s, c.ins);
       c.v = valueOf(c); c.b = boostOf(c.v); GAL[c.id] = c; return c;
     }
     var perfMe = find(function (t) { return t.type === "perf" && t.d.kind === "me" && t.side === "good" && t.d.grade === "S"; }) || find(function (t) { return t.type === "perf" && t.d.kind === "me"; });

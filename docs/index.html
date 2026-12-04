@@ -2359,14 +2359,12 @@ window.BADGE_ICONS = {"flawless":{"icon":"<path d=\"M12 24 21 11h22l9 13-20 30z\
       [mk(br)].concat(activePars().map(function (p) { return mk(br, { par: p.id, ser: p.of ? Math.max(1, Math.ceil(p.of / 3)) : null, of: p.of }); }))]);
     S.push(["Parallels on other cards", "", [mk(perfMe, { par: "gold", ser: 12, of: 50 }), mk(plMe, { par: "black", ser: 2, of: 10 }), mk(mp, { par: "ice", ser: 9, of: 35 }), mk(bd, { par: "pink-pulsar", ser: 11, of: 75 }),
       mk(rival, { par: "aqua-wave", ser: 61, of: 125 }), mk(nemesis, { par: "red", ser: 4, of: 5 }), mk(duoK, { par: "mojo" }), mk(rec, { par: "plate-m", ser: 1, of: 1 }), mk(team, { par: "superfractor", ser: 1, of: 1 })]]);
-    // one gallery section per insert: only cards it can land on (Gear 5 = great performances), plus parallels, hits and a slab
-    var insKey = Object.keys(INS)[0], insOK = [], seenBr = {};
-    if (insKey) keys.forEach(function (k) { var t = P[k], b = t.d && t.d.brawler && t.d.brawler.id; if (insOK.length < 8 && INS[insKey].el(t, t.side !== "bad") && !seenBr[b + t.d.grade + t.d.kind]) { seenBr[b + t.d.grade + t.d.kind] = 1; insOK.push(k); } });
-    var g0 = insOK[0], g1 = insOK[1] || g0, g2 = insOK[2] || g0;
-    var insCards = insKey && g0 ? insOK.map(function (k) { return mk(k, { ins: insKey }); }).concat([
-      mk(g0, { ins: insKey, par: "gold", ser: 17, of: 50 }), mk(g1, { ins: insKey, par: "superfractor", ser: 1, of: 1 }), mk(g2, { ins: insKey, hit: "relic" }),
-      mk(g0, { ins: insKey, hit: "auto" }), mk(g1, { ins: insKey, par: "purple", ser: 40, of: 250, hit: "patchauto" }), mk(g2, { ins: insKey, gr: 10 })]) : [];
-    S.push([insKey ? INS[insKey].name : "Inserts", insKey ? "Gear 5 only lands on great single-game performances (A or S grade), shown here with parallels, hits and a slab." : "No inserts yet.", insCards]);
+    // Inserts: one example card per insert design, each on a card it can actually land on
+    var insCards = Object.keys(INS).map(function (k) {
+      var key = null; for (var i = 0; i < keys.length && !key; i++) { var t = P[keys[i]]; if (INS[k].el(t, t.side !== "bad")) key = keys[i]; }
+      return key ? mk(key, { ins: k }) : null;
+    }).filter(Boolean);
+    S.push(["Inserts", insCards.length ? "One example of each insert design." : "No inserts yet.", insCards]);
     S.push(["Hits", "Relic, autograph, prime patch, dual autograph and patch autograph.", ECO.hits.map(function (x, i) { return mk([plPa, perfMe, br, duoK, plMe][i % 5], { hit: x.id }); }).concat([mk(team, { hit: "dualauto" })])]);
     S.push(["Graded (Crown Grading)", "Red label for a 10, blue for everything else.", [10, 9, 8, 7, 6].map(function (g) { return mk(perfPa, { gr: g }); }).concat([mk(team, { gr: 10 })])]);
     S.push(["Rookies (RC)", "", [mk(brRc), mk(brRc, { par: "gold", ser: 3, of: 50 }), mk(brRc, { ins: "rising", hit: "auto" })]]);

@@ -764,6 +764,49 @@ img.broken { display: none; }
 @keyframes es-flicker { 0% { opacity: .65; transform: scale(.94); } 100% { opacity: 1; transform: scale(1.06); } }
 @media (prefers-reduced-motion: reduce) { .es-snow, .es-glow, .es-flame { animation: none; } }
 
+/* ---------- longan: LONGAN - a sunlit longan orchard ("dragon eye") ----------
+   Original art: leafy branches with hanging longan clusters framing the sides and top corners, cracked-open fruit
+   and a bamboo basket in the bottom corners, a soft glowing eye shape behind the brawler's body (never the face),
+   drifting leaves. Everything sits in the background layer, behind the brawler and every info plate. */
+.cd.ins-longan { --bg: radial-gradient(80% 62% at 50% 32%, #f4e09a, #b9c86a 34%, #5f8f3c 60%, #2a5222 82%, #16301a); --bg-tex-show: none; --bg-dots-show: none; --rays-show: none; --halo-op: 0; --map-op: 0;
+  --frame: linear-gradient(135deg, #f6ecc8, #8a6a32 18%, #e8cf8a 34%, #2f5a24 52%, #c9a060 70%, #3f7a34 86%, #f6ecc8); --nb: linear-gradient(90deg, #0e2410, #1f4a22 60%, #12301a);
+  --accent: #e8c870; --rim: #fff3d0;
+  --art-filter: drop-shadow(0 0 .3cqw #fff6dc) drop-shadow(0 0 1.6cqw rgba(255,220,140,.5)) drop-shadow(0 2cqw 2cqw rgba(20,40,10,.55));
+  --it-font: var(--lil); --it-size: 13cqw; --it-ls: .04em; --it-b-ink: transparent; --it-clip: text; --it-paint: stroke fill; --it-stroke: .9cqw #7a5424;
+  --it-fill: linear-gradient(180deg, #ffffff 0 30%, #f3f1ea 50%, #dcd8cc 70%, #ffffff);
+  --it-filter: drop-shadow(0 .45cqw 0 #5a3a16) drop-shadow(0 0 1.2cqw rgba(255,230,160,.8)) drop-shadow(0 .8cqw 1cqw rgba(0,0,0,.35));
+  --it-i-size: 2.8cqw; --it-i-ls: .5em; --it-i-ink: #3a2208; --it-i-margin: .7cqw 0 0; --it-i-shadow: 0 0 .5cqw #fff8dc, 0 0 1.2cqw rgba(255,248,220,.95), 0 0 2cqw rgba(255,240,190,.8); }
+.it-longan i { font-weight: 800; }
+.cd.ins-longan.has-relic:not(.wide) { --it-pad: 0 24cqw 0 2cqw; --it-size: 10cqw; --it-i-size: 2.2cqw; }   /* relic window sits top-right */
+.cd.wide.ins-longan { --it-top: 2.6%; --it-size: 4.6cqw; --it-pad: 0; --it-i-display: none; }                 /* safety only: team cards can't get it */
+.cd.wide.ins-longan .trio { top: 23%; }
+.it-longan i { padding-left: .5em; }
+/* a small leaf on the O */
+.lg-leafo { position: relative; display: inline-block; -webkit-background-clip: text; background-clip: text; background-image: inherit; }
+.lg-leafo::after { content: ""; position: absolute; left: 52%; top: -.18em; width: .34em; height: .2em; rotate: -35deg; border-radius: 100% 0 100% 0;
+  background: linear-gradient(135deg, #5ab85a, #1f6a30); -webkit-text-stroke: 0; box-shadow: 0 0 0 .02em #0f3a1a; }
+/* soft sunbeams through the branches */
+.lg-sun { position: absolute; inset: 0; z-index: 1; pointer-events: none; opacity: .5;
+  background: repeating-linear-gradient(115deg, transparent 0 6cqw, rgba(255,246,200,.45) 6cqw 9cqw, transparent 9cqw 16cqw); -webkit-mask: linear-gradient(180deg, #000, transparent 75%); mask: linear-gradient(180deg, #000, transparent 75%); }
+/* the glowing dragon eye, low behind the body */
+.lg-eye { position: absolute; left: 50%; top: 67%; width: 76cqw; height: 36cqw; translate: -50% -50%; z-index: 1; pointer-events: none; opacity: .68; border-radius: 50%;
+  background: radial-gradient(closest-side, #2a1a08 0 18%, rgba(255,255,255,.92) 21%, rgba(250,248,236,.7) 58%, rgba(255,214,120,.45) 82%, transparent 100%);
+  box-shadow: 0 0 6cqw 2cqw rgba(255,210,110,.45); }
+/* leafy branches with hanging fruit: both sides and both top corners */
+.lg-branch { position: absolute; z-index: 1; width: 40cqw; pointer-events: none; filter: drop-shadow(0 .6cqw .8cqw rgba(10,30,5,.45)); }
+.lg-branch svg, .lg-basket svg, .lg-open svg, .lg-drift svg { display: block; width: 100%; height: auto; }
+.lg-branch.tl { left: -6%; top: -4%; } .lg-branch.tr { right: -6%; top: -4%; scale: -1 1; }
+.lg-branch.l { left: -13%; top: 30%; width: 34cqw; rotate: -18deg; } .lg-branch.r { right: -13%; top: 34%; width: 34cqw; scale: -1 1; rotate: 18deg; }
+/* bottom corners (behind the name bar): basket on the left, cracked-open longans on both sides */
+.lg-basket { position: absolute; left: 1%; bottom: 15.5%; width: 24cqw; z-index: 1; pointer-events: none; filter: drop-shadow(0 .8cqw 1cqw rgba(0,0,0,.45)); }
+.lg-open { position: absolute; z-index: 1; width: 20cqw; pointer-events: none; filter: drop-shadow(0 .6cqw .8cqw rgba(0,0,0,.4)); }
+.lg-open.a { right: 1%; bottom: 17%; rotate: -8deg; } .lg-open.b { left: 22%; bottom: 17.5%; width: 13cqw; rotate: 10deg; }
+.lg-glint { animation: lg-glint 2.6s ease-in-out infinite; } .lg-glint.g2 { animation-delay: -1.3s; }
+.lg-drift { position: absolute; z-index: 1; width: 6cqw; pointer-events: none; opacity: .85; animation: lg-drift 14s ease-in-out infinite alternate; }
+@keyframes lg-glint { 0%, 100% { opacity: .35; } 50% { opacity: 1; } }
+@keyframes lg-drift { 0% { transform: translate(0, 0) rotate(-10deg); } 100% { transform: translate(3cqw, 5cqw) rotate(25deg); } }
+@media (prefers-reduced-motion: reduce) { .lg-glint, .lg-drift { animation: none; } }
+
 /* ---------- 6. card types ---------- */
 .cd.t-badge { --bg: radial-gradient(70% 55% at 50% 42%, hsl(var(--H) 60% 38%), hsl(var(--H) 70% 16%) 60%, #05050a); }
 .cd.t-nemesis {
@@ -1413,12 +1456,14 @@ window.BADGE_ICONS = {"flawless":{"icon":"<path d=\"M12 24 21 11h22l9 13-20 30z\
     // December only (player's local date). Cards pulled in December keep it forever.
     scrooge: { name: "Ebenezer Scrooge", code: "ES", w: 1, rule: "losses · December only", how: "A loss pulled in December", season: "December only",
       when: isDecember, el: function (t) { return t.type === "perf" && !!t.d && t.d.result === "defeat"; } },
+    longan: { name: "Longan", code: "LG", w: 1, rule: "wins with a kill rating of 80+", how: "A win with a kill rating of 80 or higher",
+      el: function (t) { var r = t.type === "perf" && t.d && t.d.ratings; return !!(r && t.d.result === "victory" && typeof r.kil === "number" && r.kil >= 80); } },
     // Los Bros: horizontal duo insert. Generic YAWOOZEE + cozzlo duo card, or a game where BOTH got A or S.
     losbros: { name: "Los Bros", code: "LB", w: 1, rule: "the YAWOOZEE + cozzlo duo card, or games where both got A or S", how: "YAWOOZEE + cozzlo: the duo card, or a game where both got A or S",
       el: function (t) { return !!lbData(t); },
       multFor: function (t) { var b = lbData(t); return b && b.perf && b.y.grade === "S" && b.c.grade === "S" ? lbSS() : insMult("losbros"); } }
   };
-  var TITLED = { untouchable: 1, supernova: 1, zerog: 1, robbed: 1, scrooge: 1, losbros: 1 };
+  var TITLED = { untouchable: 1, supernova: 1, zerog: 1, robbed: 1, scrooge: 1, losbros: 1, longan: 1 };
   // Los Bros data for a card, or null if it can't be one (missing fields = not eligible)
   function lbData(t) {
     var d = t && t.d; if (!d) return null;
@@ -1799,6 +1844,36 @@ window.BADGE_ICONS = {"flawless":{"icon":"<path d=\"M12 24 21 11h22l9 13-20 30z\
     }
   }
   var INSDECO = {
+    // Longan: a sunlit longan orchard. Leafy branches with hanging fruit frame both sides and the top corners;
+    // cracked-open "dragon eye" fruit and a bamboo basket sit in the bottom corners; a soft glowing eye shape
+    // sits behind the brawler's body; a few leaves drift.
+    longan: function (c) {
+      var u = "lg" + String(c.id).replace(/[^a-z0-9]/gi, "");
+      var fruit = function (x, y, r) { return '<circle cx="' + x + '" cy="' + y + '" r="' + r + '" fill="url(#' + u + 's)" stroke="#6a4a22" stroke-width=".4"/><circle cx="' + (x - r * .35) + '" cy="' + (y - r * .4) + '" r="' + (r * .28) + '" fill="#f6e2b0" opacity=".55"/>'; };
+      var leaf = function (x, y, a, l) { return '<path transform="translate(' + x + " " + y + ") rotate(" + a + ')" d="M0 0 C' + (l * .3) + " -" + (l * .22) + " " + (l * .75) + " -" + (l * .2) + " " + l + ' 0 C' + (l * .75) + " " + (l * .2) + " " + (l * .3) + " " + (l * .22) + ' 0 0Z" fill="url(#' + u + 'l)" stroke="#0f3a1a" stroke-width=".4"/><path transform="translate(' + x + " " + y + ") rotate(" + a + ')" d="M1 0 H' + (l * .95) + '" stroke="#7ab86a" stroke-width=".35" opacity=".7"/>'; };
+      var defs = '<defs><radialGradient id="' + u + 's" cx=".38" cy=".35"><stop offset="0" stop-color="#e8c890"/><stop offset=".6" stop-color="#b98a4a"/><stop offset="1" stop-color="#7a5428"/></radialGradient>' +
+        '<linearGradient id="' + u + 'l" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3f9a4a"/><stop offset=".5" stop-color="#1f6a30"/><stop offset="1" stop-color="#0f4a20"/></linearGradient>' +
+        '<radialGradient id="' + u + 'f" cx=".45" cy=".4"><stop offset="0" stop-color="#ffffff"/><stop offset=".6" stop-color="#eef0ea" stop-opacity=".95"/><stop offset="1" stop-color="#c9d0c4" stop-opacity=".85"/></radialGradient></defs>';
+      // one branch with leaves and a hanging cluster (mirrored for the right side)
+      var branch = '<svg viewBox="0 0 60 90">' + defs + '<path d="M-2 4 C14 10 22 22 28 40 M18 18 C24 26 26 34 25 44" fill="none" stroke="#5a3a1e" stroke-width="1.6" stroke-linecap="round"/>' +
+        leaf(4, 6, 20, 18) + leaf(12, 12, -30, 16) + leaf(20, 20, 55, 15) + leaf(8, 4, 70, 14) + leaf(26, 30, 10, 14) + leaf(16, 16, 100, 13) +
+        '<path d="M25 44 L24 50 M25 44 L28 52 M25 44 L21 54" stroke="#6a4a22" stroke-width=".6"/>' +
+        fruit(24, 52, 3.4) + fruit(28.4, 55, 3.2) + fruit(21, 57.6, 3.3) + fruit(25.6, 59.4, 3.4) + fruit(29.6, 61.2, 3) + fruit(22.6, 63.6, 3.1) + fruit(26.6, 65.4, 3) + fruit(24.6, 70.2, 2.8) + "</svg>";
+      var openFruit = function (cls) { return '<div class="lg-open ' + cls + '"><svg viewBox="0 0 40 26">' + defs +
+        '<path d="M3 15 C3 5 15 2 20 8 L17 14 L21 18 L16 23 C9 24 3 21 3 15Z" fill="url(#' + u + 's)" stroke="#6a4a22" stroke-width=".5"/>' +
+        '<ellipse cx="25" cy="14" rx="10.5" ry="9.5" fill="url(#' + u + 'f)" stroke="#d8d2c0" stroke-width=".4"/>' +
+        '<ellipse cx="25.5" cy="14.5" rx="3.8" ry="3.4" fill="#1a1208"/><ellipse cx="24.4" cy="13.4" rx="1.2" ry=".8" fill="#fff" opacity=".85"/>' +
+        '<ellipse class="lg-glint" cx="20" cy="9.5" rx="2.6" ry="1.1" fill="#fff" transform="rotate(-25 20 9.5)"/><circle class="lg-glint g2" cx="31" cy="19" r=".9" fill="#fff"/>' +
+        '<path d="M33 22 C33 24 32 25.5 31 25.5 C30 25.5 29.4 24 30 22.6 L31.5 20Z" fill="#eaf6ff" opacity=".75"/></svg></div>'; };
+      var basket = '<svg viewBox="0 0 50 34">' + defs + fruit(14, 12, 4.4) + fruit(22, 9.4, 4.6) + fruit(30, 11, 4.4) + fruit(37, 13.6, 4) + fruit(18, 15, 4.2) + fruit(26, 14.6, 4.4) + fruit(34, 16, 4) +
+        '<path d="M5 15 H45 L41 32 H9Z" fill="#c9a060" stroke="#6a4a22" stroke-width=".7"/>' +
+        '<path d="M6 19 H44 M7 23 H43 M8 27 H42" stroke="#8a6a32" stroke-width=".9"/><path d="M12 15 L13 32 M18 15 L18.6 32 M24 15 V32 M30 15 L29.4 32 M36 15 L35 32" stroke="#a8803e" stroke-width=".7" opacity=".8"/>' +
+        '<path d="M5 15 H45" stroke="#5a3a1a" stroke-width="1.6" stroke-linecap="round"/></svg>';
+      var drift = [[16, 30, 0], [80, 40, 3.5], [30, 66, 7], [72, 74, 10]].map(function (x) {
+        return '<i class="lg-drift" style="left:' + x[0] + "%;top:" + x[1] + "%;animation-delay:-" + x[2] + 's"><svg viewBox="0 0 20 10">' + defs + leaf(1, 5, 0, 18) + "</svg></i>"; }).join("");
+      return '<div class="lg-sun"></div><div class="lg-eye"></div><div class="lg-branch l">' + branch + '</div><div class="lg-branch r">' + branch + "</div>" +
+        '<div class="lg-branch tl">' + branch + '</div><div class="lg-branch tr">' + branch + "</div>" + drift +
+        '<div class="lg-basket">' + basket + "</div>" + openFruit("a") + openFruit("b"); },
     // Los Bros: Old West / Mexican-frontier showdown at sunset. Original art: mesas, saguaros, an adobe mission
     // with a bell tower, drifting dust, papel picado across the top, crossed revolvers under the title,
     // tumbleweed and a horseshoe along the bottom.
@@ -1870,6 +1945,7 @@ window.BADGE_ICONS = {"flawless":{"icon":"<path d=\"M12 24 21 11h22l9 13-20 30z\
   // crooked typewriter letters: each letter nudged a little (same every time for the same word)
   function crook(txt) { return txt.split("").map(function (ch, i) { var r = ((i * 37) % 9 - 4) * .9, y = ((i * 53) % 5 - 2) * .025; return '<span style="rotate:' + r.toFixed(1) + "deg;translate:0 " + y.toFixed(3) + 'em">' + (ch === " " ? "&nbsp;" : esc(ch)) + "</span>"; }).join(""); }
   var INSTITLE = {
+    longan: function () { return '<div class="it it-longan"><b>L<span class="lg-leafo">O</span>NGAN</b><i>DRAGON EYE</i></div>'; },
     losbros: function () { return '<div class="it it-losbros"><b><i class="lb-rowel"></i>LOS BROS<i class="lb-rowel"></i></b></div>'; },
     scrooge: function () { return '<div class="it it-scrooge"><b>EBENEZER SCROOGE</b></div>'; },
     robbed: function () { return '<div class="it it-robbed"><b>' + crook("ROBBED") + '</b></div><div class="ia ia-robbed">NOT YOUR FAULT</div>'; },

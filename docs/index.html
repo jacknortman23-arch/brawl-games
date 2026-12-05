@@ -8,7 +8,7 @@
 <title>Brawl Chrome · Packs</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Anton&family=Bangers&family=Barlow+Condensed:ital,wght@0,500;0,600;0,700;0,800;1,700&family=Lilita+One&family=Mrs+Saint+Delafield&family=IM+Fell+English+SC&family=Playfair+Display+SC:wght@900&family=Special+Elite&family=Black+Ops+One&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Bangers&family=Barlow+Condensed:ital,wght@0,500;0,600;0,700;0,800;1,700&family=Lilita+One&family=Mrs+Saint+Delafield&family=IM+Fell+English+SC&family=Rye&family=Playfair+Display+SC:wght@900&family=Special+Elite&family=Black+Ops+One&display=swap" rel="stylesheet">
 <style>
 /* =====================================================================
    PAGE UI: tokens, header, tabs, buttons, shop, packs, grid, overlays, sets
@@ -1218,6 +1218,90 @@ img.broken { display: none; }
 .cd.wide .bk.cover .em b { font-size: 7cqw; }
 .cd.wide .bk.cover .em .crown { width: 11cqw; height: 9cqw; }
 
+/* ---------- losbros: LOS BROS - horizontal duo insert, an Old West / Mexican-frontier sunset showdown ----------
+   Always a WIDE card (same size as team cards): YAWOOZEE's brawler on the left, cozzlo's on the right, a duo or
+   game plate in the middle, a name plate under each. Original art; everything decorative sits behind the brawlers
+   and behind every info plate. */
+.cd.ins-losbros[class] { --bg: linear-gradient(180deg, #ffb35a, #f07a3a 30%, #b8442a 52%, #5a2416 78%, #2a1008); --bg-tex-show: none; --bg-dots-show: none; --rays-show: none; --halo-op: 0; --map-op: 0;
+  --frame: linear-gradient(135deg, #ffe3a0, #8a5a24 18%, #f0c860 34%, #3a1e0c 50%, #2fb5a8 64%, #c98a3a 80%, #ffe3a0); --nb: linear-gradient(90deg, #1e0e06, #4a2614 60%, #2a140a);
+  --accent: #f0c860; --rim: #ffd9a0;
+  --it-top: 2.4%; --it-font: "Rye", Georgia, serif; --it-size: 5.2cqw; --it-ls: .06em; --it-b-display: inline-flex; --it-b-ink: #fbe7bd; --it-b-pad: .7cqw 2.6cqw .5cqw;
+  --it-fill: repeating-linear-gradient(0deg, rgba(0,0,0,.18) 0 .15cqw, transparent .15cqw 1.4cqw), linear-gradient(180deg, #6a3a1c, #4a2410 60%, #3a1a0a); --it-border: .3cqw solid #e0b24a;
+  --it-shadow: 0 .3cqw 0 #1a0a02, 0 0 .8cqw rgba(255,200,90,.35); --it-filter: drop-shadow(0 .5cqw .6cqw rgba(0,0,0,.6)); }
+.it-losbros b { align-items: center; gap: 1.2cqw; border-radius: .6cqw; -webkit-text-stroke: .1cqw #e0b24a; paint-order: stroke fill; }
+.lb-rowel { display: inline-block; width: 2.6cqw; aspect-ratio: 1; background: radial-gradient(circle, #3a1a0a 0 22%, transparent 24%), conic-gradient(from 0deg, #f0c860 0 10deg, transparent 10deg 30deg, #f0c860 30deg 40deg, transparent 40deg 60deg, #f0c860 60deg 70deg, transparent 70deg 90deg, #f0c860 90deg 100deg, transparent 100deg 120deg, #f0c860 120deg 130deg, transparent 130deg 150deg, #f0c860 150deg 160deg, transparent 160deg 180deg, #f0c860 180deg 190deg, transparent 190deg 210deg, #f0c860 210deg 220deg, transparent 220deg 240deg, #f0c860 240deg 250deg, transparent 250deg 270deg, #f0c860 270deg 280deg, transparent 280deg 300deg, #f0c860 300deg 310deg, transparent 310deg 330deg, #f0c860 330deg 340deg, transparent 340deg);
+  border-radius: 50%; -webkit-text-stroke: 0; }
+.lb-legend { position: absolute; left: 50%; top: 21.5%; translate: -50% 0; z-index: var(--z-title); padding: .5cqw 3cqw .4cqw; font: 2.6cqw/1 "Rye", Georgia, serif; letter-spacing: .3em; color: #2a1606;
+  background: linear-gradient(180deg, #fff1b8, #f0c860 45%, #b88420); clip-path: polygon(0 0, 100% 0, 96% 50%, 100% 100%, 0 100%, 4% 50%); box-shadow: 0 .4cqw .6cqw rgba(0,0,0,.5); }
+/* the two bros, each on their half, turned a little toward the middle */
+.lb-duo { position: absolute; left: 3%; right: 3%; top: 21%; bottom: 25%; z-index: var(--z-art); display: flex; justify-content: space-between; pointer-events: none; clip-path: inset(-30% 0 0 0); translate: calc(var(--px) * 1cqw) calc(var(--py) * .6cqw); }
+.lb-duo > div { position: relative; width: 44%; }
+.lb-duo img { position: absolute; left: 50%; bottom: 0; height: 104%; max-width: 122%; translate: -50% 0; object-fit: contain;
+  filter: drop-shadow(0 0 .25cqw #ffe0b0) drop-shadow(0 0 1.2cqw rgba(255,170,80,.55)) drop-shadow(0 1.2cqw 1.2cqw rgba(0,0,0,.6)); }
+.lb-duo .l img { transform: perspective(60cqw) rotateY(14deg); } .lb-duo .r img { transform: perspective(60cqw) rotateY(-14deg); }
+/* middle plate between the brawlers: duo record, or the game result */
+.lb-mid { position: absolute; left: 50%; top: 31%; translate: -50% 0; z-index: var(--z-info); min-width: 17%; padding: 1.1cqw 1.8cqw 1cqw; text-align: center; border-radius: 1cqw;
+  background: rgba(14,8,4,.88); box-shadow: inset 0 0 0 .3cqw #e0b24a, 0 .6cqw 1.2cqw rgba(0,0,0,.55); }
+.lb-mid b { display: block; font: 4.4cqw/1 var(--anton); letter-spacing: .04em; color: #fbe7bd; }
+.lb-mid.victory b { color: #7dffb5; } .lb-mid.defeat b { color: #ff8a98; }
+.lb-mid i { display: block; margin-top: .5cqw; font: 700 1.8cqw/1.15 var(--cond); font-style: normal; letter-spacing: .14em; color: #fff; text-transform: uppercase; white-space: nowrap; }
+/* a name plate under each bro (left / right), leaving the lower middle free for the dual autograph */
+.lb-np { position: absolute; left: 3%; right: 3%; bottom: calc(var(--fwx) + 4cqw); height: 17%; z-index: var(--z-info); display: flex; justify-content: space-between; }
+.lb-np > div { width: 40%; position: relative; padding: .9cqw 3.4cqw .9cqw 1.8cqw; display: flex; flex-direction: column; justify-content: center; clip-path: polygon(0 0, 100% 0, calc(100% - 2.6cqw) 100%, 0 100%);
+  border: .35cqw solid transparent; background: linear-gradient(180deg, rgba(255,255,255,.2), rgba(255,255,255,0) 45%, rgba(0,0,0,.25)) padding-box, var(--nb) padding-box, var(--nb-rim) border-box;
+  box-shadow: inset 0 .3cqw 0 color-mix(in srgb, var(--accent) 60%, #fff); }
+.lb-np > div:last-child { clip-path: polygon(0 0, 100% 0, 100% 100%, 2.6cqw 100%); padding: .9cqw 1.8cqw .9cqw 3.4cqw; text-align: right; }
+.lb-np b { display: flex; align-items: center; gap: 1cqw; font: 3.8cqw/1 var(--anton); text-transform: uppercase; white-space: nowrap; color: #fff; text-shadow: 0 .25cqw 0 rgba(0,0,0,.6); }
+.lb-np > div:last-child b { justify-content: flex-end; }
+.lb-np .gr { position: static; width: 3.6cqw; height: 3.6cqw; font-size: 2.4cqw; box-shadow: 0 0 0 .25cqw rgba(255,255,255,.7); }
+.lb-np span { font: 700 2.1cqw/1.25 var(--cond); letter-spacing: .08em; color: #fff; opacity: .92; white-space: nowrap; text-transform: uppercase; text-shadow: 0 .2cqw .3cqw rgba(0,0,0,.7); }
+/* hits on a Los Bros card: dual autograph in the lower middle between the bros; patch window in the upper right */
+.cd.ins-losbros .sig { left: 37%; right: 37%; bottom: 27%; height: 10cqw; padding: .6cqw 3.4cqw .5cqw 1.8cqw; }
+.cd.ins-losbros .sig.dual { left: 35%; right: 35%; bottom: 25.5%; height: 13cqw; }
+.cd.ins-losbros .sw { top: 18%; right: 7.5%; width: 9cqw; height: 12cqw; }
+.cd.ins-losbros .sn { left: 2.6%; right: auto; top: 11%; }
+/* logo goes to the bottom middle, between the two name plates, so both heads stay clear */
+.cd.ins-losbros .logo { left: 50%; right: auto; top: auto; bottom: calc(var(--fwx) + 5.6cqw); translate: -50% 0; }
+/* the desert: sunset sky, sun, mesas, the mission, saguaros, ground, dust */
+.lb-sky { position: absolute; inset: 0; z-index: 1; pointer-events: none; background: radial-gradient(70% 45% at 50% 58%, rgba(255,220,140,.55), transparent 70%); }
+.lb-sun { position: absolute; left: 50%; top: 46%; width: 22cqw; aspect-ratio: 1; translate: -50% 0; z-index: 1; border-radius: 50%; pointer-events: none;
+  background: radial-gradient(circle, #fff3c0, #ffc85a 45%, rgba(255,150,60,.0) 72%); }
+.lb-mesa { position: absolute; left: 0; right: 0; top: 50%; height: 16%; z-index: 1; pointer-events: none; opacity: .85;
+  background: linear-gradient(180deg, transparent 0 30%, #7a3424 30%) 4% 100%/22% 70% no-repeat, linear-gradient(180deg, transparent 0 20%, #6a2c1e 20%) 78% 100%/26% 80% no-repeat,
+    linear-gradient(180deg, transparent 0 50%, #8a3e2a 50%) 30% 100%/14% 50% no-repeat; }
+.lb-mission { position: absolute; left: 50%; top: 52%; width: 15cqw; translate: -50% 0; z-index: 1; pointer-events: none; filter: drop-shadow(0 .4cqw .4cqw rgba(0,0,0,.35)); }
+.lb-mission svg, .lb-cac svg, .lb-guns svg { display: block; width: 100%; height: auto; }
+.lb-cac { position: absolute; z-index: 1; pointer-events: none; filter: drop-shadow(0 .4cqw .4cqw rgba(0,0,0,.4)); }
+.lb-cac.c1 { left: 1%; top: 46%; width: 6cqw; } .lb-cac.c2 { right: 1.5%; top: 44%; width: 7cqw; } .lb-cac.c3 { left: 37%; top: 58%; width: 3.6cqw; opacity: .8; }
+.lb-ground { position: absolute; left: 0; right: 0; top: 64%; bottom: 0; z-index: 1; pointer-events: none; background: linear-gradient(180deg, #9a5a2e, #6a3a1c 40%, #3a1e0e); }
+.lb-dust { position: absolute; left: -10%; right: -10%; top: 30%; height: 50%; z-index: 1; pointer-events: none; opacity: .5;
+  background: radial-gradient(circle, rgba(255,226,170,.8) 0 .15cqw, transparent .3cqw) 0 0/4.3cqw 3.7cqw, radial-gradient(40% 30% at 30% 60%, rgba(255,210,150,.35), transparent), radial-gradient(40% 30% at 70% 40%, rgba(255,210,150,.3), transparent);
+  animation: lb-drift 18s ease-in-out infinite alternate; }
+/* papel picado: a string of cut-paper flags along the top edge, swaying gently */
+.lb-picado { position: absolute; left: 0; right: 0; top: 0; height: 9%; z-index: 1; display: flex; justify-content: space-around; pointer-events: none;
+  background: linear-gradient(180deg, transparent 0 .9cqw, rgba(40,20,10,.8) .9cqw 1.1cqw, transparent 1.1cqw); }
+.lb-picado i { width: 5.2%; height: 100%; margin-top: 1cqw; background: var(--c); transform-origin: 50% 0; opacity: .92; animation: lb-sway 3.6s ease-in-out infinite alternate;
+  clip-path: polygon(0 0, 100% 0, 100% 78%, 87% 100%, 75% 80%, 62% 100%, 50% 80%, 37% 100%, 25% 80%, 12% 100%, 0 78%); }
+.lb-guns { position: absolute; left: 50%; top: 13.5%; width: 9cqw; translate: -50% 0; z-index: 1; pointer-events: none; filter: drop-shadow(0 .4cqw .4cqw rgba(0,0,0,.5)); }
+/* "SE BUSCA" posters pinned behind each bro's outer shoulder */
+.lb-wanted { position: absolute; top: 18%; width: 12%; height: 30%; z-index: 1; padding: 1.2cqw .6cqw .8cqw; text-align: center; pointer-events: none;
+  background: radial-gradient(circle at 50% 4%, #5a3a1a 0 .5cqw, transparent .6cqw), linear-gradient(180deg, #f1dfb4, #e0c08a 70%, #c49a5a);
+  clip-path: polygon(0 2%, 30% 0, 62% 3%, 100% 0, 98% 40%, 100% 72%, 96% 100%, 60% 97%, 34% 100%, 3% 98%, 0 60%); box-shadow: 0 .6cqw 1cqw rgba(0,0,0,.4); color: #3a1e0c; }
+.lb-wanted.l { left: 1.6%; rotate: -4deg; } .lb-wanted.r { right: 1.6%; rotate: 4deg; }
+.lb-wanted b { display: block; font: 2.4cqw/1 "Rye", Georgia, serif; letter-spacing: .04em; }
+.lb-wanted i { display: block; margin: .6cqw 0 .4cqw; font: 1.9cqw/1 var(--anton); font-style: normal; text-transform: uppercase; letter-spacing: .04em; overflow: hidden; white-space: nowrap; }
+.lb-wanted span { display: block; font: 700 1.2cqw/1 var(--cond); letter-spacing: .18em; }
+.lb-wanted em { display: block; margin-top: .3cqw; font: 2.2cqw/1 "Rye", Georgia, serif; font-style: normal; color: #7a1a0a; }
+.lb-wanted.star em { font-size: 3.1cqw; }
+.lb-wanted u { position: absolute; right: .6cqw; top: .4cqw; font: 3cqw/1 var(--anton); text-decoration: none; color: #e0a820; text-shadow: 0 0 .6cqw rgba(255,200,60,.9); }
+/* tumbleweed and a horseshoe along the bottom edge (behind the name plates) */
+.lb-weed { position: absolute; left: 44%; bottom: 3%; width: 7cqw; aspect-ratio: 1; z-index: 1; border-radius: 50%; pointer-events: none; opacity: .85;
+  background: repeating-conic-gradient(from 10deg, #8a6a3a 0 6deg, transparent 6deg 18deg), radial-gradient(circle, transparent 0 30%, #7a5a2a 32% 36%, transparent 38% 60%, #6a4a22 62% 66%, transparent 68%); }
+.lb-shoe { position: absolute; left: 54%; bottom: 4%; width: 4cqw; height: 4.4cqw; z-index: 1; pointer-events: none; border: .9cqw solid #9aa0a8; border-bottom: none; border-radius: 2cqw 2cqw 0 0; rotate: 160deg; opacity: .9; }
+@keyframes lb-sway { 0% { transform: rotate(-4deg); } 100% { transform: rotate(4deg); } }
+@keyframes lb-drift { 0% { transform: translateX(-2%); } 100% { transform: translateX(2%); } }
+@media (prefers-reduced-motion: reduce) { .lb-picado i, .lb-dust { animation: none; } }
+
 /* ---------- 14. motion ---------- */
 @keyframes foilsweep { 0% { transform: translateX(0); } 60%, 100% { transform: translateX(350%); } }
 @keyframes sfspin { to { transform: translate(-50%, -50%) rotate(360deg); } }
@@ -1328,9 +1412,30 @@ window.BADGE_ICONS = {"flawless":{"icon":"<path d=\"M12 24 21 11h22l9 13-20 30z\
       el: function (t) { return t.type === "perf" && !!t.d && t.d.result === "defeat" && (t.d.grade === "A" || t.d.grade === "S"); } },
     // December only (player's local date). Cards pulled in December keep it forever.
     scrooge: { name: "Ebenezer Scrooge", code: "ES", w: 1, rule: "losses · December only", how: "A loss pulled in December", season: "December only",
-      when: isDecember, el: function (t) { return t.type === "perf" && !!t.d && t.d.result === "defeat"; } }
+      when: isDecember, el: function (t) { return t.type === "perf" && !!t.d && t.d.result === "defeat"; } },
+    // Los Bros: horizontal duo insert. Generic YAWOOZEE + cozzlo duo card, or a game where BOTH got A or S.
+    losbros: { name: "Los Bros", code: "LB", w: 1, rule: "the YAWOOZEE + cozzlo duo card, or games where both got A or S", how: "YAWOOZEE + cozzlo: the duo card, or a game where both got A or S",
+      el: function (t) { return !!lbData(t); },
+      multFor: function (t) { var b = lbData(t); return b && b.perf && b.y.grade === "S" && b.c.grade === "S" ? lbSS() : insMult("losbros"); } }
   };
-  var TITLED = { untouchable: 1, supernova: 1, zerog: 1, robbed: 1, scrooge: 1 };
+  var TITLED = { untouchable: 1, supernova: 1, zerog: 1, robbed: 1, scrooge: 1, losbros: 1 };
+  // Los Bros data for a card, or null if it can't be one (missing fields = not eligible)
+  function lbData(t) {
+    var d = t && t.d; if (!d) return null;
+    if (t.type === "duo") {
+      if (!d.b1 || !d.b2 || !d.b1.id || !d.b2.id || d.n1 !== (POOL.players[0] || {}).name || d.n2 !== (POOL.players[1] || {}).name) return null;
+      return { perf: false, y: { name: d.n1, brawler: d.b1 }, c: { name: d.n2, brawler: d.b2 }, d: d };
+    }
+    if (t.type === "team" && d.players) {
+      var y = d.players.filter(function (p) { return p.kind === "me"; })[0], c = d.players.filter(function (p) { return p.kind === "partner"; })[0];
+      var ok = function (p) { return p && p.brawler && p.brawler.id && (p.grade === "A" || p.grade === "S"); };
+      return ok(y) && ok(c) ? { perf: true, y: y, c: c, d: d } : null;
+    }
+    return null;
+  }
+  function lbSS() { return (ECO.insertSpecial && ECO.insertSpecial.losbros_ss) || insMult("losbros") * 1.4; }
+  function insMultFor(k, t) { return INS[k] && INS[k].multFor ? INS[k].multFor(t) : insMult(k); }
+  function isWide(c) { return c.s.type === "team" || c.ins === "losbros"; }
   // the player's local date; local test mode can pretend it's another day with ?today=YYYY-MM-DD
   function today() { var m = /[?&]local=1/.test(location.search) && /[?&]today=(\d{4})-(\d{2})-(\d{2})/.exec(location.search); return m ? new Date(+m[1], +m[2] - 1, +m[3], 12) : new Date(); }
   function isDecember() { return today().getMonth() === 11; }
@@ -1512,7 +1617,7 @@ window.BADGE_ICONS = {"flawless":{"icon":"<path d=\"M12 24 21 11h22l9 13-20 30z\
   }
   function cat(probs) { var x = rnd(), k; for (k in probs) { x -= probs[k]; if (x < 0) return k; } return null; }
   function insEligible(t) { var g = t.side !== "bad", out = {}; for (var k in INS) if (INS[k].el(t, g)) out[k] = INS[k].w; return out; }
-  function insExp(t) { var b = insertFor(t); return b ? insMult(b) : 1; }
+  function insExp(t) { var b = insertFor(t); return b ? insMultFor(b, t) : 1; }
   function insExpOld(t) { var e = insEligible(t), s = 0, m = 0; for (var k in e) { s += e[k]; m += e[k] * insMult(k); } return s ? m / s : 1; }
   // every card that meets an insert's rule gets it; if it meets several, it gets the most valuable one
   // patch hits (relic window) only on player, brawler and team cards, or any card with an insert.
@@ -1528,7 +1633,7 @@ window.BADGE_ICONS = {"flawless":{"icon":"<path d=\"M12 24 21 11h22l9 13-20 30z\
     var ks = byR[t.type] && byR[t.type].length ? byR[t.type] : byR._; if (!ks || !ks.length) return null;
     var kw = {}; ks.forEach(function (x) { kw[x] = keyW(POOL.cards[x]); }); return weighted(kw);
   }
-  function insertFor(t, noSeasonal) { var best = null; for (var k in insEligible(t)) { if (INS[k].when && (noSeasonal || !INS[k].when())) continue; if (!best || insMult(k) > insMult(best)) best = k; } return best; }
+  function insertFor(t, noSeasonal) { var best = null; for (var k in insEligible(t)) { if (INS[k].when && (noSeasonal || !INS[k].when())) continue; if (!best || insMultFor(k, t) > insMultFor(best, t)) best = k; } return best; }
   function roll(price) {
     var m = MODELS[price], r = weighted(m.rw), types = {}, ty;
     for (ty in (BYRT[r] || {})) types[ty] = TYPE_W[ty];
@@ -1549,7 +1654,7 @@ window.BADGE_ICONS = {"flawless":{"icon":"<path d=\"M12 24 21 11h22l9 13-20 30z\
   function hitInfo(id) { for (var i = 0; i < ECO.hits.length; i++) if (ECO.hits[i].id === id) return ECO.hits[i]; return null; }
   function gradeInfo(g) { for (var i = 0; i < ECO.grades.length; i++) if (ECO.grades[i].g === g) return ECO.grades[i]; return null; }
   function valueOf(c) {
-    var v = baseVal(c.s) * (c.ins ? insMult(c.ins) : 1) * (c.par ? parInfo(c.par).mult : 1) * (c.hit ? hitInfo(c.hit).mult : 1) * (c.gr ? gradeInfo(c.gr).mult : 1);
+    var v = baseVal(c.s) * (c.ins ? insMultFor(c.ins, c.s) : 1) * (c.par ? parInfo(c.par).mult : 1) * (c.hit ? hitInfo(c.hit).mult : 1) * (c.gr ? gradeInfo(c.gr).mult : 1);
     return Math.round(v * 100) / 100;
   }
   // win boost: grows with the card's value; a graded card's boost is then multiplied by its grade's boost
@@ -1615,7 +1720,7 @@ window.BADGE_ICONS = {"flawless":{"icon":"<path d=\"M12 24 21 11h22l9 13-20 30z\
     } else if (pi && pi.of && c.of !== pi.of) { c.of = pi.of; if (c.ser > pi.of) c.ser = pi.of; }
     // inserts follow the rules exactly: every qualifying card has one (the most valuable if several apply), nothing else does
     var best = insertFor(c.s, true);
-    var keepSeasonal = c.ins && INS[c.ins] && INS[c.ins].when && INS[c.ins].el(c.s, c.s.side !== "bad") && (!best || insMult(c.ins) >= insMult(best));
+    var keepSeasonal = c.ins && INS[c.ins] && INS[c.ins].when && INS[c.ins].el(c.s, c.s.side !== "bad") && (!best || insMultFor(c.ins, c.s) >= insMultFor(best, c.s));
     c.ins = keepSeasonal ? c.ins : best || null;
     if (c.hit && !hitInfo(c.hit)) c.hit = "relic";
     c.hit = fixHit(c.hit, c.s, c.ins);
@@ -1649,6 +1754,7 @@ window.BADGE_ICONS = {"flawless":{"icon":"<path d=\"M12 24 21 11h22l9 13-20 30z\
   }
   function setNo(c) { var n = ("00" + c.s.n).slice(-3); return c.ins && INS[c.ins] ? INS[c.ins].code + "-" + n : "#" + n; }
   function cardName(c) {
+    if (c.ins === "losbros" && lbData(c.s)) return (POOL.players[0] || {}).name + " + " + (POOL.players[1] || {}).name;
     var d = c.s.d;
     switch (c.s.type) {
       case "perf": return d.name; case "brawler": return title(d.brawler.name); case "map": return d.map;
@@ -1693,6 +1799,21 @@ window.BADGE_ICONS = {"flawless":{"icon":"<path d=\"M12 24 21 11h22l9 13-20 30z\
     }
   }
   var INSDECO = {
+    // Los Bros: Old West / Mexican-frontier showdown at sunset. Original art: mesas, saguaros, an adobe mission
+    // with a bell tower, drifting dust, papel picado across the top, crossed revolvers under the title,
+    // tumbleweed and a horseshoe along the bottom.
+    losbros: function () {
+      var cols = ["#e8344a", "#f6a21a", "#2fb5a8", "#7a4cc8", "#f2d22e", "#e85a9a", "#3a8be0"];
+      var flags = cols.concat(cols).map(function (c, i) { return '<i style="--c:' + c + ";animation-delay:-" + (i * .37).toFixed(2) + 's"></i>'; }).join("");
+      var cactus = '<svg viewBox="0 0 30 60"><path d="M13 60 V12 a3 3 0 0 1 6 0 V60Z M13 34 H8 a3 3 0 0 1 -3-3 V20 a2.5 2.5 0 0 1 5 0 V29 H13Z M19 28 H23 V17 a2.5 2.5 0 0 1 5 0 V30 a3 3 0 0 1 -3 3 H19Z" fill="#1d3a22" stroke="#0d1e10" stroke-width=".8"/></svg>';
+      var mission = '<svg viewBox="0 0 60 40"><path d="M6 40 V22 H22 V14 C22 8 30 4 30 4 C30 4 38 8 38 14 V22 H54 V40Z" fill="#f1e2c8" stroke="#8a6a4a" stroke-width=".7"/>' +
+        '<path d="M26 12 h8 v5 h-8z" fill="#3a2a1a"/><circle cx="30" cy="15" r="1.6" fill="#c9a24a"/><path d="M30 1 v4 M28.4 2.6 h3.2" stroke="#8a6a4a" stroke-width=".8"/>' +
+        '<path d="M26 40 V30 a4 4 0 0 1 8 0 V40Z" fill="#5a3a22"/><path d="M10 28 h4 v5 h-4z M46 28 h4 v5 h-4z" fill="#6a4a2a"/></svg>';
+      var guns = '<svg viewBox="0 0 60 30"><g fill="#2a1a10" stroke="#e0b24a" stroke-width=".8"><path d="M6 24 L30 9 L33 11 L36 9 L40 12 L37 15 L14 28 L10 26Z"/><path d="M54 24 L30 9 L27 11 L24 9 L20 12 L23 15 L46 28 L50 26Z"/></g><circle cx="30" cy="16" r="3" fill="#e0b24a"/></svg>';
+      return '<div class="lb-sky"></div><div class="lb-sun"></div><div class="lb-mesa"></div><div class="lb-mission">' + mission + '</div>' +
+        '<div class="lb-cac c1">' + cactus + '</div><div class="lb-cac c2">' + cactus + '</div><div class="lb-cac c3">' + cactus + '</div>' +
+        '<div class="lb-ground"></div><div class="lb-dust"></div><div class="lb-picado">' + flags + '</div><div class="lb-guns">' + guns + '</div>' +
+        '<div class="lb-weed"></div><div class="lb-shoe"></div>'; },
     // Ebenezer Scrooge: snowy Victorian street at night, gas lamps, frosted shop windows, a counting-house desk
     // with gold and a ledger, holly in the top corners, a wreath, presents and coal along the bottom, and a
     // small original Scrooge (nightcap, robe, candle, scowl) peeking from the lower-right corner.
@@ -1749,6 +1870,7 @@ window.BADGE_ICONS = {"flawless":{"icon":"<path d=\"M12 24 21 11h22l9 13-20 30z\
   // crooked typewriter letters: each letter nudged a little (same every time for the same word)
   function crook(txt) { return txt.split("").map(function (ch, i) { var r = ((i * 37) % 9 - 4) * .9, y = ((i * 53) % 5 - 2) * .025; return '<span style="rotate:' + r.toFixed(1) + "deg;translate:0 " + y.toFixed(3) + 'em">' + (ch === " " ? "&nbsp;" : esc(ch)) + "</span>"; }).join(""); }
   var INSTITLE = {
+    losbros: function () { return '<div class="it it-losbros"><b><i class="lb-rowel"></i>LOS BROS<i class="lb-rowel"></i></b></div>'; },
     scrooge: function () { return '<div class="it it-scrooge"><b>EBENEZER SCROOGE</b></div>'; },
     robbed: function () { return '<div class="it it-robbed"><b>' + crook("ROBBED") + '</b></div><div class="ia ia-robbed">NOT YOUR FAULT</div>'; },
     zerog: function () { return '<div class="it it-zerog"><b>ZERO G</b><i>MICROGRAVITY · MISSION LOG</i></div>'; },
@@ -1954,6 +2076,29 @@ window.BADGE_ICONS = {"flawless":{"icon":"<path d=\"M12 24 21 11h22l9 13-20 30z\
     h += footHTML(c) + '<i class="hl"></i>';
     return h;
   }
+  // ================================================================ Los Bros (horizontal duo insert)
+  function losBrosHTML(c) {
+    var b = lbData(c.s); if (!b) return teamHTML(c);
+    var d = b.d, ins = c.ins, h = "", ss = b.perf && b.y.grade === "S" && b.c.grade === "S";
+    var bounty = function (p) { return b.perf ? "$" + kf(p.damage) : "$" + (d.wins * 1000).toLocaleString("en-US"); };
+    h += '<div class="clip"><div class="bgl"></div>' + (INSDECO[ins] ? INSDECO[ins](c) : "") +
+      [["l", b.y], ["r", b.c]].map(function (x) { var p = x[1], star = b.perf && p.star;
+        return '<div class="lb-wanted ' + x[0] + (star ? " star" : "") + '"><b>SE BUSCA</b><i>' + esc(p.name) + "</i><span>RECOMPENSA</span><em>" + bounty(p) + "</em>" + (star ? '<u>★</u>' : "") + "</div>"; }).join("") +
+      '<i class="rf"></i><i class="glare"></i></div><div class="frm"></div><div class="frm2"></div>';
+    h += (INSTITLE[ins] ? INSTITLE[ins](c) : "") + (ss ? '<div class="lb-legend">LEYENDAS</div>' : "");
+    h += '<div class="lb-duo"><div class="l">' + img(bImg(b.y.brawler)) + '</div><div class="r">' + img(bImg(b.c.brawler)) + "</div></div>";
+    h += b.perf
+      ? '<div class="lb-mid ' + d.result + '"><b>' + (d.result === "victory" ? "VICTORY" : d.result === "defeat" ? "DEFEAT" : "DRAW") + "</b><i>" + esc(d.map) + "</i><i>" + esc(modeName(d.mode)) + " · " + esc(day(d.time)) + "</i></div>"
+      : '<div class="lb-mid duo"><b>' + d.games + "</b><i>GAMES TOGETHER</i><i>" + d.wins + " WINS · " + Math.round(d.winPct) + "%</i></div>";
+    h += '<div class="logo"><span class="crown"></span><b>BRAWL<i>CHROME</i></b></div>';
+    h += '<div class="lb-np">' + [b.y, b.c].map(function (p) {
+      return "<div><b>" + esc(p.name) + (b.perf ? ' <span class="gr g-' + p.grade + '">' + p.grade + "</span>" : "") + "</b><span>" + esc(title(p.brawler.name)) +
+        (b.perf ? " · " + p.kills + "K " + p.deaths + "D · " + kf(p.damage) : " · duo main") + "</span></div>"; }).join("") + "</div>";
+    h += hitsHTML(c);
+    if (c.ser) h += '<div class="sn"><span>' + serTxt(c) + "</span></div>";
+    h += footHTML(c) + '<i class="hl"></i>';
+    return h;
+  }
   function brawlerRec(tag, id) { var t = POOL.cards["brawler:" + tag + ":" + id]; return t ? t.d : null; }
   function playerRec(tag) { var t = POOL.cards["player:" + tag]; return t ? t.d : null; }
   function tagOf(name) { var p = (POOL.players || []).filter(function (x) { return x.name === name; })[0]; return p ? p.tag : null; }
@@ -2030,6 +2175,19 @@ window.BADGE_ICONS = {"flawless":{"icon":"<path d=\"M12 24 21 11h22l9 13-20 30z\
       tables.push({ cols: ["", "G", "W", "L", "WIN"], rows: [["2026", d.games, d.wins, d.losses, pc(d.wins, d.losses)]], total: true });
       fact = d.winPct >= 52 ? modeName(d.mode) + " is the duo's best mode." : "The duo is still figuring out " + modeName(d.mode) + ".";
     }
+    var lb = c.ins === "losbros" && lbData(c.s);
+    if (lb) {   // Los Bros back: both bros side by side
+      var tg = function (p) { return tagOf(p.name); };
+      if (lb.perf) {
+        tables = [{ cols: ["", "BRAWLER", "K", "D", "DMG", "GRD", "MVP"], rows: [lb.y, lb.c].map(function (p) { return [p.name, title(p.brawler.name), p.kills, p.deaths, kf(p.damage), p.grade, p.star ? "★" : "–"]; }) },
+          { cols: ["", "", "K", "D", "DMG", "AVG"], rows: [["Team", "", d.kills, d.deaths, kf(d.damage), d.avg]], total: true }];
+        fact = "Both bros graded " + lb.y.grade + " and " + lb.c.grade + " in this " + (d.result === "victory" ? "win" : "loss") + " on " + d.map + ".";
+      } else {
+        tables = [{ cols: ["", "BRAWLER", "G", "W-L", "WIN", "K/D", "AVG"], rows: [lb.y, lb.c].map(function (p) { var r = brawlerRec(tg(p), p.brawler.id) || {};
+          return [p.name, title(p.brawler.name), r.games == null ? "–" : r.games, r.wins == null ? "–" : wl(r.wins, r.losses), pc(r.wins || 0, r.losses || 0), r.kd == null ? "–" : r.kd, kf(r.avgDmg)]; }) }].concat(tables);
+      }
+      head = '<span class="b2">' + hd(lb.y.brawler) + hd(lb.c.brawler) + "</span>";
+    }
     var h = '<div class="b-top"><span class="b-no"><i>NO.</i>' + esc(num) + '</span><span class="b-set"><span class="crown"></span><b>BRAWL CHROME</b><i>2026 RANKED SERIES</i></span>' + (c.s.rc ? '<span class="b-rc">RC</span>' : "") + "</div>";
     h += '<div class="b-name"><b>' + esc(cardName(c)) + "</b><i>" + esc(sub) + "</i></div>";
     h += '<div class="b-bio"><span class="b-head">' + head + '</span><dl>' + bio.map(function (r) { return "<dt>" + esc(r[0]) + "</dt><dd>" + esc(r[1]) + "</dd>"; }).join("") + "</dl></div>";
@@ -2045,18 +2203,18 @@ window.BADGE_ICONS = {"flawless":{"icon":"<path d=\"M12 24 21 11h22l9 13-20 30z\
   }
   function cardHTML(c, o) {
     o = o || {};
-    var t = c.s, wide = t.type === "team", hs = hueOf(c);
+    var t = c.s, wide = isWide(c), hs = hueOf(c);
     var cls = ["cd", "r-" + t.rarity, "t-" + t.type, "p-" + (c.par || "base"), c.ins ? "ins-" + c.ins : "", c.ins && TITLED[c.ins] ? "ins-t" : "", c.hit ? "has-" + (c.hit === "auto" || c.hit === "dualauto" ? "auto" : "relic") : "", c.par && c.par.indexOf("plate") === 0 ? "p-plate" : "", c.ser ? "has-sn" : "", wide ? "wide" : "", o.cls || ""].filter(Boolean).join(" ");
     var back = o.cover ? '<div class="fc bk cover"><div class="em"><span class="crown"></span><b>BRAWL<br>CHROME</b><i>2026</i></div></div>' : '<div class="fc bk sback">' + backStats(c) + "</div>";
     var pi = c.par && parInfo(c.par), gv = "";
     if (pi) { var of = pi.of; cls += " par sc-" + (!of ? 1 : of >= 99 ? 2 : of >= 35 ? 3 : of >= 10 ? 4 : of > 1 ? 5 : 6); }
     if (pi && pi.col && ECO.colors && ECO.colors[pi.col]) { var cc = ECO.colors[pi.col]; cls += " gp pat-" + pi.pat + " col-" + pi.col; gv = ";--f1:" + cc[0] + ";--f2:" + cc[1] + ";--f3:" + cc[2] + ";--pc:" + cc[1] + ";--pc2:" + cc[2]; }
-    var card = '<div class="' + cls + '" data-id="' + c.id + '" style="--H:' + hs[0] + ";--S:" + hs[1] + gv + '"><div class="fl"><div class="fc fr">' + (wide ? teamHTML(c) : frontHTML(c)) + "</div>" + back + "</div></div>";
+    var card = '<div class="' + cls + '" data-id="' + c.id + '" style="--H:' + hs[0] + ";--S:" + hs[1] + gv + '"><div class="fl"><div class="fc fr">' + (c.ins === "losbros" ? losBrosHTML(c) : wide ? teamHTML(c) : frontHTML(c)) + "</div>" + back + "</div></div>";
     if (c.gr && !o.raw) card = slabHTML(c, card);
     return card;
   }
   function slabHTML(c, inner) {
-    var g = gradeInfo(c.gr), wide = c.s.type === "team";
+    var g = gradeInfo(c.gr), wide = isWide(c);
     var cert = String(hash(c.id) % 90000000 + 10000000);
     return '<div class="slab g' + c.gr + (wide ? " wide" : "") + '" data-id="' + c.id + '"><div class="lb"><div class="l"><div class="br"><span class="crown"></span>CROWN GRADING</div>' +
       "<div>2026 Brawl Chrome " + esc(setNo(c)) + "</div><div>" + esc(cardName(c)) + (c.s.rc ? " RC" : "") + "</div><div>" + esc(parLabel(c) + (c.ser ? " " + c.ser + "/" + c.of : "") + (c.ins ? " · " + INS[c.ins].name : "") + (c.hit ? " · " + hitInfo(c.hit).name : "")) + '</div><div class="bc"></div></div>' +
@@ -2315,7 +2473,7 @@ window.BADGE_ICONS = {"flawless":{"icon":"<path d=\"M12 24 21 11h22l9 13-20 30z\
   function quickAll() {
     var sealed = LED.cards.filter(function (c) { return c.sealed; });
     openOv('<h2>Opening ' + sealed.length + ' packs</h2><div class="cgrid" style="width:100%;max-width:1100px">' + sealed.map(function (c, i) {
-      return '<div class="tile' + (c.s.type === "team" ? " wide" : "") + '" style="animation:dealin .4s ' + (i * 0.05) + 's backwards">' + cardHTML(c, { cover: true, raw: true, cls: "flipped" }) + '<div class="val">' + CR(c.v) + "</div></div>"; }).join("") +
+      return '<div class="tile' + (isWide(c) ? " wide" : "") + '" style="animation:dealin .4s ' + (i * 0.05) + 's backwards">' + cardHTML(c, { cover: true, raw: true, cls: "flipped" }) + '<div class="val">' + CR(c.v) + "</div></div>"; }).join("") +
       '</div><div class="row" style="justify-content:center"><button class="btn" data-act="closeov">Done</button></div>');
     $$(".stage .cd").forEach(function (el, i) { setTimeout(function () { flipTo(el, false); if (i % 3 === 0) sfx("flip"); }, 400 + i * 120); });
     commit(function (L) { L.cards.forEach(function (c) { if (c.sealed) { c.sealed = false; logIt(L, { a: "rip", id: c.id, name: cardName(c), v: c.v, tier: c.tier, desc: shortDesc(c) }); } }); }, "Quick open " + sealed.length).catch(function (e) { toast(e.message, true); });
@@ -2385,7 +2543,7 @@ window.BADGE_ICONS = {"flawless":{"icon":"<path d=\"M12 24 21 11h22l9 13-20 30z\
     if (!list.length) h += '<div class="empty">No cards match.</div>';
     h += '<div class="cgrid">' + list.slice(0, flt.limit).map(function (g) {
       var c = g.c;
-      return '<div class="tile' + (c.s.type === "team" ? " wide" : "") + '">' + cardHTML(c) + '<div class="tags">' + tagsHTML(c) + '</div><div class="val">' + CR(c.v) + (g.n > 1 ? ' <span class="muted">×' + g.n + "</span>" : "") + "</div></div>";
+      return '<div class="tile' + (isWide(c) ? " wide" : "") + '">' + cardHTML(c) + '<div class="tags">' + tagsHTML(c) + '</div><div class="val">' + CR(c.v) + (g.n > 1 ? ' <span class="muted">×' + g.n + "</span>" : "") + "</div></div>";
     }).join("") + "</div>";
     if (list.length > flt.limit) h += '<div class="row" style="justify-content:center;margin-top:22px"><button class="btn ghost" data-act="more">Show more (' + (list.length - flt.limit) + ")</button></div>";
     v.innerHTML = h;
@@ -2497,7 +2655,7 @@ window.BADGE_ICONS = {"flawless":{"icon":"<path d=\"M12 24 21 11h22l9 13-20 30z\
     if (!mine.length) h += '<div class="empty">Cards worth more than 1 Crown start boosting. Rip some packs.</div>';
     h += '<div class="cgrid">' + mine.map(function (c) {
       var isEq = eq && eq.id === c.id;
-      return '<div class="tile' + (c.s.type === "team" ? " wide" : "") + '">' + cardHTML(c) + '<div class="val">×' + c.b + " · " + CR(c.v) + "</div>" + (MODE !== "view" && !isEq ? '<button class="btn" data-act="equip" data-id="' + c.id + '">Equip</button>' : isEq ? '<span class="tag eq">Equipped</span>' : "") + "</div>";
+      return '<div class="tile' + (isWide(c) ? " wide" : "") + '">' + cardHTML(c) + '<div class="val">×' + c.b + " · " + CR(c.v) + "</div>" + (MODE !== "view" && !isEq ? '<button class="btn" data-act="equip" data-id="' + c.id + '">Equip</button>' : isEq ? '<span class="tag eq">Equipped</span>' : "") + "</div>";
     }).join("") + "</div>";
     v.innerHTML = h;
   }
@@ -2590,10 +2748,16 @@ window.BADGE_ICONS = {"flawless":{"icon":"<path d=\"M12 24 21 11h22l9 13-20 30z\
     S.push(["Parallels on other cards", "", [mk(perfMe, { par: "gold", ser: 12, of: 50 }), mk(plMe, { par: "black", ser: 2, of: 10 }), mk(mp, { par: "ice", ser: 9, of: 35 }), mk(bd, { par: "pink-pulsar", ser: 11, of: 75 }),
       mk(rival, { par: "aqua-wave", ser: 61, of: 125 }), mk(nemesis, { par: "red", ser: 4, of: 5 }), mk(duoK, { par: "mojo" }), mk(rec, { par: "plate-m", ser: 1, of: 1 }), mk(team, { par: "superfractor", ser: 1, of: 1 })]]);
     // Inserts: one example card per insert design, each on a card it can actually land on
-    var insCards = Object.keys(INS).map(function (k) {
-      var key = null; for (var i = 0; i < keys.length && !key; i++) { var t = P[keys[i]]; if (INS[k].el(t, t.side !== "bad")) key = keys[i]; }
-      return key ? mk(key, { ins: k }) : null;
-    }).filter(Boolean);
+    var insCards = [];
+    Object.keys(INS).forEach(function (k) {
+      var key = null; for (var i = 0; i < keys.length && !key; i++) { var t = P[keys[i]]; if (INS[k].el(t, t.side !== "bad") && !(k === "losbros" && t.type !== "duo")) key = keys[i]; }
+      if (key) insCards.push(mk(key, { ins: k }));
+      if (k === "losbros") {   // second example: a duo performance, S + S if there is one
+        var perfs = keys.filter(function (x) { var b = lbData(P[x]); return b && b.perf; });
+        var pk = perfs.filter(function (x) { var b = lbData(P[x]); return b.y.grade === "S" && b.c.grade === "S"; })[0] || perfs[0];
+        if (pk) insCards.push(mk(pk, { ins: k }));
+      }
+    });
     S.push(["Inserts", insCards.length ? "One example of each insert design." : "No inserts yet.", insCards]);
     S.push(["Hits", "Relic, autograph, prime patch, dual autograph and patch autograph.", ECO.hits.map(function (x, i) { return mk([plPa, perfMe, br, duoK, plMe][i % 5], { hit: x.id }); }).concat([mk(team, { hit: "dualauto" })])]);
     S.push(["Graded (Crown Grading)", "Red label for a 10, blue for everything else.", [10, 9, 8, 7, 6].map(function (g) { return mk(perfPa, { gr: g }); }).concat([mk(team, { gr: 10 })])]);
@@ -2607,9 +2771,9 @@ window.BADGE_ICONS = {"flawless":{"icon":"<path d=\"M12 24 21 11h22l9 13-20 30z\
       h += '<h3 style="margin-top:34px">' + esc(s[0]) + "</h3>" + (s[1] ? '<p class="muted" style="margin:0 0 16px">' + esc(s[1]) + "</p>" : "");
       if (s[0] === "Card backs") { var any = GAL[Object.keys(GAL)[0]], backs = S[0][2].filter(Boolean).concat([S[2][2][20], S[8][2][0]]).filter(Boolean);
         h += '<div class="cgrid"><div class="tile">' + cardHTML(any, { cover: true, raw: true, cls: "flipped" }) + '<div class="tags"><span class="tag">Pack back</span></div></div>' +
-          backs.map(function (c) { return '<div class="tile' + (c.s.type === "team" ? " wide" : "") + '">' + cardHTML(c, { raw: true, cls: "flipped" }) + '<div class="tags"><span class="tag">' + esc(TYPES[c.s.type]) + (c.ser ? " · " + serTxt(c) : "") + "</span></div></div>"; }).join("") + "</div>"; return; }
+          backs.map(function (c) { return '<div class="tile' + (isWide(c) ? " wide" : "") + '">' + cardHTML(c, { raw: true, cls: "flipped" }) + '<div class="tags"><span class="tag">' + esc(TYPES[c.s.type]) + (c.ser ? " · " + serTxt(c) : "") + "</span></div></div>"; }).join("") + "</div>"; return; }
       h += '<div class="cgrid">' + s[2].filter(Boolean).map(function (c) {
-        return '<div class="tile' + (c.s.type === "team" ? " wide" : "") + '">' + cardHTML(c) + '<div class="tags">' + tagsHTML(c) + '<span class="tag">' + RL[c.s.rarity] + '</span></div><div class="val">' + CR(c.v) + '<span class="muted" style="font:600 14px var(--cond)">' + esc(TYPES[c.s.type]) + "</span></div></div>";
+        return '<div class="tile' + (isWide(c) ? " wide" : "") + '">' + cardHTML(c) + '<div class="tags">' + tagsHTML(c) + '<span class="tag">' + RL[c.s.rarity] + '</span></div><div class="val">' + CR(c.v) + '<span class="muted" style="font:600 14px var(--cond)">' + esc(TYPES[c.s.type]) + "</span></div></div>";
       }).join("") + "</div>";
     });
     v.innerHTML = h;
@@ -2736,7 +2900,8 @@ window.BADGE_ICONS = {"flawless":{"icon":"<path d=\"M12 24 21 11h22l9 13-20 30z\
     var w = Math.max(.6, x.measureText(el.textContent || " ").width / 100);   // name width in em
     var wide = cd.classList.contains("wide"), dual = sig.classList.contains("dual"), on = sig.classList.contains("oncard");
     // signing-line box in cqw (matches the .sig/.line layout in CSS), minus even padding
-    var av = wide ? (dual ? [29, 4.2] : [29, 5.6]) : on ? [66, 11] : dual ? [58, 6.8] : [58, 9.2];
+    var lbro = cd.classList.contains("ins-losbros");   // Los Bros: narrower sticker in the lower middle
+    var av = lbro ? (dual ? [23, 3.8] : [18, 4.6]) : wide ? (dual ? [29, 4.2] : [29, 5.6]) : on ? [66, 11] : dual ? [58, 6.8] : [58, 9.2];
     el.style.fontSize = Math.min(av[1], av[0] / w).toFixed(2) + "cqw";
   }
   function fitInks(root) { (root || document).querySelectorAll(".sig .ink").forEach(fitInk); }

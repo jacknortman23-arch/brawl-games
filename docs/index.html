@@ -8,7 +8,7 @@
 <title>Brawl Chrome · Packs</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Anton&family=Bangers&family=Barlow+Condensed:ital,wght@0,500;0,600;0,700;0,800;1,700&family=Lilita+One&family=Mrs+Saint+Delafield&family=Special+Elite&family=Black+Ops+One&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Bangers&family=Barlow+Condensed:ital,wght@0,500;0,600;0,700;0,800;1,700&family=Lilita+One&family=Mrs+Saint+Delafield&family=IM+Fell+English+SC&family=Special+Elite&family=Black+Ops+One&display=swap" rel="stylesheet">
 <style>
 /* =====================================================================
    PAGE UI: tokens, header, tabs, buttons, shop, packs, grid, overlays, sets
@@ -703,6 +703,65 @@ img.broken { display: none; }
   background: linear-gradient(180deg, #c9a467, #a9824a); clip-path: polygon(0 12%, 30% 12%, 36% 0, 100% 0, 100% 100%, 4% 100%, 0 80%, 3% 60%, 0 40%); opacity: .75; }
 .rb-file i { position: absolute; left: 14%; top: 34%; font: 2.6cqw/1 "Special Elite", monospace; font-style: normal; color: rgba(60,30,0,.75); letter-spacing: .1em; }
 
+/* ---------- scrooge: EBENEZER SCROOGE (December only) - a grumpy Victorian Christmas ----------
+   Original art after the 1843 book: snowy London street at night, gas lamps, frosted shop windows, a counting-house
+   desk with gold and a ledger, holly, a wreath, presents and coal, and a small scowling Scrooge with a candle.
+   Everything sits in the background layer, behind the brawler and every info plate. */
+.cd.ins-scrooge { --bg: linear-gradient(180deg, #0c1428, #121a2e 40%, #171a22 70%, #0b0c10); --bg-tex-show: none; --bg-dots-show: none; --rays-show: none; --halo-op: 0; --map-op: 0;
+  --frame: linear-gradient(135deg, #f3dc9a, #8a6a24 18%, #e8c35a 34%, #2a1e10 50%, #b3122a 62%, #1f6b3a 78%, #f3dc9a); --nb: linear-gradient(90deg, #0a0f1c, #1c2440 60%, #0e1322);
+  --accent: #e8c35a; --rim: #ffe2a0; --ia-edge: #d4162a;
+  --art-filter: drop-shadow(-.5cqw -.3cqw .6cqw rgba(255,210,130,.55)) drop-shadow(0 0 1.8cqw rgba(255,190,90,.3)) drop-shadow(0 2cqw 2cqw rgba(0,0,0,.65));
+  --it-font: "IM Fell English SC", Georgia, serif; --it-size: 6.5cqw; --it-ls: .02em; --it-pad: 0 9cqw; --it-b-ink: transparent; --it-clip: text; --it-paint: stroke fill; --it-stroke: .35cqw #2a1a06;
+  --it-fill: linear-gradient(180deg, #fff6d6 0 20%, #f0cf74 42%, #b98a24 66%, #f6dc8a 86%, #8a6414);
+  --it-filter: drop-shadow(0 0 .35cqw rgba(225,240,255,.95)) drop-shadow(0 0 1.1cqw rgba(190,220,255,.55)) drop-shadow(0 .45cqw .5cqw rgba(0,0,0,.7)); }
+.cd.ins-scrooge.has-relic:not(.wide) { --it-pad: 0 24cqw 0 2cqw; --it-size: 5.6cqw; }      /* relic window sits top-right */
+.cd.wide.ins-scrooge { --it-top: 2.6%; --it-size: 4cqw; --it-pad: 0; }                       /* safety only: team cards can't get it */
+.cd.wide.ins-scrooge .trio { top: 23%; }
+.ia-scrooge { color: #ff8a96; border: .35cqw solid #d4162a; rotate: -7deg; letter-spacing: .1em; font-family: "IM Fell English SC", Georgia, serif; font-size: 3.6cqw; }
+.es-sky { position: absolute; inset: 0; z-index: 1; pointer-events: none;
+  background: radial-gradient(circle, rgba(255,255,255,.7) 0 .12cqw, transparent .26cqw) 0 0/7.3cqw 6.1cqw, radial-gradient(60% 30% at 50% 0, rgba(80,110,170,.25), transparent); }
+/* the street: building fronts on both sides, frosted shop windows, a door with a wreath, two gas lamps */
+.es-street { position: absolute; inset: 0; z-index: 1; pointer-events: none;
+  background: linear-gradient(90deg, #1a1d26 0 22%, transparent 22% 78%, #1a1d26 78%) 0 14%/100% 64% no-repeat,
+    repeating-linear-gradient(0deg, rgba(0,0,0,.25) 0 .2cqw, transparent .2cqw 3.2cqw) 0 14%/100% 64% no-repeat; }
+.es-shop { position: absolute; width: 16%; height: 15%; border-radius: .6cqw; box-shadow: inset 0 0 0 .6cqw #2a2216, 0 0 3cqw rgba(255,190,90,.35);
+  background: linear-gradient(90deg, transparent 48%, #2a2216 48% 52%, transparent 52%), linear-gradient(0deg, transparent 48%, #2a2216 48% 52%, transparent 52%),
+    radial-gradient(circle at 50% 60%, rgba(255,214,140,.95), rgba(220,150,60,.75) 60%, rgba(140,90,40,.8)); }
+.es-shop::after { content: ""; position: absolute; inset: 0; border-radius: .6cqw; background: radial-gradient(120% 60% at 50% 0, rgba(235,245,255,.75), transparent 55%), radial-gradient(80% 50% at 0 100%, rgba(235,245,255,.6), transparent 60%); }
+.es-shop.s1 { left: 3%; top: 30%; } .es-shop.s2 { right: 3%; top: 26%; }
+.es-door { position: absolute; left: 4%; top: 50%; width: 12%; height: 22%; border-radius: 5cqw 5cqw 0 0; background: linear-gradient(90deg, #3a1a14, #5a281c 50%, #3a1a14); box-shadow: inset 0 0 0 .5cqw #22100c; }
+.es-wreath { position: absolute; left: 50%; top: 18%; width: 7.4cqw; aspect-ratio: 1; translate: -50% 0; border-radius: 50%;
+  background: radial-gradient(circle, transparent 0 34%, #1f6b3a 36% 62%, transparent 64%), radial-gradient(circle at 50% 88%, #d4162a 0 12%, transparent 14%);
+  box-shadow: 0 0 0 .2cqw #0c3a1e inset; }
+.es-lamp { position: absolute; width: 1cqw; height: 24%; background: #15171c; }
+.es-lamp::before { content: ""; position: absolute; left: 50%; top: -3cqw; width: 4.4cqw; height: 4.8cqw; translate: -50% 0; border-radius: .6cqw .6cqw 1.4cqw 1.4cqw;
+  background: radial-gradient(circle, #fff3c8, #ffcb6a 50%, #c47a20); box-shadow: 0 0 2.4cqw #ffc45a, 0 0 6cqw rgba(255,180,70,.6); }
+.es-lamp.l1 { right: 18%; top: 22%; } .es-lamp.l2 { left: 20%; top: 18%; height: 18%; }
+/* counting-house desk off to the right: stacks of gold and a ledger */
+.es-desk { position: absolute; right: -2%; top: 52%; width: 30%; height: 8%; background: linear-gradient(180deg, #4a2e1a, #2e1c10); border-radius: .6cqw; box-shadow: 0 1cqw 1.4cqw rgba(0,0,0,.5); z-index: 1; }
+.es-coins { position: absolute; left: 8%; bottom: 100%; width: 40%; height: 7cqw;
+  background: repeating-linear-gradient(0deg, #f0cf74 0 .7cqw, #8a6414 .7cqw .9cqw) 0 100%/30% 70% no-repeat, repeating-linear-gradient(0deg, #f0cf74 0 .7cqw, #8a6414 .7cqw .9cqw) 50% 100%/30% 100% no-repeat,
+    repeating-linear-gradient(0deg, #f0cf74 0 .7cqw, #8a6414 .7cqw .9cqw) 100% 100%/30% 55% no-repeat; filter: drop-shadow(0 0 .8cqw rgba(255,200,90,.5)); }
+.es-ledger { position: absolute; right: 8%; bottom: 100%; width: 40%; height: 3cqw; border-radius: .3cqw; background: linear-gradient(90deg, #6a1a1a, #3a0e0e 10%, #efe4c8 12% 49%, #8a7a5a 49.5% 50.5%, #efe4c8 51% 88%, #3a0e0e 90%); transform: skewX(-12deg); }
+/* holly in the top corners, presents and coal along the bottom (behind the name bar) */
+.es-holly { position: absolute; top: 1%; width: 22cqw; z-index: 1; pointer-events: none; filter: drop-shadow(0 .5cqw .5cqw rgba(0,0,0,.6)); }
+.es-holly svg, .es-gifts svg, .es-man svg { display: block; width: 100%; height: auto; }
+.es-holly.l { left: 0; rotate: -12deg; } .es-holly.r { right: 0; scale: -1 1; rotate: 12deg; }
+.es-gifts { position: absolute; left: 0; right: 0; bottom: 2%; z-index: 1; pointer-events: none; }
+.es-gifts svg { height: 13cqw; }
+/* small original Scrooge peeking from the lower-right corner, candle in hand */
+.es-man { position: absolute; right: 0; bottom: 13%; width: 19cqw; z-index: 1; pointer-events: none; filter: drop-shadow(0 .6cqw .8cqw rgba(0,0,0,.6)); }
+.es-glow { animation: es-flicker 2.2s ease-in-out infinite alternate; transform-origin: 14px 40px; }
+.es-flame { animation: es-flicker 1.1s ease-in-out infinite alternate; transform-origin: 13.5px 40px; }
+/* falling snow: two layers drifting down slowly */
+.es-snow { position: absolute; left: 0; right: 0; top: -40%; height: 140%; z-index: 1; pointer-events: none;
+  background: radial-gradient(circle, rgba(255,255,255,.95) 0 .32cqw, transparent .44cqw) 0 0/9.1cqw 8.3cqw, radial-gradient(circle, rgba(255,255,255,.75) 0 .22cqw, transparent .32cqw) 3.7cqw 4.1cqw/6.7cqw 7.9cqw;
+  animation: es-fall 16s linear infinite; }
+.es-snow.b { opacity: .6; background-size: 12.3cqw 11.1cqw, 8.9cqw 9.7cqw; animation-duration: 24s; }
+@keyframes es-fall { 0% { transform: translateY(0); } 100% { transform: translateY(28.57%); } }
+@keyframes es-flicker { 0% { opacity: .65; transform: scale(.94); } 100% { opacity: 1; transform: scale(1.06); } }
+@media (prefers-reduced-motion: reduce) { .es-snow, .es-glow, .es-flame { animation: none; } }
+
 /* ---------- 6. card types ---------- */
 .cd.t-badge { --bg: radial-gradient(70% 55% at 50% 42%, hsl(var(--H) 60% 38%), hsl(var(--H) 70% 16%) 60%, #05050a); }
 .cd.t-nemesis {
@@ -1264,9 +1323,15 @@ window.BADGE_ICONS = {"flawless":{"icon":"<path d=\"M12 24 21 11h22l9 13-20 30z\
     zerog: { name: "Zero G", code: "ZG", w: 1, rule: "0 deaths, grade A or S", how: "0 deaths with a grade of A or S",
       el: function (t) { return t.type === "perf" && !!t.d && t.d.deaths === 0 && (t.d.grade === "A" || t.d.grade === "S"); } },
     robbed: { name: "Robbed", code: "RB", w: 1, rule: "losses graded A or S", how: "A loss with a grade of A or S",
-      el: function (t) { return t.type === "perf" && !!t.d && t.d.result === "defeat" && (t.d.grade === "A" || t.d.grade === "S"); } }
+      el: function (t) { return t.type === "perf" && !!t.d && t.d.result === "defeat" && (t.d.grade === "A" || t.d.grade === "S"); } },
+    // December only (player's local date). Cards pulled in December keep it forever.
+    scrooge: { name: "Ebenezer Scrooge", code: "ES", w: 1, rule: "losses · December only", how: "A loss pulled in December", season: "December only",
+      when: isDecember, el: function (t) { return t.type === "perf" && !!t.d && t.d.result === "defeat"; } }
   };
-  var TITLED = { untouchable: 1, supernova: 1, zerog: 1, robbed: 1 };
+  var TITLED = { untouchable: 1, supernova: 1, zerog: 1, robbed: 1, scrooge: 1 };
+  // the player's local date; local test mode can pretend it's another day with ?today=YYYY-MM-DD
+  function today() { var m = /[?&]local=1/.test(location.search) && /[?&]today=(\d{4})-(\d{2})-(\d{2})/.exec(location.search); return m ? new Date(+m[1], +m[2] - 1, +m[3], 12) : new Date(); }
+  function isDecember() { return today().getMonth() === 11; }
   var CDN = "https://cdn.brawlify.com/";
   var LS_TOKEN = "bp.token", LS_NAME = "bp.name", LS_MUTE = "bp.mute", LS_LOCAL = "bp.localLedger";
   var EMPTY = { v: 1, spent: 0, sold: 0, bonus: 0, cards: [], serials: {}, equip: [], daily: {}, log: [], sets: {} };
@@ -1461,7 +1526,7 @@ window.BADGE_ICONS = {"flawless":{"icon":"<path d=\"M12 24 21 11h22l9 13-20 30z\
     var ks = byR[t.type] && byR[t.type].length ? byR[t.type] : byR._; if (!ks || !ks.length) return null;
     var kw = {}; ks.forEach(function (x) { kw[x] = keyW(POOL.cards[x]); }); return weighted(kw);
   }
-  function insertFor(t) { var best = null; for (var k in insEligible(t)) if (!best || insMult(k) > insMult(best)) best = k; return best; }
+  function insertFor(t, noSeasonal) { var best = null; for (var k in insEligible(t)) { if (INS[k].when && (noSeasonal || !INS[k].when())) continue; if (!best || insMult(k) > insMult(best)) best = k; } return best; }
   function roll(price) {
     var m = MODELS[price], r = weighted(m.rw), types = {}, ty;
     for (ty in (BYRT[r] || {})) types[ty] = TYPE_W[ty];
@@ -1547,7 +1612,9 @@ window.BADGE_ICONS = {"flawless":{"icon":"<path d=\"M12 24 21 11h22l9 13-20 30z\
       } else { c.ser = null; c.of = null; }
     } else if (pi && pi.of && c.of !== pi.of) { c.of = pi.of; if (c.ser > pi.of) c.ser = pi.of; }
     // inserts follow the rules exactly: every qualifying card has one (the most valuable if several apply), nothing else does
-    c.ins = insertFor(c.s) || null;
+    var best = insertFor(c.s, true);
+    var keepSeasonal = c.ins && INS[c.ins] && INS[c.ins].when && INS[c.ins].el(c.s, c.s.side !== "bad") && (!best || insMult(c.ins) >= insMult(best));
+    c.ins = keepSeasonal ? c.ins : best || null;
     if (c.hit && !hitInfo(c.hit)) c.hit = "relic";
     c.hit = fixHit(c.hit, c.s, c.ins);
     // pack prices were cut 5x (Dec 2026): cards pulled at an old price point at the matching new tier
@@ -1624,6 +1691,35 @@ window.BADGE_ICONS = {"flawless":{"icon":"<path d=\"M12 24 21 11h22l9 13-20 30z\
     }
   }
   var INSDECO = {
+    // Ebenezer Scrooge: snowy Victorian street at night, gas lamps, frosted shop windows, a counting-house desk
+    // with gold and a ledger, holly in the top corners, a wreath, presents and coal along the bottom, and a
+    // small original Scrooge (nightcap, robe, candle, scowl) peeking from the lower-right corner.
+    scrooge: function () {
+      var holly = '<svg viewBox="0 0 60 40"><g><path d="M4 22 C10 6 22 4 30 14 C24 12 20 20 26 24 C18 22 14 30 18 34 C10 30 6 30 4 22Z" fill="#1f6b3a" stroke="#0c3a1e" stroke-width="1.2"/>' +
+        '<path d="M56 20 C48 6 36 6 30 16 C36 13 40 20 34 25 C42 23 46 30 42 34 C50 30 54 29 56 20Z" fill="#2a7d45" stroke="#0c3a1e" stroke-width="1.2"/>' +
+        '<circle cx="28" cy="18" r="4" fill="#d4162a"/><circle cx="34" cy="21" r="4" fill="#e01e32"/><circle cx="29" cy="25" r="4" fill="#b80f22"/>' +
+        '<circle cx="27" cy="17" r="1.2" fill="#ffd0d4"/><circle cx="33" cy="20" r="1.2" fill="#ffd0d4"/></g></svg>';
+      var man = '<svg viewBox="0 0 60 90"><defs><radialGradient id="esglow"><stop offset="0" stop-color="#ffd98a" stop-opacity=".9"/><stop offset="1" stop-color="#ffb43a" stop-opacity="0"/></radialGradient></defs>' +
+        '<circle cx="14" cy="40" r="16" fill="url(#esglow)" class="es-glow"/>' +
+        '<path d="M10 90 L14 56 C18 46 42 46 46 56 L52 90Z" fill="#5a2a2a" stroke="#1a0c0c" stroke-width="1.5"/>' +
+        '<path d="M30 52 L30 90" stroke="#3a1818" stroke-width="1.5"/>' +
+        '<path d="M14 62 C10 58 10 50 14 46" fill="none" stroke="#5a2a2a" stroke-width="6" stroke-linecap="round"/>' +
+        '<rect x="11" y="40" width="5" height="9" rx="1" fill="#f1e6c8" stroke="#6a5a3a" stroke-width=".8"/><path d="M13.5 40 C11.5 37 13 34 13.5 32 C14.5 35 16 37 13.5 40Z" fill="#ffcf5a" class="es-flame"/>' +
+        '<ellipse cx="31" cy="36" rx="9" ry="11" fill="#e8d6c4" stroke="#3a2a20" stroke-width="1.2"/>' +
+        '<path d="M20 30 C22 14 40 12 46 22 L54 32 C55 36 51 37 50 34 L42 28 C38 26 26 26 22 32Z" fill="#efe7d6" stroke="#5a5040" stroke-width="1.2"/><circle cx="53" cy="34" r="2.6" fill="#efe7d6" stroke="#5a5040"/>' +
+        '<path d="M25 33 L29 35 M33 35 L37 33" stroke="#1a120c" stroke-width="1.6" stroke-linecap="round"/><circle cx="27.5" cy="36.5" r="1" fill="#1a120c"/><circle cx="34.5" cy="36.5" r="1" fill="#1a120c"/>' +
+        '<path d="M31 37 L29 42 L31 42.5" fill="none" stroke="#8a6a5a" stroke-width="1"/><path d="M27 45 C29 43.5 33 43.5 35 45" fill="none" stroke="#3a2a20" stroke-width="1.4" stroke-linecap="round"/>' +
+        '<path d="M23 40 C22 46 25 50 27 50 M39 40 C40 46 37 50 35 50" fill="none" stroke="#cfc7b8" stroke-width="1.2"/></svg>';
+      var gifts = '<svg viewBox="0 0 100 20" preserveAspectRatio="none"><g stroke="#1a0c0c" stroke-width=".4">' +
+        '<rect x="4" y="8" width="10" height="12" fill="#b3122a"/><rect x="8" y="8" width="2" height="12" fill="#e8c35a"/><rect x="4" y="12" width="10" height="2" fill="#e8c35a"/>' +
+        '<rect x="16" y="11" width="8" height="9" fill="#1f6b3a"/><rect x="19" y="11" width="2" height="9" fill="#e8c35a"/>' +
+        '<rect x="74" y="9" width="9" height="11" fill="#1f4f8a"/><rect x="77.6" y="9" width="1.8" height="11" fill="#d4162a"/>' +
+        '<rect x="85" y="12" width="11" height="8" fill="#b3122a"/><rect x="89.6" y="12" width="1.8" height="8" fill="#e8f0f8"/></g>' +
+        '<g fill="#14161a"><ellipse cx="30" cy="18.5" rx="3.6" ry="2"/><ellipse cx="35" cy="19" rx="3" ry="1.6"/><ellipse cx="64" cy="18.6" rx="3.4" ry="2"/><ellipse cx="68.6" cy="19.2" rx="2.6" ry="1.4"/></g></svg>';
+      return '<div class="es-sky"></div><div class="es-street"><i class="es-shop s1"></i><i class="es-shop s2"></i><i class="es-door"><b class="es-wreath"></b></i>' +
+        '<i class="es-lamp l1"></i><i class="es-lamp l2"></i></div><div class="es-desk"><i class="es-coins"></i><i class="es-ledger"></i></div>' +
+        '<div class="es-holly l">' + holly + '</div><div class="es-holly r">' + holly + '</div><div class="es-gifts">' + gifts + "</div>" +
+        '<div class="es-snow a"></div><div class="es-snow b"></div><div class="es-man">' + man + "</div>"; },
     // Robbed: rainy night street, police-light glow from both sides, a torn case-file folder in a corner
     robbed: function () { return '<div class="rb-glow l"></div><div class="rb-glow r"></div><div class="rb-street"></div><div class="rb-rain"></div><div class="rb-file"><i>CASE FILE</i></div>'; },
     // Zero G: space-station window, Earth's curve below, tools / bolts / bubbles drifting around the brawler
@@ -1651,6 +1747,7 @@ window.BADGE_ICONS = {"flawless":{"icon":"<path d=\"M12 24 21 11h22l9 13-20 30z\
   // crooked typewriter letters: each letter nudged a little (same every time for the same word)
   function crook(txt) { return txt.split("").map(function (ch, i) { var r = ((i * 37) % 9 - 4) * .9, y = ((i * 53) % 5 - 2) * .025; return '<span style="rotate:' + r.toFixed(1) + "deg;translate:0 " + y.toFixed(3) + 'em">' + (ch === " " ? "&nbsp;" : esc(ch)) + "</span>"; }).join(""); }
   var INSTITLE = {
+    scrooge: function () { return '<div class="it it-scrooge"><b>EBENEZER SCROOGE</b></div><div class="ia ia-scrooge">BAH, HUMBUG!</div>'; },
     robbed: function () { return '<div class="it it-robbed"><b>' + crook("ROBBED") + '</b></div><div class="ia ia-robbed">NOT YOUR FAULT</div>'; },
     zerog: function () { return '<div class="it it-zerog"><b>ZERO G</b><i>MICROGRAVITY · MISSION LOG</i></div>'; },
     supernova: function () { return '<div class="it it-supernova"><b>SUPERNOVA</b></div>'; },
@@ -2446,7 +2543,7 @@ window.BADGE_ICONS = {"flawless":{"icon":"<path d=\"M12 24 21 11h22l9 13-20 30z\
       '<tr><td>Insert</td><td>×' + ECO.insertMult + "</td></tr><tr><td>Rookie (RC)</td><td>×" + ECO.rcMult + '</td></tr></table><table class="odds" style="margin-top:14px"><tr><th>Grade</th><th>Chance</th><th>Value</th></tr>' +
       ECO.grades.map(function (g) { var tw = ECO.grades.reduce(function (s, x) { return s + x.w; }, 0); return "<tr><td>" + g.label + " " + g.g + "</td><td>" + Math.round(100 * g.w / tw) + "%</td><td>×" + g.mult + "</td></tr>"; }).join("") + "</table></div>" +
       '<div><h3>Base value</h3><table class="odds"><tr><th>Rarity</th><th>Crowns</th></tr>' + RAR.map(function (r) { return "<tr><td>" + RL[r] + "</td><td>" + ECO.rarityValue[r] + "+</td></tr>"; }).join("") + "</table>" +
-      (Object.keys(INS).length ? '<h3 style="margin-top:16px">Inserts</h3><table class="odds">' : '<h3 style="margin-top:16px">Inserts</h3><p class="muted">None right now.</p><table class="odds">') + Object.keys(INS).map(function (k) { return "<tr><td>" + esc(INS[k].name) + "</td><td>" + INS[k].code + "</td><td>×" + insMult(k) + " value</td><td>" + ECO.tiers.map(function (t) { return esc(t.name) + " " + pct((MODELS[t.price].insPack || {})[k] || 0); }).join(" · ") + " per pack" + (INS[k].cs ? " · case hit" : "") + " · " + esc(INS[k].rule || "") + "</td></tr>"; }).join("") + "</table></div></div>";
+      (Object.keys(INS).length ? '<h3 style="margin-top:16px">Inserts</h3><table class="odds">' : '<h3 style="margin-top:16px">Inserts</h3><p class="muted">None right now.</p><table class="odds">') + Object.keys(INS).map(function (k) { return "<tr><td>" + esc(INS[k].name) + "</td><td>" + INS[k].code + "</td><td>×" + insMult(k) + " value</td><td>" + ECO.tiers.map(function (t) { return esc(t.name) + " " + pct((MODELS[t.price].insPack || {})[k] || 0); }).join(" · ") + " per pack" + (INS[k].cs ? " · case hit" : "") + (INS[k].season ? " · <b>" + esc(INS[k].season) + "</b>" + (INS[k].when() ? " (live now)" : " (not rolling right now)") : "") + " · " + esc(INS[k].rule || "") + "</td></tr>"; }).join("") + "</table></div></div>";
     v.innerHTML = h;
   }
 

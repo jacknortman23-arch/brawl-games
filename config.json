@@ -940,7 +940,8 @@
       "untouchable": 10,
       "supernova": 12,
       "zerog": 2.5,
-      "robbed": 2.6
+      "robbed": 2.6,
+      "scrooge": 2.4
     },
     "laserChance": 0.1,
     "typeWeights": {

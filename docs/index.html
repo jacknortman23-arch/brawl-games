@@ -720,7 +720,6 @@ img.broken { display: none; }
 .cd.ins-scrooge.has-relic:not(.wide) { --it-pad: 0 24cqw 0 2cqw; --it-size: 4.4cqw; }      /* relic window sits top-right */
 .cd.wide.ins-scrooge { --it-top: 2.6%; --it-size: 4cqw; --it-pad: 0; }                       /* safety only: team cards can't get it */
 .cd.wide.ins-scrooge .trio { top: 23%; }
-.ia-scrooge { color: #ff9aa4; border: .35cqw solid #d4162a; rotate: -7deg; letter-spacing: .08em; font-family: "Playfair Display SC", Georgia, serif; font-weight: 900; font-size: 3.6cqw; }
 .es-sky { position: absolute; inset: 0; z-index: 1; pointer-events: none;
   background: radial-gradient(circle, rgba(255,255,255,.7) 0 .12cqw, transparent .26cqw) 0 0/7.3cqw 6.1cqw, radial-gradient(60% 30% at 50% 0, rgba(80,110,170,.25), transparent); }
 /* the street: building fronts on both sides, frosted shop windows, a door with a wreath, two gas lamps */
@@ -1750,7 +1749,7 @@ window.BADGE_ICONS = {"flawless":{"icon":"<path d=\"M12 24 21 11h22l9 13-20 30z\
   // crooked typewriter letters: each letter nudged a little (same every time for the same word)
   function crook(txt) { return txt.split("").map(function (ch, i) { var r = ((i * 37) % 9 - 4) * .9, y = ((i * 53) % 5 - 2) * .025; return '<span style="rotate:' + r.toFixed(1) + "deg;translate:0 " + y.toFixed(3) + 'em">' + (ch === " " ? "&nbsp;" : esc(ch)) + "</span>"; }).join(""); }
   var INSTITLE = {
-    scrooge: function () { return '<div class="it it-scrooge"><b>EBENEZER SCROOGE</b></div><div class="ia ia-scrooge">BAH, HUMBUG!</div>'; },
+    scrooge: function () { return '<div class="it it-scrooge"><b>EBENEZER SCROOGE</b></div>'; },
     robbed: function () { return '<div class="it it-robbed"><b>' + crook("ROBBED") + '</b></div><div class="ia ia-robbed">NOT YOUR FAULT</div>'; },
     zerog: function () { return '<div class="it it-zerog"><b>ZERO G</b><i>MICROGRAVITY · MISSION LOG</i></div>'; },
     supernova: function () { return '<div class="it it-supernova"><b>SUPERNOVA</b></div>'; },

@@ -8,7 +8,7 @@
 <title>Brawl Chrome · Packs</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Anton&family=Bangers&family=Barlow+Condensed:ital,wght@0,500;0,600;0,700;0,800;1,700&family=Lilita+One&family=Mrs+Saint+Delafield&family=IM+Fell+English+SC&family=Special+Elite&family=Black+Ops+One&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Bangers&family=Barlow+Condensed:ital,wght@0,500;0,600;0,700;0,800;1,700&family=Lilita+One&family=Mrs+Saint+Delafield&family=IM+Fell+English+SC&family=Playfair+Display+SC:wght@900&family=Special+Elite&family=Black+Ops+One&display=swap" rel="stylesheet">
 <style>
 /* =====================================================================
    PAGE UI: tokens, header, tabs, buttons, shop, packs, grid, overlays, sets
@@ -711,13 +711,16 @@ img.broken { display: none; }
   --frame: linear-gradient(135deg, #f3dc9a, #8a6a24 18%, #e8c35a 34%, #2a1e10 50%, #b3122a 62%, #1f6b3a 78%, #f3dc9a); --nb: linear-gradient(90deg, #0a0f1c, #1c2440 60%, #0e1322);
   --accent: #e8c35a; --rim: #ffe2a0; --ia-edge: #d4162a;
   --art-filter: drop-shadow(-.5cqw -.3cqw .6cqw rgba(255,210,130,.55)) drop-shadow(0 0 1.8cqw rgba(255,190,90,.3)) drop-shadow(0 2cqw 2cqw rgba(0,0,0,.65));
-  --it-font: "IM Fell English SC", Georgia, serif; --it-size: 6.5cqw; --it-ls: .02em; --it-pad: 0 9cqw; --it-b-ink: transparent; --it-clip: text; --it-paint: stroke fill; --it-stroke: .35cqw #2a1a06;
-  --it-fill: linear-gradient(180deg, #fff6d6 0 20%, #f0cf74 42%, #b98a24 66%, #f6dc8a 86%, #8a6414);
-  --it-filter: drop-shadow(0 0 .35cqw rgba(225,240,255,.95)) drop-shadow(0 0 1.1cqw rgba(190,220,255,.55)) drop-shadow(0 .45cqw .5cqw rgba(0,0,0,.7)); }
-.cd.ins-scrooge.has-relic:not(.wide) { --it-pad: 0 24cqw 0 2cqw; --it-size: 5.6cqw; }      /* relic window sits top-right */
+  /* title on a dark ribbon plate so it reads against the night street: solid bright gold, dark outline, frosty glow */
+  --it-font: "Playfair Display SC", Georgia, serif; --it-size: 6.4cqw; --it-ls: .03em; --it-b-display: inline-block; --it-b-ink: #ffd56a; --it-b-pad: .9cqw 3cqw .7cqw;
+  --it-fill: linear-gradient(180deg, rgba(8,12,26,.94), rgba(16,20,38,.94)); --it-border: .35cqw solid #d9a93a;
+  --it-shadow: 0 .25cqw 0 #3a2200, 0 0 1.2cqw rgba(255,200,90,.45);
+  --it-filter: drop-shadow(0 0 .5cqw rgba(220,238,255,.85)) drop-shadow(0 .6cqw .8cqw rgba(0,0,0,.7)); }
+.it-scrooge b { font-weight: 900; border-radius: .8cqw; -webkit-text-stroke: .12cqw #2a1600; paint-order: stroke fill; }
+.cd.ins-scrooge.has-relic:not(.wide) { --it-pad: 0 24cqw 0 2cqw; --it-size: 4.4cqw; }      /* relic window sits top-right */
 .cd.wide.ins-scrooge { --it-top: 2.6%; --it-size: 4cqw; --it-pad: 0; }                       /* safety only: team cards can't get it */
 .cd.wide.ins-scrooge .trio { top: 23%; }
-.ia-scrooge { color: #ff8a96; border: .35cqw solid #d4162a; rotate: -7deg; letter-spacing: .1em; font-family: "IM Fell English SC", Georgia, serif; font-size: 3.6cqw; }
+.ia-scrooge { color: #ff9aa4; border: .35cqw solid #d4162a; rotate: -7deg; letter-spacing: .08em; font-family: "Playfair Display SC", Georgia, serif; font-weight: 900; font-size: 3.6cqw; }
 .es-sky { position: absolute; inset: 0; z-index: 1; pointer-events: none;
   background: radial-gradient(circle, rgba(255,255,255,.7) 0 .12cqw, transparent .26cqw) 0 0/7.3cqw 6.1cqw, radial-gradient(60% 30% at 50% 0, rgba(80,110,170,.25), transparent); }
 /* the street: building fronts on both sides, frosted shop windows, a door with a wreath, two gas lamps */

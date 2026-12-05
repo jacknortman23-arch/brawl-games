@@ -1,93 +1,9 @@
 {
- "updated": "2026-12-04T21:59:22Z",
- "wins": 87,
- "crowns": 87.0,
+ "updated": "2026-12-05T01:19:17Z",
+ "wins": 101,
+ "crowns": 127.18,
  "multiplier": 2.87,
  "recent": [
-  {
-   "time": "2026-12-01T20:39:59Z",
-   "map": "Hideout",
-   "mode": "bounty",
-   "crowns": 1.0
-  },
-  {
-   "time": "2026-12-01T20:47:08Z",
-   "map": "Shooting Star",
-   "mode": "bounty",
-   "crowns": 1.0
-  },
-  {
-   "time": "2026-12-01T20:49:25Z",
-   "map": "Parallel Plays",
-   "mode": "hotZone",
-   "crowns": 1.0
-  },
-  {
-   "time": "2026-12-01T20:57:06Z",
-   "map": "Flaring Phoenix",
-   "mode": "knockout",
-   "crowns": 1.0
-  },
-  {
-   "time": "2026-12-01T21:02:36Z",
-   "map": "Undermine",
-   "mode": "gemGrab",
-   "crowns": 1.0
-  },
-  {
-   "time": "2026-12-01T21:08:09Z",
-   "map": "Hot Potato",
-   "mode": "heist",
-   "crowns": 1.0
-  },
-  {
-   "time": "2026-12-01T21:11:05Z",
-   "map": "Dueling Beetles",
-   "mode": "hotZone",
-   "crowns": 1.0
-  },
-  {
-   "time": "2026-12-01T21:25:56Z",
-   "map": "Double Swoosh",
-   "mode": "gemGrab",
-   "crowns": 1.0
-  },
-  {
-   "time": "2026-12-01T21:36:23Z",
-   "map": "Gem Fort",
-   "mode": "gemGrab",
-   "crowns": 1.0
-  },
-  {
-   "time": "2026-12-01T21:38:01Z",
-   "map": "Gem Fort",
-   "mode": "gemGrab",
-   "crowns": 1.0
-  },
-  {
-   "time": "2026-12-01T21:42:03Z",
-   "map": "Double Swoosh",
-   "mode": "gemGrab",
-   "crowns": 1.0
-  },
-  {
-   "time": "2026-12-01T21:46:03Z",
-   "map": "Double Swoosh",
-   "mode": "gemGrab",
-   "crowns": 1.0
-  },
-  {
-   "time": "2026-12-01T22:01:31Z",
-   "map": "Out in the Open",
-   "mode": "knockout",
-   "crowns": 1.0
-  },
-  {
-   "time": "2026-12-01T22:04:51Z",
-   "map": "Out in the Open",
-   "mode": "knockout",
-   "crowns": 1.0
-  },
   {
    "time": "2026-12-02T23:46:50Z",
    "map": "Out in the Open",
@@ -153,7 +69,91 @@
    "map": "Parallel Plays",
    "mode": "hotZone",
    "crowns": 1.0
+  },
+  {
+   "time": "2026-12-04T23:17:03Z",
+   "map": "Out in the Open",
+   "mode": "knockout",
+   "crowns": 2.87
+  },
+  {
+   "time": "2026-12-04T23:20:09Z",
+   "map": "Out in the Open",
+   "mode": "knockout",
+   "crowns": 2.87
+  },
+  {
+   "time": "2026-12-04T23:38:32Z",
+   "map": "Dry Season",
+   "mode": "bounty",
+   "crowns": 2.87
+  },
+  {
+   "time": "2026-12-04T23:40:39Z",
+   "map": "Dry Season",
+   "mode": "bounty",
+   "crowns": 2.87
+  },
+  {
+   "time": "2026-12-04T23:45:04Z",
+   "map": "Center Stage",
+   "mode": "brawlBall",
+   "crowns": 2.87
+  },
+  {
+   "time": "2026-12-04T23:51:53Z",
+   "map": "Center Stage",
+   "mode": "brawlBall",
+   "crowns": 2.87
+  },
+  {
+   "time": "2026-12-05T00:26:31Z",
+   "map": "Bridge Too Far",
+   "mode": "heist",
+   "crowns": 2.87
+  },
+  {
+   "time": "2026-12-05T00:44:51Z",
+   "map": "Center Stage",
+   "mode": "brawlBall",
+   "crowns": 2.87
+  },
+  {
+   "time": "2026-12-05T00:47:35Z",
+   "map": "Hard Rock Mine",
+   "mode": "gemGrab",
+   "crowns": 2.87
+  },
+  {
+   "time": "2026-12-05T00:50:59Z",
+   "map": "New Horizons",
+   "mode": "knockout",
+   "crowns": 2.87
+  },
+  {
+   "time": "2026-12-05T00:54:39Z",
+   "map": "Layer Cake",
+   "mode": "bounty",
+   "crowns": 2.87
+  },
+  {
+   "time": "2026-12-05T00:56:43Z",
+   "map": "Layer Cake",
+   "mode": "bounty",
+   "crowns": 2.87
+  },
+  {
+   "time": "2026-12-05T01:02:10Z",
+   "map": "Gem Fort",
+   "mode": "gemGrab",
+   "crowns": 2.87
+  },
+  {
+   "time": "2026-12-05T01:05:53Z",
+   "map": "Gem Fort",
+   "mode": "gemGrab",
+   "crowns": 2.87
   }
  ],
- "games": 203
+ "games": 240
 }

@@ -807,6 +807,68 @@ img.broken { display: none; }
 @keyframes lg-drift { 0% { transform: translate(0, 0) rotate(-10deg); } 100% { transform: translate(3cqw, 5cqw) rotate(25deg); } }
 @media (prefers-reduced-motion: reduce) { .lg-glint, .lg-drift { animation: none; } }
 
+/* ---------- ballhog: IF YOU NOT BALLHOG THEN DIE - meme-energy "I'm not passing" card ----------
+   Original cartoon art: Brawl Ball-style field at night under stadium lights, a big glowing ball tucked at the
+   brawler's side (below the face) with motion lines, ignored teammates shouting for the pass, and silly
+   tombstones along the bottom. Everything sits in the background layer, behind the brawler and every info plate. */
+.cd.ins-ballhog { --bg: linear-gradient(180deg, #0a1430, #101e44 38%, #13305a 52%, #1d6a34 58%, #145226 80%, #0c3218); --bg-tex-show: none; --bg-dots-show: none; --rays-show: none; --halo-op: 0; --map-op: 0;
+  --frame: linear-gradient(135deg, #ffd08a, #c24a0a 18%, #ff9a3a 34%, #102040 52%, #2a8a44 70%, #ff7a1a 86%, #ffd08a); --nb: linear-gradient(90deg, #08122a, #14284e 60%, #0a1834);
+  --accent: #ff8a2a; --rim: #ffc070; --ia-edge: #ff8a2a;
+  --art-filter: drop-shadow(0 0 .3cqw #ffd8a0) drop-shadow(0 0 1.4cqw rgba(255,140,40,.45)) drop-shadow(0 2cqw 2cqw rgba(0,0,0,.6));
+  --it-top: 12.6cqw; --it-font: var(--anton); --it-ls: .02em; --it-b-ink: #ffffff; --it-rot: rotate(-2.5deg); }
+/* two crooked lines: "IF YOU NOT BALLHOG" / "THEN DIE", white with a thick black outline */
+.it-ballhog b { display: block; line-height: .96; }
+.it-ballhog b:first-child { font-size: min(6.4cqw, var(--it-fit, 99cqw)); }
+.it-ballhog b:last-child { font-size: min(8.4cqw, var(--it-fit, 99cqw)); color: #ffd23a; rotate: 2deg; }
+.it-ballhog b span { display: inline-block; -webkit-text-stroke: .9cqw #000; paint-order: stroke fill; text-shadow: 0 .5cqw 0 #000; }
+.cd.ins-ballhog.has-relic:not(.wide) .it-ballhog { right: 22%; }
+.cd.ins-ballhog.has-sn:not(.wide) { --it-top: 15cqw; }   /* numbered: clear the serial stamp */
+.cd.ins-ballhog.has-relic:not(.wide) .it-ballhog b:first-child { font-size: 4.8cqw; } .cd.ins-ballhog.has-relic:not(.wide) .it-ballhog b:last-child { font-size: 6.4cqw; }
+.cd.wide.ins-ballhog { --it-top: 2%; } .cd.wide.ins-ballhog .it-ballhog b { font-size: 3cqw; }   /* safety only: team cards can't get it */
+.cd.wide.ins-ballhog .trio { top: 23%; }
+/* goals plate (dark, readable) and the HOG MODE sticker for 2-goal games */
+.ia-ballhog { color: #ffd23a; letter-spacing: .12em; }
+.bh-hog { position: absolute; right: 3.6cqw; top: 73cqw; z-index: var(--z-info); padding: 1cqw 1.6cqw .8cqw; rotate: 8deg; pointer-events: none; border-radius: 1cqw;
+  font: 3.4cqw/1 var(--anton); letter-spacing: .08em; color: #1a0a00; background: linear-gradient(180deg, #ffd23a, #ff8a1a); box-shadow: 0 0 0 .4cqw #1a0a00, 0 .6cqw 1cqw rgba(0,0,0,.5); }
+.bh-trick { position: absolute; left: 50%; top: 66%; translate: -50% 0; z-index: 1; padding: .8cqw 4cqw .6cqw; font: 4cqw/1 var(--anton); letter-spacing: .12em; color: #fff;
+  background: linear-gradient(180deg, #ff4a2a, #b81a0a); clip-path: polygon(0 0, 100% 0, 95% 50%, 100% 100%, 0 100%, 5% 50%); }
+/* the night stadium: sky, two light towers, the field with chalk lines */
+.bh-sky { position: absolute; inset: 0; z-index: 1; pointer-events: none;
+  background: radial-gradient(circle, rgba(255,255,255,.7) 0 .1cqw, transparent .22cqw) 0 0/6.7cqw 5.3cqw, radial-gradient(60% 24% at 50% 52%, rgba(255,255,255,.14), transparent); -webkit-mask: linear-gradient(180deg, #000 45%, transparent 56%); mask: linear-gradient(180deg, #000 45%, transparent 56%); }
+.bh-light { position: absolute; top: 4%; width: 16cqw; height: 8cqw; z-index: 1; pointer-events: none; border-radius: 1cqw;
+  background: radial-gradient(circle, #fff 0 .9cqw, transparent 1.1cqw) 0 0/4cqw 4cqw, #2a3448; box-shadow: 0 0 4cqw 2cqw rgba(255,250,220,.45), 0 0 10cqw 4cqw rgba(255,250,220,.2); }
+.bh-light.l { left: 2%; rotate: -10deg; } .bh-light.r { right: 2%; rotate: 10deg; }
+.bh-field { position: absolute; left: 0; right: 0; top: 56%; bottom: 0; z-index: 1; pointer-events: none;
+  background: linear-gradient(180deg, transparent 0 49%, rgba(255,255,255,.75) 49% 50.5%, transparent 50.5%),
+    radial-gradient(28% 18% at 50% 50%, transparent 0 88%, rgba(255,255,255,.7) 89% 93%, transparent 94%),
+    repeating-linear-gradient(90deg, rgba(255,255,255,.05) 0 8cqw, transparent 8cqw 16cqw); }
+/* ignored teammates: small silhouettes with speech bubbles that pop in one at a time */
+.bh-mate { position: absolute; z-index: 1; width: 14cqw; pointer-events: none; }
+.bh-sil { display: block; width: 7cqw; height: 13cqw; margin: 6cqw auto 0; background: radial-gradient(circle at 50% 18%, #050a18 0 26%, transparent 27%), radial-gradient(ellipse 50% 46% at 50% 76%, #050a18 98%, transparent);
+  filter: drop-shadow(0 0 .6cqw rgba(140,180,255,.5)); }
+.bh-mate b { position: absolute; left: 50%; top: 0; translate: -50% 0; padding: .7cqw 1.2cqw .6cqw; border-radius: 1.4cqw; white-space: nowrap; font: 3.4cqw/1 var(--anton); letter-spacing: .04em; color: #111;
+  background: #fff; box-shadow: 0 .4cqw .6cqw rgba(0,0,0,.4); }
+.bh-mate b::after { content: ""; position: absolute; left: 40%; bottom: -1cqw; border: .6cqw solid transparent; border-top: .8cqw solid #fff; border-bottom: 0; }
+.cd.vis .bh-mate b { animation: bh-pop .35s cubic-bezier(.2,1.6,.4,1) 1 both; }
+@keyframes bh-pop { 0% { transform: scale(0); opacity: 0; } 100% { transform: scale(1); opacity: 1; } }
+/* the ball, tucked at the brawler's side below the face, with motion lines streaming behind */
+.bh-lines { position: absolute; left: 4%; top: 60%; width: 52%; height: 16%; z-index: 1; pointer-events: none; opacity: .7;
+  background: repeating-linear-gradient(180deg, transparent 0 1.6cqw, rgba(255,255,255,.7) 1.6cqw 2cqw, transparent 2cqw 3.4cqw); -webkit-mask: linear-gradient(90deg, transparent, #000 70%); mask: linear-gradient(90deg, transparent, #000 70%); }
+.bh-ball { position: absolute; left: 60%; top: 58%; width: 24cqw; aspect-ratio: 1; z-index: 1; pointer-events: none; }
+.bh-glow { position: absolute; inset: -40%; border-radius: 50%; background: radial-gradient(circle, rgba(255,150,40,.85), rgba(255,110,20,.35) 45%, transparent 70%); animation: bh-pulse 1.6s ease-in-out infinite alternate; }
+.bh-orb { position: absolute; inset: 0; border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #fff6d0 0 10%, transparent 24%), repeating-conic-gradient(from 20deg, #ff8a1a 0 30deg, #ffb24a 30deg 60deg), #ff8a1a;
+  box-shadow: inset -2cqw -2cqw 3cqw rgba(120,30,0,.55), 0 0 0 .5cqw #5a1a00; }
+@keyframes bh-pulse { 0% { opacity: .55; transform: scale(.92); } 100% { opacity: 1; transform: scale(1.08); } }
+/* silly tombstones along the bottom edge (behind the name bar), with little flowers */
+.bh-stone { position: absolute; bottom: 20%; width: 15cqw; height: var(--h); z-index: 1; pointer-events: none; border-radius: 6cqw 6cqw .6cqw .6cqw; text-align: center;
+  background: linear-gradient(180deg, #b9c0cc, #7c8494); box-shadow: inset 0 0 0 .4cqw #5a6272, 0 .6cqw .8cqw rgba(0,0,0,.4); color: #2a3040; }
+.bh-stone span { display: block; margin-top: 1.4cqw; font: 3cqw/1 var(--anton); letter-spacing: .06em; }
+.bh-stone i { display: block; margin-top: .5cqw; font: 700 2cqw/1.05 var(--cond); font-style: normal; letter-spacing: .04em; }
+.bh-stone u { position: absolute; left: -1cqw; right: -1cqw; bottom: -.6cqw; height: 2.4cqw; text-decoration: none;
+  background: radial-gradient(circle, #ff6aa8 0 .6cqw, transparent .7cqw) 10% 40%/4cqw 2.4cqw, radial-gradient(circle, #ffe14a 0 .6cqw, transparent .7cqw) 70% 50%/4.6cqw 2.4cqw, linear-gradient(180deg, transparent 50%, #2f8a3a 50%); }
+@media (prefers-reduced-motion: reduce) { .bh-glow, .cd.vis .bh-mate b { animation: none; } }
+
 /* ---------- 6. card types ---------- */
 .cd.t-badge { --bg: radial-gradient(70% 55% at 50% 42%, hsl(var(--H) 60% 38%), hsl(var(--H) 70% 16%) 60%, #05050a); }
 .cd.t-nemesis {
@@ -1458,12 +1520,15 @@ window.BADGE_ICONS = {"flawless":{"icon":"<path d=\"M12 24 21 11h22l9 13-20 30z\
       when: isDecember, el: function (t) { return t.type === "perf" && !!t.d && t.d.result === "defeat"; } },
     longan: { name: "Longan", code: "LG", w: 1, rule: "wins with a kill rating of 80+", how: "A win with a kill rating of 80 or higher",
       el: function (t) { var r = t.type === "perf" && t.d && t.d.ratings; return !!(r && t.d.result === "victory" && typeof r.kil === "number" && r.kil >= 80); } },
+    ballhog: { name: "If You Not Ballhog Then Die", short: "Ballhog", code: "BH", w: 1, rule: "Brawl Ball games where the player scored", how: "A Brawl Ball game where the player scored at least one goal",
+      el: function (t) { var d = t.type === "perf" && t.d, m = d && d.modeStat; return !!(d && d.mode === "brawlBall" && m && m.type === "goals" && typeof m.value === "number" && m.value >= 1); } },
     // Los Bros: horizontal duo insert. Generic YAWOOZEE + cozzlo duo card, or a game where BOTH got A or S.
     losbros: { name: "Los Bros", code: "LB", w: 1, rule: "the YAWOOZEE + cozzlo duo card, or games where both got A or S", how: "YAWOOZEE + cozzlo: the duo card, or a game where both got A or S",
       el: function (t) { return !!lbData(t); },
       multFor: function (t) { var b = lbData(t); return b && b.perf && b.y.grade === "S" && b.c.grade === "S" ? lbSS() : insMult("losbros"); } }
   };
-  var TITLED = { untouchable: 1, supernova: 1, zerog: 1, robbed: 1, scrooge: 1, losbros: 1, longan: 1 };
+  var TITLED = { untouchable: 1, supernova: 1, zerog: 1, robbed: 1, scrooge: 1, losbros: 1, longan: 1, ballhog: 1 };
+  function insName(k, tight) { return INS[k] ? (tight && INS[k].short) || INS[k].name : ""; }   // tight spots (tags, footer, slab) use the short name
   // Los Bros data for a card, or null if it can't be one (missing fields = not eligible)
   function lbData(t) {
     var d = t && t.d; if (!d) return null;
@@ -1844,6 +1909,17 @@ window.BADGE_ICONS = {"flawless":{"icon":"<path d=\"M12 24 21 11h22l9 13-20 30z\
     }
   }
   var INSDECO = {
+    // If You Not Ballhog Then Die: Brawl Ball field at night, a big glowing ball tucked at the brawler's side with
+    // motion lines, ignored teammates shouting for the pass, and silly tombstones along the bottom.
+    ballhog: function (c) {
+      var g = (c.s.d.modeStat || {}).value || 0;
+      var mates = [["l", 4, 36, "PASS!!"], ["l", 9, 52, "BRO"], ["r", 82, 34, "I'M OPEN"], ["r", 86, 52, "???"]].map(function (m, i) {
+        return '<div class="bh-mate ' + m[0] + '" style="left:' + m[1] + "%;top:" + m[2] + '%"><i class="bh-sil"></i><b style="animation-delay:' + (.35 + i * .45).toFixed(2) + 's">' + m[3] + "</b></div>"; }).join("");
+      var stone = function (txt, x, h) { return '<div class="bh-stone" style="left:' + x + "%;--h:" + h + 'cqw"><span>RIP</span><i>' + txt + '</i><u></u></div>'; };
+      return '<div class="bh-sky"></div><div class="bh-light l"></div><div class="bh-light r"></div><div class="bh-field"></div>' + mates +
+        '<div class="bh-lines"></div><div class="bh-ball"><i class="bh-glow"></i><i class="bh-orb"></i></div>' +
+        stone("PASSED ONCE", 2, 17) + stone("TEAMWORK", 66, 15.5) + stone("SHARING", 82.5, 14.5) +
+        (g >= 3 ? '<div class="bh-trick">HAT TRICK</div>' : ""); },
     // Longan: a sunlit longan orchard. Leafy branches with hanging fruit frame both sides and the top corners;
     // cracked-open "dragon eye" fruit and a bamboo basket sit in the bottom corners; a soft glowing eye shape
     // sits behind the brawler's body; a few leaves drift.
@@ -1945,6 +2021,9 @@ window.BADGE_ICONS = {"flawless":{"icon":"<path d=\"M12 24 21 11h22l9 13-20 30z\
   // crooked typewriter letters: each letter nudged a little (same every time for the same word)
   function crook(txt) { return txt.split("").map(function (ch, i) { var r = ((i * 37) % 9 - 4) * .9, y = ((i * 53) % 5 - 2) * .025; return '<span style="rotate:' + r.toFixed(1) + "deg;translate:0 " + y.toFixed(3) + 'em">' + (ch === " " ? "&nbsp;" : esc(ch)) + "</span>"; }).join(""); }
   var INSTITLE = {
+    ballhog: function (c) { var g = (c.s.d.modeStat || {}).value || 0;
+      return '<div class="it it-ballhog"><b>' + crook("IF YOU NOT BALLHOG") + "</b><b>" + crook("THEN DIE") + "</b></div>" +
+        '<div class="ia ia-ballhog">GOALS: ' + g + "</div>" + (g === 2 ? '<div class="bh-hog">HOG MODE</div>' : ""); },
     longan: function () { return '<div class="it it-longan"><b>L<span class="lg-leafo">O</span>NGAN</b><i>DRAGON EYE</i></div>'; },
     losbros: function () { return '<div class="it it-losbros"><b><i class="lb-rowel"></i>LOS BROS<i class="lb-rowel"></i></b></div>'; },
     scrooge: function () { return '<div class="it it-scrooge"><b>EBENEZER SCROOGE</b></div>'; },
@@ -2273,7 +2352,7 @@ window.BADGE_ICONS = {"flawless":{"icon":"<path d=\"M12 24 21 11h22l9 13-20 30z\
     });
     h += '<div class="b-fact"><b>DID YOU KNOW?</b><span>' + esc(fact) + "</span></div>";
     if (c.ins && INS[c.ins]) h += '<div class="b-ins"><b>' + esc(INS[c.ins].name.toUpperCase()) + (INS[c.ins].cs ? " · CASE HIT" : " INSERT") + "</b><span>" + esc(INS[c.ins].how || INS[c.ins].rule || "") + "</span></div>";
-    h += '<div class="b-foot"><span>© 2026 BRAWL CHROME · ' + esc(RL[c.s.rarity].toUpperCase()) + " · " + esc(parLabel(c).toUpperCase()) + (c.ins ? " · " + esc(INS[c.ins].name.toUpperCase()) : "") + "</span>" +
+    h += '<div class="b-foot"><span>© 2026 BRAWL CHROME · ' + esc(RL[c.s.rarity].toUpperCase()) + " · " + esc(parLabel(c).toUpperCase()) + (c.ins ? " · " + esc(insName(c.ins, true).toUpperCase()) : "") + "</span>" +
       (c.ser ? '<span class="b-sn">' + serTxt(c) + "</span>" : '<span class="b-bc"></span>') + "</div>";
     return h;
   }
@@ -2293,7 +2372,7 @@ window.BADGE_ICONS = {"flawless":{"icon":"<path d=\"M12 24 21 11h22l9 13-20 30z\
     var g = gradeInfo(c.gr), wide = isWide(c);
     var cert = String(hash(c.id) % 90000000 + 10000000);
     return '<div class="slab g' + c.gr + (wide ? " wide" : "") + '" data-id="' + c.id + '"><div class="lb"><div class="l"><div class="br"><span class="crown"></span>CROWN GRADING</div>' +
-      "<div>2026 Brawl Chrome " + esc(setNo(c)) + "</div><div>" + esc(cardName(c)) + (c.s.rc ? " RC" : "") + "</div><div>" + esc(parLabel(c) + (c.ser ? " " + c.ser + "/" + c.of : "") + (c.ins ? " · " + INS[c.ins].name : "") + (c.hit ? " · " + hitInfo(c.hit).name : "")) + '</div><div class="bc"></div></div>' +
+      "<div>2026 Brawl Chrome " + esc(setNo(c)) + "</div><div>" + esc(cardName(c)) + (c.s.rc ? " RC" : "") + "</div><div>" + esc(parLabel(c) + (c.ser ? " " + c.ser + "/" + c.of : "") + (c.ins ? " · " + insName(c.ins, true) : "") + (c.hit ? " · " + hitInfo(c.hit).name : "")) + '</div><div class="bc"></div></div>' +
       '<div class="r"><i>' + g.label + "</i><b>" + c.gr + "</b><i>" + cert + "</i></div></div>" + inner + "</div>";
   }
   function tagsHTML(c) {
@@ -2301,7 +2380,7 @@ window.BADGE_ICONS = {"flawless":{"icon":"<path d=\"M12 24 21 11h22l9 13-20 30z\
     if (c.ser) t.push('<span class="tag num">' + (c.of === 1 ? (c.par.indexOf("plate") === 0 ? "Plate 1/1" : "1/1") : c.ser + "/" + c.of) + "</span>");
     else if (c.par) t.push('<span class="tag num">' + esc(parInfo(c.par).name.replace(" Refractor", "")) + "</span>");
     if (c.hit) t.push('<span class="tag hit">' + { relic: "Relic", auto: "Auto", patchauto: "Patch Auto", prime: "Prime Patch", dualauto: "Dual Auto" }[c.hit] + "</span>");
-    if (c.ins) t.push('<span class="tag ins">' + esc(INS[c.ins].name) + "</span>");
+    if (c.ins) t.push('<span class="tag ins">' + esc(insName(c.ins, true)) + "</span>");
     if (c.gr) t.push('<span class="tag gd">' + c.gr + "</span>");
     if (c.s.rc) t.push('<span class="tag rc">RC</span>');
     var eq = equipped(); if (eq && eq.id === c.id) t.push('<span class="tag eq">Equipped</span>');
@@ -2545,7 +2624,7 @@ window.BADGE_ICONS = {"flawless":{"icon":"<path d=\"M12 24 21 11h22l9 13-20 30z\
       return c.v;
     }, "Sell " + id).then(function (v) { sfx("coin"); toast("Sold for " + cr(v) + " Crowns"); return v; });
   }
-  function shortDesc(c) { return [c.ser ? (c.of === 1 ? "1/1" : c.ser + "/" + c.of) : c.par ? parInfo(c.par).name : "", c.hit ? hitInfo(c.hit).name : "", c.ins ? INS[c.ins].name : "", c.gr ? "Graded " + c.gr : "", RL[c.s.rarity]].filter(Boolean).join(" · "); }
+  function shortDesc(c) { return [c.ser ? (c.of === 1 ? "1/1" : c.ser + "/" + c.of) : c.par ? parInfo(c.par).name : "", c.hit ? hitInfo(c.hit).name : "", c.ins ? insName(c.ins, true) : "", c.gr ? "Graded " + c.gr : "", RL[c.s.rarity]].filter(Boolean).join(" · "); }
   function quickAll() {
     var sealed = LED.cards.filter(function (c) { return c.sealed; });
     openOv('<h2>Opening ' + sealed.length + ' packs</h2><div class="cgrid" style="width:100%;max-width:1100px">' + sealed.map(function (c, i) {

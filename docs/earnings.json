@@ -1,51 +1,9 @@
 {
- "updated": "2026-12-05T01:19:17Z",
- "wins": 101,
- "crowns": 127.18,
+ "updated": "2026-12-06T00:11:37Z",
+ "wins": 108,
+ "crowns": 147.27,
  "multiplier": 2.87,
  "recent": [
-  {
-   "time": "2026-12-02T23:46:50Z",
-   "map": "Out in the Open",
-   "mode": "knockout",
-   "crowns": 1.0
-  },
-  {
-   "time": "2026-12-02T23:49:42Z",
-   "map": "Layer Cake",
-   "mode": "bounty",
-   "crowns": 1.0
-  },
-  {
-   "time": "2026-12-02T23:55:47Z",
-   "map": "New Horizons",
-   "mode": "knockout",
-   "crowns": 1.0
-  },
-  {
-   "time": "2026-12-02T23:58:54Z",
-   "map": "Parallel Plays",
-   "mode": "hotZone",
-   "crowns": 1.0
-  },
-  {
-   "time": "2026-12-03T00:12:54Z",
-   "map": "Out in the Open",
-   "mode": "knockout",
-   "crowns": 1.0
-  },
-  {
-   "time": "2026-12-03T00:18:56Z",
-   "map": "Shooting Star",
-   "mode": "bounty",
-   "crowns": 1.0
-  },
-  {
-   "time": "2026-12-04T00:10:50Z",
-   "map": "New Horizons",
-   "mode": "knockout",
-   "crowns": 1.0
-  },
   {
    "time": "2026-12-04T00:13:17Z",
    "map": "Kaboom Canyon",
@@ -153,7 +111,49 @@
    "map": "Gem Fort",
    "mode": "gemGrab",
    "crowns": 2.87
+  },
+  {
+   "time": "2026-12-05T23:24:50Z",
+   "map": "Hard Rock Mine",
+   "mode": "gemGrab",
+   "crowns": 2.87
+  },
+  {
+   "time": "2026-12-05T23:27:12Z",
+   "map": "Hard Rock Mine",
+   "mode": "gemGrab",
+   "crowns": 2.87
+  },
+  {
+   "time": "2026-12-05T23:32:18Z",
+   "map": "Dry Season",
+   "mode": "bounty",
+   "crowns": 2.87
+  },
+  {
+   "time": "2026-12-05T23:33:38Z",
+   "map": "Dry Season",
+   "mode": "bounty",
+   "crowns": 2.87
+  },
+  {
+   "time": "2026-12-05T23:38:58Z",
+   "map": "Layer Cake",
+   "mode": "bounty",
+   "crowns": 2.87
+  },
+  {
+   "time": "2026-12-05T23:40:51Z",
+   "map": "Layer Cake",
+   "mode": "bounty",
+   "crowns": 2.87
+  },
+  {
+   "time": "2026-12-05T23:47:43Z",
+   "map": "Kaboom Canyon",
+   "mode": "heist",
+   "crowns": 2.87
   }
  ],
- "games": 240
+ "games": 250
 }

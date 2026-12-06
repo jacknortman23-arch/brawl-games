@@ -1519,12 +1519,12 @@ window.BADGE_ICONS = {"flawless":{"icon":"<path d=\"M12 24 21 11h22l9 13-20 30z\
     // December only (player's local date). Cards pulled in December keep it forever.
     scrooge: { name: "Ebenezer Scrooge", code: "ES", w: 1, rule: "losses · December only", how: "A loss pulled in December", season: "December only",
       when: isDecember, el: function (t) { return t.type === "perf" && !!t.d && t.d.result === "defeat"; } },
-    longan: { name: "Longan", code: "LG", w: 1, rule: "wins with a kill rating of 80+", how: "A win with a kill rating of 80 or higher",
+    longan: { name: "Longan", code: "LG", w: 1, cs: 1, chance: .125, rule: "wins with a kill rating of 80+", how: "A win with a kill rating of 80 or higher",
       el: function (t) { var r = t.type === "perf" && t.d && t.d.ratings; return !!(r && t.d.result === "victory" && typeof r.kil === "number" && r.kil >= 80); } },
     ballhog: { name: "If You Not Ballhog Then Die", short: "Ballhog", code: "BH", w: 1, rule: "Brawl Ball games where the player scored", how: "A Brawl Ball game where the player scored at least one goal",
       el: function (t) { var d = t.type === "perf" && t.d, m = d && d.modeStat; return !!(d && d.mode === "brawlBall" && m && m.type === "goals" && typeof m.value === "number" && m.value >= 1); } },
     // Los Bros: horizontal duo insert. Generic YAWOOZEE + cozzlo duo card, or a game where BOTH got A or S.
-    losbros: { name: "Los Bros", code: "LB", w: 1, rule: "the YAWOOZEE + cozzlo duo card, or games where both got A or S", how: "YAWOOZEE + cozzlo: the duo card, or a game where both got A or S",
+    losbros: { name: "Los Bros", code: "LB", w: 1, cs: 1, chance: .125, rule: "the YAWOOZEE + cozzlo duo card, or games where both got A or S", how: "YAWOOZEE + cozzlo: the duo card, or a game where both got A or S",
       el: function (t) { return !!lbData(t); },
       multFor: function (t) { var b = lbData(t); return b && b.perf && b.y.grade === "S" && b.c.grade === "S" ? lbSS() : insMult("losbros"); } }
   };
@@ -1681,7 +1681,7 @@ window.BADGE_ICONS = {"flawless":{"icon":"<path d=\"M12 24 21 11h22l9 13-20 30z\
       var tw = 0, s = 0, sx = 0, se = 0, sk = {}, types = BYRT[r] || {};
       Object.keys(types).forEach(function (ty) {
         var ks = types[ty], a = 0, ax = 0, ae = 0, ww = 0, ak = {};
-        ks.forEach(function (k) { var t = POOL.cards[k], w = keyW(t), b = insertFor(t), e = insExp(t); a += w * baseVal(t); ax += w * baseVal(t) * (e - 1); if (b) { ae += w; ak[b] = (ak[b] || 0) + w; } ww += w; });
+        ks.forEach(function (k) { var t = POOL.cards[k], w = keyW(t), e = insExp(t); a += w * baseVal(t); ax += w * baseVal(t) * (e - 1); insDist(t).forEach(function (x) { ae += w * x[1]; ak[x[0]] = (ak[x[0]] || 0) + w * x[1]; }); ww += w; });
         s += TYPE_W[ty] * a / ww; sx += TYPE_W[ty] * ax / ww; se += TYPE_W[ty] * ae / ww; for (var b2 in ak) sk[b2] = (sk[b2] || 0) + TYPE_W[ty] * ak[b2] / ww; tw += TYPE_W[ty]; });
       if (tw) { AVG[r] = s / tw; AVGX[r] = sx / tw; ELIG[r] = se / tw; ELIGK[r] = {}; for (var b3 in sk) ELIGK[r][b3] = sk[b3] / tw; }
     });
@@ -1728,7 +1728,7 @@ window.BADGE_ICONS = {"flawless":{"icon":"<path d=\"M12 24 21 11h22l9 13-20 30z\
   }
   function cat(probs) { var x = rnd(), k; for (k in probs) { x -= probs[k]; if (x < 0) return k; } return null; }
   function insEligible(t) { var g = t.side !== "bad", out = {}; for (var k in INS) if (INS[k].el(t, g)) out[k] = INS[k].w; return out; }
-  function insExp(t) { var b = insertFor(t); return b ? insMultFor(b, t) : 1; }
+  function insExp(t) { var d = insDist(t), e = 1; d.forEach(function (x) { e += x[1] * (insMultFor(x[0], t) - 1); }); return e; }
   function insExpOld(t) { var e = insEligible(t), s = 0, m = 0; for (var k in e) { s += e[k]; m += e[k] * insMult(k); } return s ? m / s : 1; }
   // every card that meets an insert's rule gets it; if it meets several, it gets the most valuable one
   // patch hits (relic window) only on player, brawler and team cards, or any card with an insert.
@@ -1744,7 +1744,17 @@ window.BADGE_ICONS = {"flawless":{"icon":"<path d=\"M12 24 21 11h22l9 13-20 30z\
     var ks = byR[t.type] && byR[t.type].length ? byR[t.type] : byR._; if (!ks || !ks.length) return null;
     var kw = {}; ks.forEach(function (x) { kw[x] = keyW(POOL.cards[x]); }); return weighted(kw);
   }
-  function insertFor(t, noSeasonal) { var best = null; for (var k in insEligible(t)) { if (INS[k].when && (noSeasonal || !INS[k].when())) continue; if (!best || insMultFor(k, t) > insMultFor(best, t)) best = k; } return best; }
+  // which insert a card gets: the most valuable one it qualifies for. Rare case hits (INS[k].chance) only land on that
+  // share of qualifying cards; otherwise the card falls through to the next most valuable insert (or none).
+  function insDist(t, noSeasonal) {
+    var ks = Object.keys(insEligible(t)).filter(function (k) { return !(INS[k].when && (noSeasonal || !INS[k].when())); })
+      .sort(function (a, b) { return insMultFor(b, t) - insMultFor(a, t); });
+    var out = [], rest = 1;
+    for (var i = 0; i < ks.length && rest > 1e-9; i++) { var ch = INS[ks[i]].chance; var p = ch ? rest * ch : rest; out.push([ks[i], p]); rest -= p; }
+    return out;
+  }
+  function rollIns(t) { var x = rnd(), d = insDist(t); for (var i = 0; i < d.length; i++) { if ((x -= d[i][1]) < 0) return d[i][0]; } return null; }
+  function insertFor(t, noSeasonal, noRare) { var best = null; for (var k in insEligible(t)) { if (INS[k].when && (noSeasonal || !INS[k].when())) continue; if (noRare && INS[k].chance) continue; if (!best || insMultFor(k, t) > insMultFor(best, t)) best = k; } return best; }
   function roll(price) {
     var m = MODELS[price], r = weighted(m.rw), types = {}, ty;
     for (ty in (BYRT[r] || {})) types[ty] = TYPE_W[ty];
@@ -1757,7 +1767,7 @@ window.BADGE_ICONS = {"flawless":{"icon":"<path d=\"M12 24 21 11h22l9 13-20 30z\
     if (who) { var to = rnd() < .5 ? "me" : "partner"; if (to !== who) { var sw = duoSwap(t, to); if (sw) { k = sw; t = POOL.cards[k]; } } }
     var g = null;
     if (rnd() < m.pGrade) { var gw = {}; ECO.grades.forEach(function (x) { gw[x.g] = x.w; }); g = +weighted(gw); }
-    var ins = insertFor(t);
+    var ins = rollIns(t);
     return { k: k, ins: ins, par: cat(m.par), hit: fixHit(cat(m.hit), t, ins), gr: g, tier: price };
   }
   function activePars() { return ECO.parallels.filter(function (p) { return !p.retired; }); }
@@ -1829,10 +1839,11 @@ window.BADGE_ICONS = {"flawless":{"icon":"<path d=\"M12 24 21 11h22l9 13-20 30z\
         if (ser) { taken.push(ser); c.ser = ser; c.of = npi.of; } else { c.par = "refractor"; c.ser = null; c.of = null; }
       } else { c.ser = null; c.of = null; }
     } else if (pi && pi.of && c.of !== pi.of) { c.of = pi.of; if (c.ser > pi.of) c.ser = pi.of; }
-    // inserts follow the rules exactly: every qualifying card has one (the most valuable if several apply), nothing else does
-    var best = insertFor(c.s, true);
-    var keepSeasonal = c.ins && INS[c.ins] && INS[c.ins].when && INS[c.ins].el(c.s, c.s.side !== "bad") && (!best || insMultFor(c.ins, c.s) >= insMultFor(best, c.s));
-    c.ins = keepSeasonal ? c.ins : best || null;
+    // inserts follow the rules: every qualifying card has its normal insert (the most valuable if several apply).
+    // Seasonal inserts and rare case hits are never handed out here, but cards that pulled one keep it.
+    var best = insertFor(c.s, true, true);
+    var keepSpecial = c.ins && INS[c.ins] && (INS[c.ins].when || INS[c.ins].chance) && INS[c.ins].el(c.s, c.s.side !== "bad") && (!best || insMultFor(c.ins, c.s) >= insMultFor(best, c.s));
+    c.ins = keepSpecial ? c.ins : best || null;
     if (c.hit && !hitInfo(c.hit)) c.hit = "relic";
     c.hit = fixHit(c.hit, c.s, c.ins);
     // pack prices were cut 5x (Dec 2026): cards pulled at an old price point at the matching new tier

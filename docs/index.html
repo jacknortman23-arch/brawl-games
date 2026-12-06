@@ -86,6 +86,7 @@ nav.tabs .n[hidden] { display: none; }
 .deal h3 { font-size: 24px; margin: 0; }
 .deal .minis { display: flex; gap: 6px; align-items: flex-end; min-height: 72px; }
 .deal .minis .pk { --pw: 44px; }
+.deal .minis.many { gap: 2px; } .deal .minis.many .pk { --pw: 20px; }   /* big bundles (7+ packs) use smaller pack pictures so they fit */
 .deal .save { position: absolute; top: 14px; right: -34px; transform: rotate(35deg); background: var(--bad); color: #fff; font: 13px/1.8 var(--anton); letter-spacing: .08em; width: 130px; text-align: center; }
 .deal .foot { margin-top: auto; display: flex; align-items: center; justify-content: space-between; gap: 10px; }
 .deal .was { color: var(--muted); text-decoration: line-through; margin-right: 6px; }
@@ -2436,7 +2437,7 @@ window.BADGE_ICONS = {"flawless":{"icon":"<path d=\"M12 24 21 11h22l9 13-20 30z\
       var worth = d.packs.reduce(function (s, p) { return s + p; }, 0), got = claimed.indexOf(d.id) >= 0, free = d.price === 0;
       var save = worth > d.price ? Math.round(100 * (1 - d.price / worth)) : 0;
       return '<div class="deal' + (free ? " free" : "") + (got ? " claimed" : "") + '">' + (save && !free ? '<span class="save">SAVE ' + save + "%</span>" : "") +
-        '<span class="lab">' + (free ? "Free every day" : "Today only") + "</span><h3>" + esc(d.name) + '</h3><div class="minis">' +
+        '<span class="lab">' + (free ? "Free every day" : "Today only") + "</span><h3>" + esc(d.name) + '</h3><div class="minis' + (d.packs.length > 6 ? " many" : "") + '">' +
         d.packs.slice(0, 8).map(function (p) { return packHTML(p, { attr: ' tabindex="-1" style="--pw:' + (d.packs.length > 5 ? 34 : 44) + 'px;pointer-events:none"' }); }).join("") + "</div>" +
         '<div class="muted">' + d.packs.length + (d.packs.length === 1 ? " pack" : " packs") + " · " + d.packs.map(function (p) { return tierOf(p).name; }).filter(function (x, i, a) { return a.indexOf(x) === i; }).join(" + ") + "</div>" +
         '<div class="foot"><span>' + (free ? "<b style=\"font:22px var(--anton);color:var(--good)\">FREE</b>" : '<span class="was">' + cr(worth) + "</span>" + CR(d.price)) + "</span>" +

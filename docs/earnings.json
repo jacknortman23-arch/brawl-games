@@ -1,51 +1,9 @@
 {
- "updated": "2026-12-06T00:11:37Z",
- "wins": 108,
- "crowns": 147.27,
+ "updated": "2026-12-06T00:47:27Z",
+ "wins": 115,
+ "crowns": 167.36,
  "multiplier": 2.87,
  "recent": [
-  {
-   "time": "2026-12-04T00:13:17Z",
-   "map": "Kaboom Canyon",
-   "mode": "heist",
-   "crowns": 1.0
-  },
-  {
-   "time": "2026-12-04T00:16:28Z",
-   "map": "Pinball Dreams",
-   "mode": "brawlBall",
-   "crowns": 1.0
-  },
-  {
-   "time": "2026-12-04T00:28:38Z",
-   "map": "Parallel Plays",
-   "mode": "hotZone",
-   "crowns": 1.0
-  },
-  {
-   "time": "2026-12-04T00:31:41Z",
-   "map": "Parallel Plays",
-   "mode": "hotZone",
-   "crowns": 1.0
-  },
-  {
-   "time": "2026-12-04T23:17:03Z",
-   "map": "Out in the Open",
-   "mode": "knockout",
-   "crowns": 2.87
-  },
-  {
-   "time": "2026-12-04T23:20:09Z",
-   "map": "Out in the Open",
-   "mode": "knockout",
-   "crowns": 2.87
-  },
-  {
-   "time": "2026-12-04T23:38:32Z",
-   "map": "Dry Season",
-   "mode": "bounty",
-   "crowns": 2.87
-  },
   {
    "time": "2026-12-04T23:40:39Z",
    "map": "Dry Season",
@@ -153,7 +111,49 @@
    "map": "Kaboom Canyon",
    "mode": "heist",
    "crowns": 2.87
+  },
+  {
+   "time": "2026-12-05T23:49:04Z",
+   "map": "Kaboom Canyon",
+   "mode": "heist",
+   "crowns": 2.87
+  },
+  {
+   "time": "2026-12-06T00:00:07Z",
+   "map": "Layer Cake",
+   "mode": "bounty",
+   "crowns": 2.87
+  },
+  {
+   "time": "2026-12-06T00:02:25Z",
+   "map": "Layer Cake",
+   "mode": "bounty",
+   "crowns": 2.87
+  },
+  {
+   "time": "2026-12-06T00:18:55Z",
+   "map": "Hard Rock Mine",
+   "mode": "gemGrab",
+   "crowns": 2.87
+  },
+  {
+   "time": "2026-12-06T00:27:55Z",
+   "map": "Parallel Plays",
+   "mode": "hotZone",
+   "crowns": 2.87
+  },
+  {
+   "time": "2026-12-06T00:29:50Z",
+   "map": "Parallel Plays",
+   "mode": "hotZone",
+   "crowns": 2.87
+  },
+  {
+   "time": "2026-12-06T00:34:35Z",
+   "map": "Center Stage",
+   "mode": "brawlBall",
+   "crowns": 2.87
   }
  ],
- "games": 250
+ "games": 266
 }

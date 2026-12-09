@@ -1,21 +1,9 @@
 {
- "updated": "2026-12-06T11:48:50Z",
- "wins": 127,
- "crowns": 201.8,
+ "updated": "2026-12-09T01:11:45Z",
+ "wins": 129,
+ "crowns": 207.54,
  "multiplier": 2.87,
  "recent": [
-  {
-   "time": "2026-12-05T23:27:12Z",
-   "map": "Hard Rock Mine",
-   "mode": "gemGrab",
-   "crowns": 2.87
-  },
-  {
-   "time": "2026-12-05T23:32:18Z",
-   "map": "Dry Season",
-   "mode": "bounty",
-   "crowns": 2.87
-  },
   {
    "time": "2026-12-05T23:33:38Z",
    "map": "Dry Season",
@@ -153,7 +141,19 @@
    "map": "Flaring Phoenix",
    "mode": "knockout",
    "crowns": 2.87
+  },
+  {
+   "time": "2026-12-09T00:18:51Z",
+   "map": "Sneaky Fields",
+   "mode": "brawlBall",
+   "crowns": 2.87
+  },
+  {
+   "time": "2026-12-09T00:21:47Z",
+   "map": "Sneaky Fields",
+   "mode": "brawlBall",
+   "crowns": 2.87
   }
  ],
- "games": 290
+ "games": 300
 }

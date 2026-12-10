@@ -1,57 +1,9 @@
 {
- "updated": "2026-12-09T08:07:05Z",
- "wins": 162,
- "crowns": 302.25,
+ "updated": "2026-12-10T05:02:18Z",
+ "wins": 170,
+ "crowns": 325.21,
  "multiplier": 2.87,
  "recent": [
-  {
-   "time": "2026-12-09T02:50:16Z",
-   "map": "Hot Potato",
-   "mode": "heist",
-   "crowns": 2.87
-  },
-  {
-   "time": "2026-12-09T02:54:58Z",
-   "map": "Double Swoosh",
-   "mode": "gemGrab",
-   "crowns": 2.87
-  },
-  {
-   "time": "2026-12-09T02:58:43Z",
-   "map": "Double Swoosh",
-   "mode": "gemGrab",
-   "crowns": 2.87
-  },
-  {
-   "time": "2026-12-09T03:06:03Z",
-   "map": "Center Stage",
-   "mode": "brawlBall",
-   "crowns": 2.87
-  },
-  {
-   "time": "2026-12-09T03:09:32Z",
-   "map": "Center Stage",
-   "mode": "brawlBall",
-   "crowns": 2.87
-  },
-  {
-   "time": "2026-12-09T03:40:15Z",
-   "map": "Shooting Star",
-   "mode": "bounty",
-   "crowns": 2.87
-  },
-  {
-   "time": "2026-12-09T03:42:31Z",
-   "map": "Shooting Star",
-   "mode": "bounty",
-   "crowns": 2.87
-  },
-  {
-   "time": "2026-12-09T03:47:07Z",
-   "map": "Hard Rock Mine",
-   "mode": "gemGrab",
-   "crowns": 2.87
-  },
   {
    "time": "2026-12-09T03:59:19Z",
    "map": "Open Business",
@@ -153,7 +105,55 @@
    "map": "New Horizons",
    "mode": "knockout",
    "crowns": 2.87
+  },
+  {
+   "time": "2026-12-09T21:02:09Z",
+   "map": "Triple Dribble",
+   "mode": "brawlBall",
+   "crowns": 2.87
+  },
+  {
+   "time": "2026-12-09T21:47:08Z",
+   "map": "Belle's Rock",
+   "mode": "knockout",
+   "crowns": 2.87
+  },
+  {
+   "time": "2026-12-09T21:48:44Z",
+   "map": "Belle's Rock",
+   "mode": "knockout",
+   "crowns": 2.87
+  },
+  {
+   "time": "2026-12-09T21:53:26Z",
+   "map": "Hard Rock Mine",
+   "mode": "gemGrab",
+   "crowns": 2.87
+  },
+  {
+   "time": "2026-12-09T22:03:20Z",
+   "map": "Ring of Fire",
+   "mode": "hotZone",
+   "crowns": 2.87
+  },
+  {
+   "time": "2026-12-09T22:24:10Z",
+   "map": "Belle's Rock",
+   "mode": "knockout",
+   "crowns": 2.87
+  },
+  {
+   "time": "2026-12-09T22:39:40Z",
+   "map": "Pinball Dreams",
+   "mode": "brawlBall",
+   "crowns": 2.87
+  },
+  {
+   "time": "2026-12-09T22:42:46Z",
+   "map": "Pinball Dreams",
+   "mode": "brawlBall",
+   "crowns": 2.87
   }
  ],
- "games": 370
+ "games": 394
 }

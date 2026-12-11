@@ -1,33 +1,9 @@
 {
- "updated": "2026-12-10T05:02:18Z",
- "wins": 170,
- "crowns": 325.21,
+ "updated": "2026-12-11T10:46:26Z",
+ "wins": 174,
+ "crowns": 336.69,
  "multiplier": 2.87,
  "recent": [
-  {
-   "time": "2026-12-09T03:59:19Z",
-   "map": "Open Business",
-   "mode": "hotZone",
-   "crowns": 2.87
-  },
-  {
-   "time": "2026-12-09T04:04:20Z",
-   "map": "Open Business",
-   "mode": "hotZone",
-   "crowns": 2.87
-  },
-  {
-   "time": "2026-12-09T04:28:16Z",
-   "map": "Undermine",
-   "mode": "gemGrab",
-   "crowns": 2.87
-  },
-  {
-   "time": "2026-12-09T04:30:15Z",
-   "map": "Undermine",
-   "mode": "gemGrab",
-   "crowns": 2.87
-  },
   {
    "time": "2026-12-09T04:36:17Z",
    "map": "New Horizons",
@@ -153,7 +129,31 @@
    "map": "Pinball Dreams",
    "mode": "brawlBall",
    "crowns": 2.87
+  },
+  {
+   "time": "2026-12-11T00:19:01Z",
+   "map": "Double Swoosh",
+   "mode": "gemGrab",
+   "crowns": 2.87
+  },
+  {
+   "time": "2026-12-11T00:25:24Z",
+   "map": "Hard Rock Mine",
+   "mode": "gemGrab",
+   "crowns": 2.87
+  },
+  {
+   "time": "2026-12-11T00:27:29Z",
+   "map": "Hard Rock Mine",
+   "mode": "gemGrab",
+   "crowns": 2.87
+  },
+  {
+   "time": "2026-12-11T00:40:04Z",
+   "map": "Center Stage",
+   "mode": "brawlBall",
+   "crowns": 2.87
   }
  ],
- "games": 394
+ "games": 409
 }

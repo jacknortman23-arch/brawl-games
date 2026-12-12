@@ -1,57 +1,9 @@
 {
- "updated": "2026-12-12T07:04:22Z",
- "wins": 196,
- "crowns": 399.83,
+ "updated": "2026-12-12T08:13:43Z",
+ "wins": 204,
+ "crowns": 422.79,
  "multiplier": 2.87,
  "recent": [
-  {
-   "time": "2026-12-11T00:25:24Z",
-   "map": "Hard Rock Mine",
-   "mode": "gemGrab",
-   "crowns": 2.87
-  },
-  {
-   "time": "2026-12-11T00:27:29Z",
-   "map": "Hard Rock Mine",
-   "mode": "gemGrab",
-   "crowns": 2.87
-  },
-  {
-   "time": "2026-12-11T00:40:04Z",
-   "map": "Center Stage",
-   "mode": "brawlBall",
-   "crowns": 2.87
-  },
-  {
-   "time": "2026-12-11T23:00:42Z",
-   "map": "Flaring Phoenix",
-   "mode": "knockout",
-   "crowns": 2.87
-  },
-  {
-   "time": "2026-12-11T23:05:26Z",
-   "map": "Safe Zone",
-   "mode": "heist",
-   "crowns": 2.87
-  },
-  {
-   "time": "2026-12-11T23:18:35Z",
-   "map": "New Horizons",
-   "mode": "knockout",
-   "crowns": 2.87
-  },
-  {
-   "time": "2026-12-11T23:23:26Z",
-   "map": "Flaring Phoenix",
-   "mode": "knockout",
-   "crowns": 2.87
-  },
-  {
-   "time": "2026-12-11T23:30:20Z",
-   "map": "Flaring Phoenix",
-   "mode": "knockout",
-   "crowns": 2.87
-  },
   {
    "time": "2026-12-11T23:34:56Z",
    "map": "Pinball Dreams",
@@ -153,7 +105,55 @@
    "map": "Hideout",
    "mode": "bounty",
    "crowns": 2.87
+  },
+  {
+   "time": "2026-12-12T07:17:46Z",
+   "map": "Parallel Plays",
+   "mode": "hotZone",
+   "crowns": 2.87
+  },
+  {
+   "time": "2026-12-12T07:19:28Z",
+   "map": "Parallel Plays",
+   "mode": "hotZone",
+   "crowns": 2.87
+  },
+  {
+   "time": "2026-12-12T07:22:21Z",
+   "map": "Sneaky Fields",
+   "mode": "brawlBall",
+   "crowns": 2.87
+  },
+  {
+   "time": "2026-12-12T07:25:48Z",
+   "map": "Sneaky Fields",
+   "mode": "brawlBall",
+   "crowns": 2.87
+  },
+  {
+   "time": "2026-12-12T07:30:46Z",
+   "map": "Triple Dribble",
+   "mode": "brawlBall",
+   "crowns": 2.87
+  },
+  {
+   "time": "2026-12-12T07:32:06Z",
+   "map": "Triple Dribble",
+   "mode": "brawlBall",
+   "crowns": 2.87
+  },
+  {
+   "time": "2026-12-12T07:49:45Z",
+   "map": "Belle's Rock",
+   "mode": "knockout",
+   "crowns": 2.87
+  },
+  {
+   "time": "2026-12-12T07:50:46Z",
+   "map": "Belle's Rock",
+   "mode": "knockout",
+   "crowns": 2.87
   }
  ],
- "games": 458
+ "games": 476
 }

@@ -1,141 +1,9 @@
 {
- "updated": "2026-12-11T10:46:26Z",
- "wins": 174,
- "crowns": 336.69,
+ "updated": "2026-12-12T07:04:22Z",
+ "wins": 196,
+ "crowns": 399.83,
  "multiplier": 2.87,
  "recent": [
-  {
-   "time": "2026-12-09T04:36:17Z",
-   "map": "New Horizons",
-   "mode": "knockout",
-   "crowns": 2.87
-  },
-  {
-   "time": "2026-12-09T05:13:19Z",
-   "map": "Safe Zone",
-   "mode": "heist",
-   "crowns": 2.87
-  },
-  {
-   "time": "2026-12-09T06:18:27Z",
-   "map": "Hideout",
-   "mode": "bounty",
-   "crowns": 2.87
-  },
-  {
-   "time": "2026-12-09T06:22:53Z",
-   "map": "Hideout",
-   "mode": "bounty",
-   "crowns": 2.87
-  },
-  {
-   "time": "2026-12-09T06:28:03Z",
-   "map": "Gem Fort",
-   "mode": "gemGrab",
-   "crowns": 2.87
-  },
-  {
-   "time": "2026-12-09T06:29:42Z",
-   "map": "Gem Fort",
-   "mode": "gemGrab",
-   "crowns": 2.87
-  },
-  {
-   "time": "2026-12-09T06:37:17Z",
-   "map": "Shooting Star",
-   "mode": "bounty",
-   "crowns": 2.87
-  },
-  {
-   "time": "2026-12-09T06:46:39Z",
-   "map": "Dry Season",
-   "mode": "bounty",
-   "crowns": 2.87
-  },
-  {
-   "time": "2026-12-09T06:53:44Z",
-   "map": "Triple Dribble",
-   "mode": "brawlBall",
-   "crowns": 2.87
-  },
-  {
-   "time": "2026-12-09T06:57:20Z",
-   "map": "Triple Dribble",
-   "mode": "brawlBall",
-   "crowns": 2.87
-  },
-  {
-   "time": "2026-12-09T07:04:31Z",
-   "map": "Gem Fort",
-   "mode": "gemGrab",
-   "crowns": 2.87
-  },
-  {
-   "time": "2026-12-09T07:17:32Z",
-   "map": "New Horizons",
-   "mode": "knockout",
-   "crowns": 2.87
-  },
-  {
-   "time": "2026-12-09T07:22:51Z",
-   "map": "New Horizons",
-   "mode": "knockout",
-   "crowns": 2.87
-  },
-  {
-   "time": "2026-12-09T21:02:09Z",
-   "map": "Triple Dribble",
-   "mode": "brawlBall",
-   "crowns": 2.87
-  },
-  {
-   "time": "2026-12-09T21:47:08Z",
-   "map": "Belle's Rock",
-   "mode": "knockout",
-   "crowns": 2.87
-  },
-  {
-   "time": "2026-12-09T21:48:44Z",
-   "map": "Belle's Rock",
-   "mode": "knockout",
-   "crowns": 2.87
-  },
-  {
-   "time": "2026-12-09T21:53:26Z",
-   "map": "Hard Rock Mine",
-   "mode": "gemGrab",
-   "crowns": 2.87
-  },
-  {
-   "time": "2026-12-09T22:03:20Z",
-   "map": "Ring of Fire",
-   "mode": "hotZone",
-   "crowns": 2.87
-  },
-  {
-   "time": "2026-12-09T22:24:10Z",
-   "map": "Belle's Rock",
-   "mode": "knockout",
-   "crowns": 2.87
-  },
-  {
-   "time": "2026-12-09T22:39:40Z",
-   "map": "Pinball Dreams",
-   "mode": "brawlBall",
-   "crowns": 2.87
-  },
-  {
-   "time": "2026-12-09T22:42:46Z",
-   "map": "Pinball Dreams",
-   "mode": "brawlBall",
-   "crowns": 2.87
-  },
-  {
-   "time": "2026-12-11T00:19:01Z",
-   "map": "Double Swoosh",
-   "mode": "gemGrab",
-   "crowns": 2.87
-  },
   {
    "time": "2026-12-11T00:25:24Z",
    "map": "Hard Rock Mine",
@@ -153,7 +21,139 @@
    "map": "Center Stage",
    "mode": "brawlBall",
    "crowns": 2.87
+  },
+  {
+   "time": "2026-12-11T23:00:42Z",
+   "map": "Flaring Phoenix",
+   "mode": "knockout",
+   "crowns": 2.87
+  },
+  {
+   "time": "2026-12-11T23:05:26Z",
+   "map": "Safe Zone",
+   "mode": "heist",
+   "crowns": 2.87
+  },
+  {
+   "time": "2026-12-11T23:18:35Z",
+   "map": "New Horizons",
+   "mode": "knockout",
+   "crowns": 2.87
+  },
+  {
+   "time": "2026-12-11T23:23:26Z",
+   "map": "Flaring Phoenix",
+   "mode": "knockout",
+   "crowns": 2.87
+  },
+  {
+   "time": "2026-12-11T23:30:20Z",
+   "map": "Flaring Phoenix",
+   "mode": "knockout",
+   "crowns": 2.87
+  },
+  {
+   "time": "2026-12-11T23:34:56Z",
+   "map": "Pinball Dreams",
+   "mode": "brawlBall",
+   "crowns": 2.87
+  },
+  {
+   "time": "2026-12-11T23:55:02Z",
+   "map": "Triple Dribble",
+   "mode": "brawlBall",
+   "crowns": 2.87
+  },
+  {
+   "time": "2026-12-11T23:57:32Z",
+   "map": "Triple Dribble",
+   "mode": "brawlBall",
+   "crowns": 2.87
+  },
+  {
+   "time": "2026-12-12T00:58:13Z",
+   "map": "Belle's Rock",
+   "mode": "knockout",
+   "crowns": 2.87
+  },
+  {
+   "time": "2026-12-12T01:00:18Z",
+   "map": "Belle's Rock",
+   "mode": "knockout",
+   "crowns": 2.87
+  },
+  {
+   "time": "2026-12-12T01:04:35Z",
+   "map": "Hideout",
+   "mode": "bounty",
+   "crowns": 2.87
+  },
+  {
+   "time": "2026-12-12T01:06:53Z",
+   "map": "Hideout",
+   "mode": "bounty",
+   "crowns": 2.87
+  },
+  {
+   "time": "2026-12-12T01:19:19Z",
+   "map": "Hot Potato",
+   "mode": "heist",
+   "crowns": 2.87
+  },
+  {
+   "time": "2026-12-12T05:47:25Z",
+   "map": "Bridge Too Far",
+   "mode": "heist",
+   "crowns": 2.87
+  },
+  {
+   "time": "2026-12-12T05:54:29Z",
+   "map": "Dry Season",
+   "mode": "bounty",
+   "crowns": 2.87
+  },
+  {
+   "time": "2026-12-12T05:56:27Z",
+   "map": "Dry Season",
+   "mode": "bounty",
+   "crowns": 2.87
+  },
+  {
+   "time": "2026-12-12T06:00:29Z",
+   "map": "Hot Potato",
+   "mode": "heist",
+   "crowns": 2.87
+  },
+  {
+   "time": "2026-12-12T06:02:04Z",
+   "map": "Hot Potato",
+   "mode": "heist",
+   "crowns": 2.87
+  },
+  {
+   "time": "2026-12-12T06:08:19Z",
+   "map": "Double Swoosh",
+   "mode": "gemGrab",
+   "crowns": 2.87
+  },
+  {
+   "time": "2026-12-12T06:24:51Z",
+   "map": "Dry Season",
+   "mode": "bounty",
+   "crowns": 2.87
+  },
+  {
+   "time": "2026-12-12T06:33:48Z",
+   "map": "Hideout",
+   "mode": "bounty",
+   "crowns": 2.87
+  },
+  {
+   "time": "2026-12-12T06:35:23Z",
+   "map": "Hideout",
+   "mode": "bounty",
+   "crowns": 2.87
   }
  ],
- "games": 409
+ "games": 458
 }

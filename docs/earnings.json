@@ -1,15 +1,9 @@
 {
- "updated": "2026-12-12T08:13:43Z",
- "wins": 204,
- "crowns": 422.79,
+ "updated": "2026-12-13T09:59:22Z",
+ "wins": 205,
+ "crowns": 425.66,
  "multiplier": 2.87,
  "recent": [
-  {
-   "time": "2026-12-11T23:34:56Z",
-   "map": "Pinball Dreams",
-   "mode": "brawlBall",
-   "crowns": 2.87
-  },
   {
    "time": "2026-12-11T23:55:02Z",
    "map": "Triple Dribble",
@@ -153,7 +147,13 @@
    "map": "Belle's Rock",
    "mode": "knockout",
    "crowns": 2.87
+  },
+  {
+   "time": "2026-12-13T05:10:44Z",
+   "map": "Out in the Open",
+   "mode": "knockout",
+   "crowns": 2.87
   }
  ],
- "games": 476
+ "games": 479
 }
